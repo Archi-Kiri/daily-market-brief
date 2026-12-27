@@ -664,6 +664,10 @@ def build_rule_based_note(data: Dict[str, Any], now_kst: datetime) -> Tuple[str,
     return title, body
 
 
+# Why AI attempts failed in this run (never contains the key); saved to meta.aiErrors
+AI_ERRORS: List[str] = []
+
+
 def maybe_generate_gemini_note(
     data: Dict[str, Any],
     fallback_title: str,
@@ -678,8 +682,8 @@ def maybe_generate_gemini_note(
     if not api_key:
         return fallback_title, fallback_body, "0토큰 룰 엔진"
 
-    model = (os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash").strip()
-    models = list(dict.fromkeys([model, "gemini-3.5-flash-lite"]))
+    model = (os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
+    models = [model, model, "gemini-3.8-flash"]
 
     news_titles = "\n".join(f"- {n['title']}" for n in data.get("news", [])[:6])
     prompt = (
@@ -697,15 +701,15 @@ def maybe_generate_gemini_note(
         "contents": [{"parts": [{"text": prompt}]}],
     }
     reason = "알 수 없음"
-    for n, name in enumerate(models):
-        # First try answers faster with light thinking; the spare model uses plain defaults
+    AI_ERRORS.clear()
+    for name in models:
         config = {"maxOutputTokens": 4096}
-        if n == 0:
+        if name == "gemini-3.8-flash":
             config["thinkingConfig"] = {"thinkingLevel": "low"}
         try:
             resp = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent",
-                json={**payload, "generationConfig": config}, headers={"x-goog-api-key": api_key}, timeout=150,
+                json={**payload, "generationConfig": config}, headers={"x-goog-api-key": api_key}, timeout=75,
             )
             if resp.status_code != 200:
                 try:
@@ -714,20 +718,22 @@ def maybe_generate_gemini_note(
                     detail = ""
                 raise RuntimeError(f"HTTP {resp.status_code} {detail}")
             first = resp.json()["candidates"][0]
-            if first.get("finishReason") == "MAX_TOKENS":
-                raise RuntimeError("AI 답변이 길이 제한으로 잘림")
-            cand = first["content"]["parts"][0]["text"].strip()
-            m_title = re.search(r"TITLE:\s*(.+)", cand)
-            m_body = re.search(r"BODY:\s*(.+)", cand, re.S)
-            if m_title and m_body:
-                return m_title.group(1).strip(), m_body.group(1).strip(), f"AI 요약 ({name})"
-            return fallback_title.replace("[자동룰]", "[AI요약]"), cand, f"AI 요약 ({name})"
+            finish = first.get("finishReason", "STOP")
+            # The answer may arrive in several parts: join them all, skipping thoughts
+            parts = first.get("content", {}).get("parts", [])
+            cand = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+            m_title = re.search(r"TITLE:\**[ \t]*(.+)", cand)
+            m_body = re.search(r"BODY:\**\s*(.+)", cand, re.S)
+            if finish != "STOP" or not (m_title and m_body):
+                raise RuntimeError(f"답변이 불완전함 (finish={finish}, parts={len(parts)}, {len(cand)}자)")
+            return m_title.group(1).strip(" *"), m_body.group(1).strip(), f"AI 요약 ({name})"
         except Exception as exc:
             # The log is public: never let the key or a multi-line message through
             msg = " ".join(str(exc).replace(api_key, "***").split())[:300]
             if isinstance(exc, (requests.exceptions.InvalidHeader, UnicodeError)):
                 msg = "키에 줄바꿈이나 한글 같은 잘못된 문자가 있음"
             reason = f"{name}: {type(exc).__name__} {msg}"
+            AI_ERRORS.append(reason)
             print(f"::warning title=AI 해설 실패::{reason}")
     print("[WARN] AI 해설 실패 -> 룰 해설로 대체", file=sys.stderr)
     return fallback_title, fallback_body, "0토큰 룰 엔진 (API 폴백)"
@@ -955,6 +961,7 @@ def run_live_update(prev_data: Dict[str, Any]) -> Dict[str, Any]:
     rule_title, rule_body = build_rule_based_note(data, now_kst)
     final_title, final_body, mode_label = maybe_generate_gemini_note(data, rule_title, rule_body)
     data["meta"]["summaryMode"] = mode_label
+    data["meta"]["aiErrors"] = list(AI_ERRORS)
 
     kr_line = " · ".join(
         f"{s['name']}({s.get('pct', 0):+.2f}%)" for s in data["stocks"] if s.get("cat") == "kr"
