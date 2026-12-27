@@ -660,7 +660,7 @@ def maybe_generate_gemini_note(
     fallback_body: str,
 ) -> Tuple[str, str, str]:
     """
-    Optional Way C: Strictly 1 REST call per run ONLY IF GEMINI_API_KEY is set.
+    Optional Way C: A few REST calls at most per run, ONLY IF GEMINI_API_KEY is set.
     - Never sends personal seed/memo data (only public market metrics & RSS headlines).
     - Automatically falls back to 0-token rule note on ANY error or quota limit.
     """
@@ -669,7 +669,7 @@ def maybe_generate_gemini_note(
         return fallback_title, fallback_body, "0토큰 룰 엔진"
 
     model = (os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash").strip()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    models = list(dict.fromkeys([model, "gemini-3.5-flash-lite"]))
 
     news_titles = "\n".join(f"- {n['title']}" for n in data.get("news", [])[:6])
     prompt = (
@@ -685,23 +685,42 @@ def maybe_generate_gemini_note(
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 4096},
     }
-    try:
-        resp = requests.post(url, json=payload, headers={"x-goog-api-key": api_key}, timeout=60)
-        resp.raise_for_status()
-        first = resp.json()["candidates"][0]
-        if first.get("finishReason") == "MAX_TOKENS":
-            raise RuntimeError("AI 답변이 길이 제한으로 잘림")
-        cand = first["content"]["parts"][0]["text"].strip()
-        m_title = re.search(r"TITLE:\s*(.+)", cand)
-        m_body = re.search(r"BODY:\s*(.+)", cand, re.S)
-        if m_title and m_body:
-            return m_title.group(1).strip(), m_body.group(1).strip(), f"AI 요약 ({model})"
-        return fallback_title.replace("[자동룰]", "[AI요약]"), cand, f"AI 요약 ({model})"
-    except Exception as exc:
-        print(f"[WARN] Gemini optional summary failed -> fallback to 0-token rule note: {exc}", file=sys.stderr)
-        return fallback_title, fallback_body, "0토큰 룰 엔진 (API 폴백)"
+    reason = "알 수 없음"
+    for n, name in enumerate(models):
+        # First try answers faster with light thinking; the spare model uses plain defaults
+        config = {"maxOutputTokens": 4096}
+        if n == 0:
+            config["thinkingConfig"] = {"thinkingLevel": "low"}
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent",
+                json={**payload, "generationConfig": config}, headers={"x-goog-api-key": api_key}, timeout=150,
+            )
+            if resp.status_code != 200:
+                try:
+                    detail = resp.json()["error"]["message"]
+                except Exception:
+                    detail = ""
+                raise RuntimeError(f"HTTP {resp.status_code} {detail}")
+            first = resp.json()["candidates"][0]
+            if first.get("finishReason") == "MAX_TOKENS":
+                raise RuntimeError("AI 답변이 길이 제한으로 잘림")
+            cand = first["content"]["parts"][0]["text"].strip()
+            m_title = re.search(r"TITLE:\s*(.+)", cand)
+            m_body = re.search(r"BODY:\s*(.+)", cand, re.S)
+            if m_title and m_body:
+                return m_title.group(1).strip(), m_body.group(1).strip(), f"AI 요약 ({name})"
+            return fallback_title.replace("[자동룰]", "[AI요약]"), cand, f"AI 요약 ({name})"
+        except Exception as exc:
+            # The log is public: never let the key or a multi-line message through
+            msg = " ".join(str(exc).replace(api_key, "***").split())[:300]
+            if isinstance(exc, (requests.exceptions.InvalidHeader, UnicodeError)):
+                msg = "키에 줄바꿈이나 한글 같은 잘못된 문자가 있음"
+            reason = f"{name}: {type(exc).__name__} {msg}"
+            print(f"::warning title=AI 해설 실패::{reason}")
+    print("[WARN] AI 해설 실패 -> 룰 해설로 대체", file=sys.stderr)
+    return fallback_title, fallback_body, "0토큰 룰 엔진 (API 폴백)"
 
 
 # ---------------------------------------------------------------------------

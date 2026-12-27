@@ -1117,6 +1117,22 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
+        <h2>내 기록 백업 · 복원</h2>
+        <span class="section-note" id="backupInfo">마지막 백업: 없음</span>
+      </div>
+      <p class="section-note" style="margin:0 0 10px; line-height:1.5">
+        내가 쓴 기록은 이 브라우저에만 있어서 인터넷 사용 기록을 지우면 함께 사라질 수 있습니다. 백업 파일에는 노트·메모·교차검증·목표가·시드 금액이 들어 있으니 남에게 보내지 마세요.
+      </p>
+      <div class="row-actions">
+        <button id="backupBtn" class="btn btn-primary" type="button">백업 파일 저장</button>
+        <button id="restoreBtn" class="btn" type="button">백업 파일에서 복원</button>
+        <button id="notesTextBtn" class="btn" type="button">노트를 글 파일로 저장 (.md)</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
         <h2>날짜별 시장 노트 아카이브</h2>
         <span class="section-note" id="noteCount">참고 요약</span>
       </div>
@@ -2732,7 +2748,7 @@ textarea { min-height: 92px; resize: vertical; }
      ========================================================================= */
   function getUserNotes() {
     return lsKeys(LS_PREFIX + "note_").sort().reverse().map(k => {
-      try { return { _key: k, ...JSON.parse(localStorage.getItem(k)) }; } catch { return null; }
+      try { return { ...JSON.parse(localStorage.getItem(k)), _key: k }; } catch { return null; }
     }).filter(Boolean);
   }
 
@@ -3044,6 +3060,104 @@ textarea { min-height: 92px; resize: vertical; }
     showToast("메모 저장 완료!");
   });
 
+  // Personal records backup / restore (local file only, nothing is uploaded)
+  const BACKUP_KEY = /^(?:(?:note|memo|xchk)_\d+|(?:plan|custom|hide)_[A-Za-z0-9_.-]+|seed|extmacro)$/;
+
+  function saveFile(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // iOS asks before downloading, so keep the link alive for a while
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function fileStamp() {
+    const n = new Date(), p = v => String(v).padStart(2, "0");
+    return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}_${p(n.getHours())}${p(n.getMinutes())}`;
+  }
+
+  function renderBackupInfo() {
+    document.getElementById("backupInfo").textContent = `마지막 백업: ${localStorage.getItem(LS_PREFIX + "lastBackup") || "없음"}`;
+  }
+
+  // Returns the cleaned value to store, or null when the item is not acceptable
+  function cleanBackupItem(key, value) {
+    if (!BACKUP_KEY.test(key) || typeof value !== "string") return null;
+    if (key.startsWith("hide_")) return value === "1" ? value : null;
+    let v;
+    try { v = JSON.parse(value); } catch { return null; }
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    if (key.startsWith("note_")) {
+      const { date, day, month, tag, title, body } = v;
+      const note = { date, day, month, tag, title, body };
+      return Object.values(note).every(x => typeof x === "string") ? JSON.stringify(note) : null;
+    }
+    if (key.startsWith("custom_")) {
+      if (typeof v.id !== "string" || typeof v.name !== "string" || !v.id.startsWith("C_") || key !== "custom_" + v.id) return null;
+      return JSON.stringify({ id: v.id, name: v.name, cat: "ref", market: "사용자 추가" });
+    }
+    if (/^(memo|xchk)_/.test(key) && typeof v.text !== "string") return null;
+    return value;
+  }
+
+  document.getElementById("backupBtn").addEventListener("click", () => {
+    const items = {};
+    lsKeys(LS_PREFIX).forEach(k => {
+      const key = k.slice(LS_PREFIX.length);
+      if (BACKUP_KEY.test(key)) items[key] = localStorage.getItem(k);
+    });
+    const count = Object.keys(items).length;
+    if (!count) { showToast("아직 백업할 기록이 없어요"); return; }
+    const stamp = fileStamp();
+    saveFile(`증시브리핑-백업-${stamp}.json`, JSON.stringify({ app: "daily-market-brief", backupVersion: 1, savedAt: stamp, items }, null, 2), "application/json");
+    localStorage.setItem(LS_PREFIX + "lastBackup", stamp.slice(0, 10));
+    renderBackupInfo();
+    showToast(`기록 ${count}건을 다운로드 폴더에 저장합니다`);
+  });
+
+  document.getElementById("notesTextBtn").addEventListener("click", () => {
+    const notes = [...getUserNotes(), ...DATA.notes];
+    if (!notes.length) { showToast("저장할 노트가 없어요"); return; }
+    const stamp = fileStamp();
+    const text = `# 데일리 증시 노트 (${stamp.slice(0, 10)} 저장)\n\n` + notes.map(n =>
+      `## ${String(n.month || "").slice(0, 4)}.${n.date} (${n.day}) ${n.title}\n\n구분: ${n.tag}\n\n${n.body}\n`).join("\n");
+    saveFile(`증시브리핑-노트-${stamp}.md`, text, "text/markdown;charset=utf-8");
+    showToast(`노트 ${notes.length}편을 다운로드 폴더에 저장합니다`);
+  });
+
+  document.getElementById("restoreBtn").addEventListener("click", () => document.getElementById("restoreFile").click());
+  document.getElementById("restoreFile").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const written = [];
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.app !== "daily-market-brief" || !parsed.items || typeof parsed.items !== "object" || Array.isArray(parsed.items)) throw new Error("format");
+      let added = 0, kept = 0, bad = 0;
+      Object.entries(parsed.items).forEach(([key, value]) => {
+        const clean = cleanBackupItem(key, value);
+        if (clean === null) { bad++; return; }
+        // Never overwrite what is already in this browser
+        if (localStorage.getItem(LS_PREFIX + key) !== null) { kept++; return; }
+        localStorage.setItem(LS_PREFIX + key, clean);
+        written.push(LS_PREFIX + key);
+        added++;
+      });
+      renderAll();
+      showToast(`복원 ${added}건 · 이미 있어서 유지 ${kept}건` + (bad ? ` · 제외 ${bad}건` : ""));
+    } catch (err) {
+      // All or nothing: undo a restore that stopped halfway
+      written.forEach(k => localStorage.removeItem(k));
+      showToast(err && err.name === "QuotaExceededError" ? "브라우저 저장 공간이 부족해요" : "이 앱의 백업 파일이 아니거나 손상됐어요");
+    } finally {
+      e.target.value = "";
+    }
+  });
+
   // Data Snapshot Import / Export (Projectification bridge)
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
     copyText(JSON.stringify(DATA, null, 2), "현재 데이터 JSON 복사 완료!");
@@ -3094,10 +3208,12 @@ textarea { min-height: 92px; resize: vertical; }
     renderMacro();
     renderFG("nasdaq");
     renderCrypto();
+    renderNews();
     renderNotes();
     renderPromptBox();
     renderXchk();
     renderMemos();
+    renderBackupInfo();
   }
 
   applyPrefs();
