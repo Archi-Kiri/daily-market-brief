@@ -903,6 +903,23 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
+        <h2>오늘의 시황 해설</h2>
+        <span class="section-note" id="briefMode"></span>
+      </div>
+      <div id="briefTitle" style="font-weight:700;font-size:15px;line-height:1.5;margin-bottom:8px"></div>
+      <div id="briefBody" style="white-space:pre-line;font-size:13.5px;line-height:1.7"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>주요 뉴스</h2>
+        <span class="section-note">누르면 원문 기사로 이동 · 전체는 브리핑 노트 탭</span>
+      </div>
+      <div id="newsTop"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
         <h2>내 한국 핵심 종목 4선</h2>
         <span class="section-note">행 클릭 시 아래 상세 분석·목표가 계산기로 이동</span>
       </div>
@@ -1094,7 +1111,7 @@ textarea { min-height: 92px; resize: vertical; }
   <section id="tab-notes" class="panel">
     <div class="card">
       <div class="section-head">
-        <h2>오늘의 주요 뉴스 헤드라인 (0토큰 RSS 자동 수집)</h2>
+        <h2>주요 뉴스 헤드라인</h2>
         <span class="section-note">클릭 시 원문 기사 이동</span>
       </div>
       <div id="newsHeadlineList"></div>
@@ -1246,8 +1263,8 @@ textarea { min-height: 92px; resize: vertical; }
 {
   "meta": {
     "version": "3.0.0",
-    "dateShort": "2026.12.27 22:18",
-    "updatedAt": "2026-12-27 22:18 KST",
+    "dateShort": "2026.12.27 22:29",
+    "updatedAt": "2026-12-27 22:29 KST",
     "fgDate": "2026-12-27 기준",
     "verdictStage": "탈출 3단계 (경고 3/4) · 회복 3단계",
     "verdictShort": "탈출 3단계",
@@ -1255,8 +1272,8 @@ textarea { min-height: 92px; resize: vertical; }
     "macroBadge": "탈출 3단계 · 경고 3/4",
     "macroBadgeLevel": "red",
     "macroSummary": "탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.",
-    "mailboxSummary": "• 판정: 탈출 3단계 (경고 3/4) · 회복 3단계\n• 요약(0토큰 룰 엔진 (API 폴백)): [자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%\n• 환율/금리: USDKRW 1,332.78원, US10Y 5.0279998779296875%, DXY 106.05999755859375\n• 한국 4선: 현대자동차(+3.16%) · 삼성전자(+1.60%) · SK하이닉스(+0.08%) · 삼성SDI(-0.93%)",
-    "summaryMode": "0토큰 룰 엔진 (API 폴백)",
+    "mailboxSummary": "• 판정: 탈출 3단계 (경고 3/4) · 회복 3단계\n• 요약(0토큰 룰 엔진): [자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%\n• 환율/금리: USDKRW 1,332.78원, US10Y 5.03%, DXY 106.06\n• 한국 4선: 현대자동차(+3.16%) · 삼성전자(+1.60%) · SK하이닉스(+0.08%) · 삼성SDI(-0.93%)",
+    "summaryMode": "0토큰 룰 엔진",
     "usdkrw": 1332.78
   },
   "indices": [
@@ -1539,89 +1556,89 @@ textarea { min-height: 92px; resize: vertical; }
     "liquidity": {
       "total": {
         "label": "전체 크립토 시총 (TOTAL)",
-        "val": "$1.807T",
-        "diff": "$-65.49B",
-        "pct": -3.5,
-        "rawB": 1807.24
+        "val": "$1.806T",
+        "diff": "$-65.39B",
+        "pct": -3.49,
+        "rawB": 1806.44
       },
       "total3": {
         "label": "알트코인 시총 (TOTAL3)",
-        "val": "$609.65B",
+        "val": "$609.40B",
         "diff": "BTC·ETH 제외",
-        "pct": -3.5,
-        "rawB": 609.65
+        "pct": -3.49,
+        "rawB": 609.4
       },
       "btcD": {
         "label": "비트코인 도미넌스 (BTC.D)",
         "val": "55.48%",
-        "diff": "-0.61%p",
-        "pct": -0.61
+        "diff": "-0.00%p",
+        "pct": -0.0
       },
       "stableD": {
         "label": "스테이블 도미넌스 (USDT+USDC)",
         "val": "13.23%",
-        "diff": "-0.03%p",
-        "pct": -0.03
+        "diff": "-0.00%p",
+        "pct": -0.0
       }
     },
     "btc": {
-      "spotUsd": 49845.0,
-      "spotPct": 0.95,
-      "perpUsd": 49803.9,
-      "perpPct": 0.86,
-      "krwPrice": 67233000,
-      "krwDiff": "+658,000",
-      "krwPct": 0.99
+      "spotUsd": 49826.0,
+      "spotPct": 1.06,
+      "perpUsd": 49817.7,
+      "perpPct": 1.01,
+      "krwPrice": 67212000,
+      "krwDiff": "+637,000",
+      "krwPct": 0.96
     },
     "coins": [
       {
         "id": "BTCUSDT",
         "name": "비트코인 (BTC/USDT)",
-        "price": "$49,845.00",
-        "diff": "+467.92",
-        "pct": 0.95
+        "price": "$49,826.00",
+        "diff": "+524.80",
+        "pct": 1.06
       },
       {
         "id": "BTCKRW",
         "name": "비트코인 원화 (BTC/KRW)",
-        "price": "67,233,000원",
-        "diff": "+658,000",
-        "pct": 0.99
+        "price": "67,212,000원",
+        "diff": "+637,000",
+        "pct": 0.96
       },
       {
         "id": "BTCUSDT.P",
         "name": "비트코인 선물 (BTC Perp)",
-        "price": "$49,803.9",
+        "price": "$49,817.7",
         "diff": "OKX Perp",
-        "pct": 0.86
+        "pct": 1.01
       },
       {
         "id": "ETHUSDT",
         "name": "이더리움 (ETH/USDT)",
-        "price": "$1,594.23",
-        "diff": "+16.59",
-        "pct": 1.05
+        "price": "$1,594.20",
+        "diff": "+17.73",
+        "pct": 1.12
       },
       {
         "id": "XRPUSDT",
         "name": "리플 (XRP/USDT)",
-        "price": "$0.8064",
-        "diff": "-0.0001",
-        "pct": -0.01
+        "price": "$0.8055",
+        "diff": "+0.0001",
+        "pct": 0.01
       },
       {
         "id": "DOGEUSDT",
         "name": "도지코인 (DOGE/USDT)",
-        "price": "$0.04886",
-        "diff": "-0.00042",
-        "pct": -0.85
+        "price": "$0.04882",
+        "diff": "-0.00038",
+        "pct": -0.78
       },
       {
         "id": "SHIBUSDT",
         "name": "시바이누 (SHIB/USDT)",
         "price": "$0.00000320",
         "diff": "+0.00000004",
-        "pct": 1.21
+        "pct": 1.39
       }
     ]
   },
@@ -2017,12 +2034,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "크립토 · GLOBAL",
       "currency": "$",
       "baseDate": "2026-12-27",
-      "priceNum": 49785.91,
-      "price": "$49,785.91",
-      "diff": "+488.27",
-      "pct": 0.99,
+      "priceNum": 49801.84,
+      "price": "$49,801.84",
+      "diff": "+504.20",
+      "pct": 1.02,
       "verdict": "중립 · 추세 관찰",
-      "sub": "100일선($68,714.10) 대비 -27.5% · ATR 4.6% · RSI 56.6",
+      "sub": "100일선($68,714.26) 대비 -27.5% · ATR 4.6% · RSI 56.7",
       "stats": [
         [
           "BTC/USDT 현물",
@@ -2050,59 +2067,59 @@ textarea { min-height: 92px; resize: vertical; }
       "guards": [
         [
           "상단 돌파선 (+2ATR)",
-          "$54,370.06",
+          "$54,385.99",
           "현재 대비 +9.2%"
         ],
         [
           "1차 익절선 (+1.5ATR)",
-          "$53,224.02",
+          "$53,239.95",
           "현재 대비 +6.9%"
         ],
         [
           "핵심 지지선 (-1.5ATR)",
-          "$46,347.80",
+          "$46,363.73",
           "현재 대비 -6.9%"
         ],
         [
           "최종 손절선 (-2.5ATR)",
-          "$44,055.72",
+          "$44,071.65",
           "현재 대비 -11.5%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 84.9"
+          "현재 85.1"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 89.4"
+          "현재 89.6"
         ],
         [
           "CCI ≤ -130",
-          "현재 122.0"
+          "현재 122.2"
         ],
         [
           "RSI ≤ 28",
-          "현재 56.6"
+          "현재 56.7"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 84.9"
+          "현재 85.1"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 89.4"
+          "현재 89.6"
         ],
         [
           "CCI ≥ +140",
-          "현재 122.0"
+          "현재 122.2"
         ],
         [
           "RSI ≥ 75",
-          "현재 56.6"
+          "현재 56.7"
         ]
       ]
     },
@@ -2113,12 +2130,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "크립토 · GLOBAL",
       "currency": "$",
       "baseDate": "2026-12-27",
-      "priceNum": 1592.34,
-      "price": "$1,592.34",
-      "diff": "+14.26",
-      "pct": 0.9,
+      "priceNum": 1593.56,
+      "price": "$1,593.56",
+      "diff": "+15.48",
+      "pct": 0.98,
       "verdict": "중립 · 추세 관찰",
-      "sub": "100일선($2,063.93) 대비 -22.8% · ATR 5.4% · RSI 60.9",
+      "sub": "100일선($2,063.94) 대비 -22.8% · ATR 5.4% · RSI 61.0",
       "stats": [
         [
           "ETH/USDT",
@@ -2146,59 +2163,59 @@ textarea { min-height: 92px; resize: vertical; }
       "guards": [
         [
           "상단 돌파선 (+2ATR)",
-          "$1,764.74",
+          "$1,765.96",
           "현재 대비 +10.8%"
         ],
         [
           "1차 익절선 (+1.5ATR)",
-          "$1,721.64",
+          "$1,722.86",
           "현재 대비 +8.1%"
         ],
         [
           "핵심 지지선 (-1.5ATR)",
-          "$1,463.04",
+          "$1,464.26",
           "현재 대비 -8.1%"
         ],
         [
           "최종 손절선 (-2.5ATR)",
-          "$1,376.84",
+          "$1,378.06",
           "현재 대비 -13.5%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 85.4"
+          "현재 85.8"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 90.2"
+          "현재 90.6"
         ],
         [
           "CCI ≤ -130",
-          "현재 121.0"
+          "현재 121.4"
         ],
         [
           "RSI ≤ 28",
-          "현재 60.9"
+          "현재 61.0"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 85.4"
+          "현재 85.8"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 90.2"
+          "현재 90.6"
         ],
         [
           "CCI ≥ +140",
-          "현재 121.0"
+          "현재 121.4"
         ],
         [
           "RSI ≥ 75",
-          "현재 60.9"
+          "현재 61.0"
         ]
       ]
     },
@@ -2463,52 +2480,52 @@ textarea { min-height: 92px; resize: vertical; }
   },
   "news": [
     {
-      "title": "[e마켓클로징] 로봇 기대 현대차 15% 급등···코스피 2.72%↑ - 시사저널e",
-      "source": "한국증시 · 시사저널e",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBnNXEzZnJ3RkF2cnBkZ1lMWVl6eVhZMmxUSHFHV1MwajBTOXhKWVhfd0xyMURwTldPbTM4eldSVTlIdzFucW9ONUVVazY0N0tmZ29jUzU0ZEtaeFROTExKOTNpVG9FTzlNZlN2Tlg5ejhOUQ?oc=5",
-      "published": "Mon, 21 Dec 2026"
+      "title": "\"확전·고유가 없으면 하반기 달러 약세\"…내년 외환시장 시나리오 - 뉴시스",
+      "source": "한국증시 · 뉴시스",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfVloxLTJmLXlTNlZjdmJZMy1UZnZRVC1OOUdlT1pJUXhZenhVUWs5bk1xal9aTHVQWm14QlRzWE9WUkVPUWF4NFl6VDZNbS01UFUzeFBzRE5wRkhCV3NKWNIBeEFVX3lxTFB0VmM5SElidWtxSlNLSl9sSjdkaFpIZDhXZFVjNkQxT2dIXzR5dTNUVnZIS18yeXpCNjAxanVnQXFnN21nOEJCVWJFRGE5Sl9EQi1aRW4xT0k1NkdWN09aU2VvMVF5QUpIUHZtZkhJeDlFWlN1X05wSg?oc=5",
+      "published": "12/27 17:01"
     },
     {
-      "title": "기관 1.5조원 순매수에 코스피 이틀 연속 상승…5246.43 마감 - https://www.theconnectmoney.com/",
+      "title": "[클로징 벨 위클리] 490개 종목이 내렸는데 코스피는 왜 올랐을까 - https://www.standingout.kr/",
+      "source": "한국증시 · https://www.standingout.kr/",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZT1VueTNJZ2xuSFd5UjJlOVJCb3pEZ2RHMGxKUTR0MTFuVENSS2dIZjlpZURwN1kwVkFvcGh3ZUF6ajNqNjYwM2pHSm1UV0tJQTBZUU1JbDY2QmdaMzY4d2U0Z3NFaDlzRTNZ?oc=5",
+      "published": "12/27 13:02"
+    },
+    {
+      "title": "[IF투자전략] 원·달러 환율 1200원 시대가 온다면… 대한항공과 현대차의 다른 셈법 - https://www.theconnectmoney.com/",
       "source": "한국증시 · https://www.theconnectmoney.com/",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80OExHUzN0ZFBSbDd6b295S0ZWamM2X0dMYURValhkWFFGTHhxaE4yczVyR1YtczA2b2dVWEtiX3FBSlNab0JaZmh3c2RUa2FHbW9DWjAwLUVkb29LR0ZMWg?oc=5",
-      "published": "Thu, 24 Dec 2026"
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93VFRXT19kUlJabEQtc1prQW9jaGNoa2p2ODF5Z0tFMFlCbzVSWW1oNGVGZi1PVFlieDhMVWFYRlhkWFhQdzRvb3pZRjE1ZzRiWTh2NERRREJaRkN5dEMyQQ?oc=5",
+      "published": "12/27 12:27"
     },
     {
-      "title": "코스피, 2.72% 상승한 5,290.34 마감…원·달러 환율, 3거래일 연속 하락 - 청년일보",
-      "source": "한국증시 · 청년일보",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5XX3lYRFBHalRIcXlYUUtCZ3VlaS1ORnZvOGYyVnktSGEwZjQ4QW5lRWdHVG1xaHpxbTRaLWE3N2s0U2J6SmU2b1FEUC1TdWlDelFJVEtmQUV4NTZ5MDhxVHkzOEMweEU?oc=5",
-      "published": "Mon, 21 Dec 2026"
+      "title": "삼전닉스 주춤하자 현대차 펄펄…자동차 아닌 로봇이 띄운 주가 [주간 증시해설서] - 더스쿠프",
+      "source": "한국증시 · 더스쿠프",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00X3lBZWl2akpHcTNpaGNZb0xidUpwb2NVRDhmY0hoQmNvY0ZheE9OclZXaWlPUnhwWHBsZ3l3NkVaZnZYVFI3bGdOWnAxT3M0c2xraW9IUUxqYk9LajAtSzYwb3RfTGg3dHJ1TXFn?oc=5",
+      "published": "12/26 10:05"
     },
     {
-      "title": "코스피, 기관 1조5000억원대 순매수에 5246.43 마감…이틀 연속 상승 - https://www.ppss.kr/",
-      "source": "한국증시 · https://www.ppss.kr/",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OaHUwLUtUNU1Hcl9xUEp2X2Jqa0l3aE9TNHdsb1JyQlJFbjBEbGRvR3V4MnhJMHhfRF9kVnpLZ2NpOV9qMHJUem9rNG5kd1kydEl0UWxlV2MzLXd3U0FBeDdkamE?oc=5",
-      "published": "Thu, 24 Dec 2026"
+      "title": "[서학개미 레이더] 연말 4거래일 63% 올랐지만…최근 10년은 4승 6패 - 코인리더스",
+      "source": "글로벌매크로 · 코인리더스",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9uZ3hNMmM2Tkc4MmJ2NEhtN21lTUlQanpQd3ozdmJKZEJqeVh0Y0JOR2lreW03TmJBMUxtdV9DbDlLOW1VODVrWktR?oc=5",
+      "published": "12/27 20:48"
     },
     {
-      "title": "코스피 5290선 마감… 현대차 15% 삼성전자 4% 상승 - 뉴스클레임",
-      "source": "한국증시 · 뉴스클레임",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GdnVueGl2amJTS29WMTJIQk9TOU0tS1BrT21qWTBjQnJONmdoMzBwZU1Cc3JCNlpIbXJ1cDlyTHdvUXljYmNCOUUyNUFxNGdyN1JvbFFHVUQ1MVdaV1BMZWIwRjNwVHhNM01NZ0xHdEnSAXRBVV95cUxQR1hpMndLd1BEQm9OclJ1aC10M2prVUdUcU84RlJwdmFVRGp0U042NVdDRVlYd0lrZEFHODBUZVVSeG1taEZZRTRiU1R5ZlBydkNzdktTOXVTalhvRGZ6aUM2V2ZMc1NvYTBraW1lazItZWxWUQ?oc=5",
-      "published": "Mon, 21 Dec 2026"
-    },
-    {
-      "title": "비트코인, 나스닥100 선물 8%대 반등에도 약세…ETF 자금 이탈 부담 - 블루밍비트",
+      "title": "\"비트코인, 내년 금보다 부진할 것…적정가는 3만2000달러\" - 블루밍비트",
       "source": "글로벌매크로 · 블루밍비트",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrQzNnQkx2azVvWVQ1aGhySXUyWHdxdjBhVDd2SE44U0R3enpraHpZSENNVmpsZFB4Yl9ZeUNMWjNROGNnMnpRUGEtY0w0UGJv?oc=5",
-      "published": "Mon, 21 Dec 2026"
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1vNXc5UDhoVjNUM1R4Qm1PbTNkbklKOUl1emVOZlhpaDhIS2RNOTUtY3l0NW5rckJJODJXNU8tbG5GTlhhRzhfLVJiWEhNUXJ0?oc=5",
+      "published": "12/26 22:29"
     },
     {
-      "title": "[퇴근길시황] 나스닥 내리자 비트코인 5% 반등… 코스피 5220선 회복, 美물가 주목 - 블록미디어",
-      "source": "글로벌매크로 · 블록미디어",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5paWozR0FPb2o0RFFENzRpa1NNRUxDckFBWGpOV0NHdmJMUlQ1WWFlbTRaRDhNd0JkZC0zN2RPYkxEeFRZYnp4TUUydFowaEJ3cVg4cUY2Wk0?oc=5",
-      "published": "Wed, 23 Dec 2026"
+      "title": "27년 1월 1주차 핵심 주간 투자전략 / 지난주 1주 단기종목 수익률 +3.48%! - 네이버 프리미엄콘텐츠",
+      "source": "글로벌매크로 · 네이버 프리미엄콘텐츠",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQajgwT2c5Z09tSVpjdFhYbG14VlJNUHdVUE5YN2ZINVg4cmp3Z1pRSVUxRy1IeUotVWx4X3htWXkzZExvWXo1S2lFUkhONW42dGhTV2VIckpYcTVKTkZrOWgtazVlMUNyY1V5S2RORFpzZ1g4dzZ5NE9aSDNfM2VEeGhhRUl4WjRHa2ltLXl0NWJoWkZnczM0?oc=5",
+      "published": "12/26 20:21"
     },
     {
-      "title": "나스닥 종일 거래 시작…비트코인 급락 멈춰 - 코리아리포트",
-      "source": "글로벌매크로 · 코리아리포트",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OLW54RVVQeWlrNllDRDdHWDdJeS1TYm1LSmpRWkU0TlJ4Z01GTmF1b3lpU3BfbG5PczZWQlhlczZoR0lDU3RPdFI2d0FpV2M1NkpJRm9yd0dkdzBMRjR0Qmg1aWhuSURIZldpamp2c2U?oc=5",
-      "published": "Sun, 06 Dec 2026"
+      "title": "[숏폼뉴스] 2026년 12월 넷째 주, 시장과 상품 변화율 - 기호일보",
+      "source": "글로벌매크로 · 기호일보",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnemw0QmF4Q1dfOW85c0x1VUdYTFAyNFRiWTZOdUlyby14YmlHOTI2b3pJa3RESjZBb0FDTGRVVW1URkFnRTBpbGYtNzB3VHZlVG95QU5wYThoak5teHpHdll6ajk4YjFyR1kzR3MyZw?oc=5",
+      "published": "12/26 09:30"
     }
   ],
   "notes": [
@@ -2519,7 +2536,7 @@ textarea { min-height: 92px; resize: vertical; }
       "month": "2026-12",
       "tag": "자동",
       "title": "[자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%",
-      "body": "1) 거시 판정: 탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.\n2) 지수·환율: 코스피 5,246.43(+0.44%), S&P500 7,430.93(+0.71%), 필라델피아 반도체(SOX) 9,743.25(-0.90%), 원/달러 1,332.78원(-0.26%), 미 10년물 5.03%.\n3) 관심 한국주: 현대자동차(+3.16%), 삼성전자(+1.60%), SK하이닉스(+0.08%), 삼성SDI(-0.93%).\n4) 크립토: BTC $49,845(+0.95%), TOTAL $1.807T, 스테이블 도미넌스 13.23%.\n5) 참고 헤드라인: [e마켓클로징] 로봇 기대 현대차 15% 급등···코스피 2.72%↑ - 시사저널e / 기관 1.5조원 순매수에 코스피 이틀 연속 상승…5246.43 마감 - https://www.theconnectmoney.com/"
+      "body": "1) 거시 판정: 탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.\n2) 지수·환율: 코스피 5,246.43(+0.44%), S&P500 7,430.93(+0.71%), 필라델피아 반도체(SOX) 9,743.25(-0.90%), 원/달러 1,332.78원(-0.26%), 미 10년물 5.03%.\n3) 관심 한국주: 현대자동차(+3.16%), 삼성전자(+1.60%), SK하이닉스(+0.08%), 삼성SDI(-0.93%).\n4) 크립토: BTC $49,826(+1.06%), TOTAL $1.806T, 스테이블 도미넌스 13.23%.\n5) 참고 헤드라인: \"확전·고유가 없으면 하반기 달러 약세\"…내년 외환시장 시나리오 - 뉴시스 / [클로징 벨 위클리] 490개 종목이 내렸는데 코스피는 왜 올랐을까 - https://www.standingout.kr/"
     },
     {
       "id": "n_20261225",
@@ -3216,9 +3233,22 @@ textarea { min-height: 92px; resize: vertical; }
   }
 
   function renderNews() {
-    const box = document.getElementById("newsHeadlineList");
-    if (!box) return;
     const news = Array.isArray(DATA.news) ? DATA.news : [];
+    fillNews(document.getElementById("newsTop"), news.slice(0, 5));
+    fillNews(document.getElementById("newsHeadlineList"), news);
+  }
+
+  function renderBrief() {
+    const note = (DATA.notes || [])[0] || {};
+    const mode = DATA.meta.summaryMode || "";
+    document.getElementById("briefMode").textContent = `${note.date || ""} · ` + (mode.startsWith("AI") ? mode
+      : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설");
+    document.getElementById("briefTitle").textContent = (note.title || "아직 해설이 없습니다").replace(/^\[(자동룰|AI요약)\]\s*/, "");
+    document.getElementById("briefBody").textContent = note.body || "";
+  }
+
+  function fillNews(box, news) {
+    if (!box) return;
     if (!news.length) {
       box.innerHTML = `<div class="empty">수집된 헤드라인이 없습니다.</div>`;
       return;
@@ -3671,6 +3701,7 @@ textarea { min-height: 92px; resize: vertical; }
     renderMacro();
     renderFG("nasdaq");
     renderCrypto();
+    renderBrief();
     renderNews();
     renderNotes();
     renderPromptBox();

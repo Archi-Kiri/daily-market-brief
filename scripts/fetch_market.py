@@ -19,6 +19,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -306,26 +307,35 @@ def fetch_rss_headlines(limit: int = 8) -> List[Dict[str, str]]:
         ("한국증시", "https://news.google.com/rss/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC+%ED%99%98%EC%9C%A8+%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90+%ED%98%84%EB%8C%80%EC%B0%A8&hl=ko&gl=KR&ceid=KR:ko"),
         ("글로벌매크로", "https://news.google.com/rss/search?q=%EB%AF%B8%EA%B5%AD+%EA%B5%AD%EC%B1%84%EA%B8%88%EB%A6%AC+%EB%82%98%EC%8A%A4%EB%8B%A5+%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8&hl=ko&gl=KR&ceid=KR:ko"),
     ]
+    now = datetime.now(KST)
     results: List[Dict[str, str]] = []
     seen: set = set()
     for tag, url in feeds:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=12)
-            resp.raise_for_status()
-            root = ET.fromstring(resp.content)
-            for item in root.findall(".//item")[:5]:
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "#").strip()
-                pub = (item.findtext("pubDate") or "").strip()[:16]
-                src = item.findtext("source") or tag
-                if title and title not in seen:
-                    seen.add(title)
-                    results.append({
-                        "title": title,
-                        "source": f"{tag} · {src}",
-                        "link": link,
-                        "published": pub,
-                    })
+            # Prefer the last 2 days; widen for long weekends, never older than a week
+            for days in (2, 4, 7):
+                resp = requests.get(url.replace("&hl=", f"+when:{days}d&hl=", 1), headers=HEADERS, timeout=12)
+                resp.raise_for_status()
+                found = []
+                for item in ET.fromstring(resp.content).findall(".//item"):
+                    title = (item.findtext("title") or "").strip()
+                    try:
+                        when = parsedate_to_datetime(item.findtext("pubDate") or "").astimezone(KST)
+                    except (TypeError, ValueError):
+                        continue
+                    if title and title not in seen and now - when <= timedelta(days=days):
+                        found.append((when, title, item))
+                if len(found) >= 3 or days == 7:
+                    break
+            # Keep the search engine's relevance order for picking, newest first for display
+            for when, title, item in sorted(found[:limit // 2], key=lambda x: x[0], reverse=True):
+                seen.add(title)
+                results.append({
+                    "title": title,
+                    "source": f"{tag} · {item.findtext('source') or tag}",
+                    "link": (item.findtext("link") or "#").strip(),
+                    "published": when.strftime("%m/%d %H:%M"),
+                })
         except Exception as exc:
             print(f"[WARN] RSS failed ({tag}): {exc}", file=sys.stderr)
     return results[:limit]
@@ -952,7 +962,7 @@ def run_live_update(prev_data: Dict[str, Any]) -> Dict[str, Any]:
     data["meta"]["mailboxSummary"] = (
         f"• 판정: {data['meta']['verdictStage']}\n"
         f"• 요약({mode_label}): {final_title}\n"
-        f"• 환율/금리: USDKRW {fx_val:,.2f}원, US10Y {us10_val if us10_val else '—'}%, DXY {dxy_val if dxy_val else '—'}\n"
+        f"• 환율/금리: USDKRW {fx_val:,.2f}원, US10Y {f'{us10_val:.2f}' if us10_val else '—'}%, DXY {f'{dxy_val:.2f}' if dxy_val else '—'}\n"
         f"• 한국 4선: {kr_line}"
     )
 

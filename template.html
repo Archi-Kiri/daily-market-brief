@@ -903,6 +903,23 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
+        <h2>오늘의 시황 해설</h2>
+        <span class="section-note" id="briefMode"></span>
+      </div>
+      <div id="briefTitle" style="font-weight:700;font-size:15px;line-height:1.5;margin-bottom:8px"></div>
+      <div id="briefBody" style="white-space:pre-line;font-size:13.5px;line-height:1.7"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>주요 뉴스</h2>
+        <span class="section-note">누르면 원문 기사로 이동 · 전체는 브리핑 노트 탭</span>
+      </div>
+      <div id="newsTop"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
         <h2>내 한국 핵심 종목 4선</h2>
         <span class="section-note">행 클릭 시 아래 상세 분석·목표가 계산기로 이동</span>
       </div>
@@ -1094,7 +1111,7 @@ textarea { min-height: 92px; resize: vertical; }
   <section id="tab-notes" class="panel">
     <div class="card">
       <div class="section-head">
-        <h2>오늘의 주요 뉴스 헤드라인 (0토큰 RSS 자동 수집)</h2>
+        <h2>주요 뉴스 헤드라인</h2>
         <span class="section-note">클릭 시 원문 기사 이동</span>
       </div>
       <div id="newsHeadlineList"></div>
@@ -2753,9 +2770,22 @@ textarea { min-height: 92px; resize: vertical; }
   }
 
   function renderNews() {
-    const box = document.getElementById("newsHeadlineList");
-    if (!box) return;
     const news = Array.isArray(DATA.news) ? DATA.news : [];
+    fillNews(document.getElementById("newsTop"), news.slice(0, 5));
+    fillNews(document.getElementById("newsHeadlineList"), news);
+  }
+
+  function renderBrief() {
+    const note = (DATA.notes || [])[0] || {};
+    const mode = DATA.meta.summaryMode || "";
+    document.getElementById("briefMode").textContent = `${note.date || ""} · ` + (mode.startsWith("AI") ? mode
+      : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설");
+    document.getElementById("briefTitle").textContent = (note.title || "아직 해설이 없습니다").replace(/^\[(자동룰|AI요약)\]\s*/, "");
+    document.getElementById("briefBody").textContent = note.body || "";
+  }
+
+  function fillNews(box, news) {
+    if (!box) return;
     if (!news.length) {
       box.innerHTML = `<div class="empty">수집된 헤드라인이 없습니다.</div>`;
       return;
@@ -3208,6 +3238,7 @@ textarea { min-height: 92px; resize: vertical; }
     renderMacro();
     renderFG("nasdaq");
     renderCrypto();
+    renderBrief();
     renderNews();
     renderNotes();
     renderPromptBox();
