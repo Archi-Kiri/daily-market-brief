@@ -877,7 +877,7 @@ textarea { min-height: 92px; resize: vertical; }
     <div class="brand">
       <div class="emblem">길</div>
       <div class="brand-text">
-        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v4.0</span></h1>
+        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v4.1</span></h1>
         <div class="brand-sub">GLOBAL MARKET · MACRO · CRYPTO · CROSS-CHECK</div>
       </div>
     </div>
@@ -903,7 +903,7 @@ textarea { min-height: 92px; resize: vertical; }
         <h2>핵심 시장 한눈에</h2>
         <span class="section-note" id="pulseTimestamp">2026-12-25 21:25 KST 기준</span>
       </div>
-      <div id="pulseGrid" class="kv-grid kv-grid-6"></div>
+      <div id="pulseGrid" class="kv-grid kv-grid-4"></div>
     </div>
 
     <div class="card">
@@ -2221,6 +2221,8 @@ textarea { min-height: 92px; resize: vertical; }
     const findCom = id => DATA.commodities.find(x => x.id === id) || {};
     const kospi = findIdx("KOSPI");
     const spx = findIdx("SPX");
+    const kosdaq = findIdx("KOSDAQ");
+    const ewy = (DATA.extendedMacro || []).find(x => x.id === "EWY") || {};
     const sox = findIdx("SOX");
     const fx = findCom("USDKRW");
     const us10y = findCom("US10Y");
@@ -2228,6 +2230,8 @@ textarea { min-height: 92px; resize: vertical; }
 
     const items = [
       { label: "코스피", val: kospi.value, sub: `${kospi.diff} (${fmtPct(kospi.pct)})`, cls: dirClass(kospi.pct), src: kospi },
+      { label: "코스닥", val: kosdaq.value, sub: `${kosdaq.diff} (${fmtPct(kosdaq.pct)})`, cls: dirClass(kosdaq.pct), src: kosdaq },
+      { label: "한국 주식 ETF (미국 EWY)", val: ewy.price ? `$${ewy.price}` : "—", sub: ewy.price ? `${ewy.diff} (${fmtPct(ewy.pct)})` : "수집 전", cls: dirClass(ewy.pct), src: ewy },
       { label: "S&P500 (미국)", val: spx.value, sub: `${spx.diff} (${fmtPct(spx.pct)})`, cls: dirClass(spx.pct), src: spx },
       { label: "원/달러 환율", val: `${fx.value}원`, sub: `${fx.diff} (${fmtPct(fx.pct)})`, cls: dirClass(fx.pct), src: fx },
       { label: "미 10년물 금리", val: `${us10y.value}%`, sub: `${us10y.diff} (${fmtPct(us10y.pct)})`, cls: "", src: us10y },
