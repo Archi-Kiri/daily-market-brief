@@ -1230,18 +1230,18 @@ textarea { min-height: 92px; resize: vertical; }
 {
   "meta": {
     "version": "3.0.0",
-    "dateShort": "2026.12.25 21:25",
-    "updatedAt": "2026-12-25 21:25 KST",
-    "fgDate": "2026-12-24 기준",
-    "verdictStage": "탈출 3단계 (경고 3/4) · 회복 1단계",
+    "dateShort": "2026.12.27 22:18",
+    "updatedAt": "2026-12-27 22:18 KST",
+    "fgDate": "2026-12-27 기준",
+    "verdictStage": "탈출 3단계 (경고 3/4) · 회복 3단계",
     "verdictShort": "탈출 3단계",
-    "verdictSub": "회복 1단계 · 관망 우선",
+    "verdictSub": "회복 3단계 · 강력 방어",
     "macroBadge": "탈출 3단계 · 경고 3/4",
-    "macroBadgeLevel": "amber",
-    "macroSummary": "탈출 3단계(경고 3/4: DXY ≥106, 미10년물 ≥4.5%, QQQ 100일선 하회) / 회복 1단계(VIX 25↓ 유지). 달러 106선·환율 1,342원대·미 10년물 5.03% 동시 부담 구간이므로 추격 매수보다 현금 버퍼 유지 권장.",
-    "mailboxSummary": "• 판정: 탈출 3단계(경고 3/4) · 회복 1단계\n• 강점: S&P500 50/200일선 동시 회복, VIX 14.82 안정, 크립토 스테이블 도미넌스 하락(-1.61%)\n• 부담: US10Y 5.03%, DXY 106.123, USDKRW 1,342.13(+0.65%), SOX -0.90%\n• 한국주: 현대차(+3.16%)·삼성전자(+1.60%) 강세 vs 삼성SDI(-0.93%) 약세",
-    "summaryMode": "초기 스냅샷",
-    "usdkrw": 1342.13
+    "macroBadgeLevel": "red",
+    "macroSummary": "탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.",
+    "mailboxSummary": "• 판정: 탈출 3단계 (경고 3/4) · 회복 3단계\n• 요약(0토큰 룰 엔진 (API 폴백)): [자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%\n• 환율/금리: USDKRW 1,332.78원, US10Y 5.0279998779296875%, DXY 106.05999755859375\n• 한국 4선: 현대자동차(+3.16%) · 삼성전자(+1.60%) · SK하이닉스(+0.08%) · 삼성SDI(-0.93%)",
+    "summaryMode": "0토큰 룰 엔진 (API 폴백)",
+    "usdkrw": 1332.78
   },
   "indices": [
     {
@@ -1250,23 +1250,15 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "5,246.43",
       "diff": "+22.99",
       "pct": 0.44,
-      "note": "12/24 종가"
+      "note": "2026-12-24 기준"
     },
     {
       "id": "KOSDAQ",
       "name": "코스닥",
       "value": "737.23",
-      "diff": "-3.33",
+      "diff": "-3.30",
       "pct": -0.45,
-      "note": "12/24 종가"
-    },
-    {
-      "id": "K200_D",
-      "name": "코스피200 주간선물",
-      "value": "796.75",
-      "diff": "+6.55",
-      "pct": 0.83,
-      "note": "12/24 정규장"
+      "note": "2026-12-24 기준"
     },
     {
       "id": "K200_N",
@@ -1274,7 +1266,15 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "795.00",
       "diff": "-1.75",
       "pct": -0.22,
-      "note": "12/25 06:00 마감"
+      "note": "12/25 06:00 마감 · 자동갱신 안 됨"
+    },
+    {
+      "id": "K200_D",
+      "name": "코스피200 주간선물",
+      "value": "796.75",
+      "diff": "+6.55",
+      "pct": 0.83,
+      "note": "12/24 정규장 · 자동갱신 안 됨"
     },
     {
       "id": "SPX",
@@ -1282,7 +1282,7 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "7,430.93",
       "diff": "+52.49",
       "pct": 0.71,
-      "note": "50·200일선 동시 회복"
+      "note": "2026-12-24 기준"
     },
     {
       "id": "NDQ",
@@ -1290,129 +1290,121 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "28,003.51",
       "diff": "+138.47",
       "pct": 0.5,
-      "note": "12/25 기준"
-    },
-    {
-      "id": "USTECH100",
-      "name": "US Tech 100 CFD",
-      "value": "27,978.4",
-      "diff": "+65.5",
-      "pct": 0.23,
-      "note": "실시간 CFD"
+      "note": "2026-12-24 기준"
     },
     {
       "id": "SOX",
       "name": "필라델피아 반도체",
       "value": "9,743.25",
-      "diff": "-0.90%",
+      "diff": "-88.02",
       "pct": -0.9,
-      "note": "12/24 마감"
+      "note": "2026-12-24 기준"
     },
     {
       "id": "NQ_F",
       "name": "나스닥100 선물 (NQ)",
-      "value": "28,272.50",
-      "diff": "+0.46%",
-      "pct": 0.46,
-      "note": "12/24 조기마감"
+      "value": "28,246.50",
+      "diff": "+104.00",
+      "pct": 0.37,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "ES_F",
       "name": "S&P500 선물 (ES)",
-      "value": "7,494.25",
-      "diff": "+0.71%",
-      "pct": 0.71,
-      "note": "12/24 조기마감"
+      "value": "7,490.25",
+      "diff": "+48.75",
+      "pct": 0.66,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "IXIC",
       "name": "나스닥 종합",
       "value": "25,187.15",
-      "diff": "+0.63%",
+      "diff": "+158.19",
       "pct": 0.63,
-      "note": "12/24 조기마감"
+      "note": "2026-12-24 기준"
     }
   ],
   "commodities": [
     {
       "id": "USDKRW",
       "name": "원/달러 환율 (USDKRW)",
-      "value": "1,342.13",
+      "value": "1,332.78",
       "unit": "원",
-      "diff": "+8.70",
-      "pct": 0.65,
-      "note": "최근 3개월 -1.69%"
+      "diff": "-3.47",
+      "pct": -0.26,
+      "note": "2026-12-26 기준"
     },
     {
       "id": "DXY",
       "name": "달러 인덱스 (DXY)",
-      "value": "106.123",
+      "value": "106.060",
       "unit": "",
-      "diff": "-0.229",
-      "pct": -0.22,
-      "note": "106선 상단 압박"
+      "diff": "-0.310",
+      "pct": -0.29,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "US10Y",
       "name": "미 국채 10년물 (US10Y)",
       "value": "5.03",
       "unit": "%",
-      "diff": "+0.01",
-      "pct": 0.2,
-      "note": "5% 돌파 4거래일째"
+      "diff": "0.00",
+      "pct": 0.0,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "US02Y",
       "name": "미 국채 2년물 (US02Y)",
-      "value": "4.86",
+      "value": "4.85",
       "unit": "%",
       "diff": "-0.01",
-      "pct": -0.12,
-      "note": "정책금리 민감"
+      "pct": -0.21,
+      "note": "FRED 2026-12-22"
     },
     {
       "id": "GOLD",
       "name": "금 (GOLD)",
-      "value": "3,636.35",
+      "value": "3,651.50",
       "unit": "$",
-      "diff": "+10.84",
-      "pct": 0.3,
-      "note": "안전자산 강보합"
+      "diff": "+32.90",
+      "pct": 0.91,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "CL1",
       "name": "WTI 원유 선물 (CL1!)",
-      "value": "80.93",
+      "value": "80.63",
       "unit": "$",
-      "diff": "-0.36",
-      "pct": -0.44,
-      "note": "80달러선 등락"
+      "diff": "-0.66",
+      "pct": -0.81,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "COPPER",
       "name": "구리 선물 (COPPER)",
-      "value": "5.5106",
+      "value": "5.5125",
       "unit": "$",
-      "diff": "+0.0044",
-      "pct": 0.08,
-      "note": "실물경기 선행지표"
+      "diff": "+0.1015",
+      "pct": 1.88,
+      "note": "2026-12-24 기준"
     },
     {
       "id": "NGAS",
       "name": "천연가스 선물 (NGAS)",
-      "value": "3.1210",
+      "value": "3.1260",
       "unit": "$",
-      "diff": "-0.4221",
-      "pct": -11.91,
-      "note": "일중 급락 주의"
+      "diff": "-0.4170",
+      "pct": -11.77,
+      "note": "2026-12-24 기준"
     }
   ],
   "macroChecks": [
     {
       "id": "VIX",
       "level": "green",
-      "title": "VIX · 변동성 안정",
-      "desc": "18 미만 — 변동성 낮음 (7거래일 연속 25↓)",
+      "title": "VIX · 시장 변동성",
+      "desc": "최근 7거래일 연속 25 미만 유지",
       "num": "14.82",
       "sub": "-5.48%",
       "subClass": "up"
@@ -1420,26 +1412,26 @@ textarea { min-height: 92px; resize: vertical; }
     {
       "id": "DXY",
       "level": "red",
-      "title": "달러인덱스(DXY) · 저항 상단",
-      "desc": "106 이상 — 신흥국·원화 강달러 압박 (USDKRW 1,342.13)",
-      "num": "106.123",
-      "sub": "-0.22%",
+      "title": "달러인덱스 (DXY)",
+      "desc": "106 이상 강달러 압박 (USDKRW 1,332.78원)",
+      "num": "106.060",
+      "sub": "-0.29%",
       "subClass": "flat"
     },
     {
       "id": "US10Y",
       "level": "red",
-      "title": "미 10년물 국채금리 · 고금리 부담",
-      "desc": "4.5% 이상 — 성장주 할인율 압박 (10Y-2Y 스프레드 +0.17%p)",
+      "title": "미 10년물 국채금리",
+      "desc": "4.5% 이상 성장주 할인율 부담 (10Y-2Y +0.18%p)",
       "num": "5.03%",
-      "sub": "+0.20%",
+      "sub": "+0.00%",
       "subClass": "red"
     },
     {
       "id": "HY",
       "level": "amber",
-      "title": "하이일드 가산금리 (FRED)",
-      "desc": "경보선 4.00%까지 0.45%p 여유",
+      "title": "하이일드 가산금리 (FRED 2026-12-23)",
+      "desc": "경보선 4.00% 대비 +0.45%p 여유",
       "num": "3.55%",
       "sub": "주의",
       "subClass": "amber"
@@ -1473,7 +1465,8 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "달러/엔 환율",
       "yahoo": "JPY=X",
       "reason": "엔캐리 청산(증시·코인 급락 트리거) + 현대차 수출 경쟁력",
-      "value": ""
+      "value": "161.81 (+0.12%)",
+      "readonly": true
     },
     {
       "id": "EWY",
@@ -1482,7 +1475,8 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "한국 증시 ETF",
       "yahoo": "EWY",
       "reason": "미장 시간대 외국인 한국 주식 수급 실시간 프록시",
-      "value": ""
+      "value": "126.69 (-0.51%)",
+      "readonly": true
     },
     {
       "id": "RUT",
@@ -1491,7 +1485,8 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "러셀 2000 (중소형)",
       "yahoo": "^RUT",
       "reason": "대형주 쏠림 vs 중소형·코스닥·알트코인 유동성 확산 확인",
-      "value": ""
+      "value": "2,701.40 (+0.47%)",
+      "readonly": true
     },
     {
       "id": "MOVE",
@@ -1500,7 +1495,8 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "미 채권 변동성",
       "yahoo": "^MOVE",
       "reason": "US10Y 5%대 구간에서 주식 VIX보다 먼저 울리는 채권 공포지수",
-      "value": ""
+      "value": "82.73 (-2.73%)",
+      "readonly": true
     },
     {
       "id": "DFII10",
@@ -1509,7 +1505,8 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "미 10년 실질금리",
       "yahoo": "TIPS 10Y",
       "reason": "삼성SDI·크립토 같은 장기 듀레이션 자산 밸류에이션 직결",
-      "value": ""
+      "value": "2.86% (2026-12-22)",
+      "readonly": true
     },
     {
       "id": "DJI",
@@ -1518,96 +1515,97 @@ textarea { min-height: 92px; resize: vertical; }
       "name": "다우존스 산업평균",
       "yahoo": "^DJI",
       "reason": "전통 경기민감주 참고용 (S&P500과 중복 높아 우선순위 낮음)",
-      "value": ""
+      "value": "50,539.15 (+0.86%)",
+      "readonly": true
     }
   ],
   "crypto": {
     "liquidity": {
       "total": {
         "label": "전체 크립토 시총 (TOTAL)",
-        "val": "$1.804T",
-        "diff": "+$33.497B",
-        "pct": 1.89,
-        "rawB": 1804
+        "val": "$1.807T",
+        "diff": "$-65.49B",
+        "pct": -3.5,
+        "rawB": 1807.24
       },
       "total3": {
         "label": "알트코인 시총 (TOTAL3)",
-        "val": "$594.818B",
-        "diff": "+$4.898B",
-        "pct": 0.83,
-        "rawB": 594.818
+        "val": "$609.65B",
+        "diff": "BTC·ETH 제외",
+        "pct": -3.5,
+        "rawB": 609.65
       },
       "btcD": {
         "label": "비트코인 도미넌스 (BTC.D)",
-        "val": "56.09%",
-        "diff": "+0.20%p",
-        "pct": 0.35
+        "val": "55.48%",
+        "diff": "-0.61%p",
+        "pct": -0.61
       },
       "stableD": {
         "label": "스테이블 도미넌스 (USDT+USDC)",
-        "val": "13.26%",
-        "diff": "-0.22%p",
-        "pct": -1.61
+        "val": "13.23%",
+        "diff": "-0.03%p",
+        "pct": -0.03
       }
     },
     "btc": {
-      "spotUsd": 50291.31,
-      "spotPct": 2.19,
-      "perpUsd": 50265.6,
-      "perpPct": 2.2,
-      "krwPrice": 67719000,
-      "krwDiff": "+1,555,000",
-      "krwPct": 2.35
+      "spotUsd": 49845.0,
+      "spotPct": 0.95,
+      "perpUsd": 49803.9,
+      "perpPct": 0.86,
+      "krwPrice": 67233000,
+      "krwDiff": "+658,000",
+      "krwPct": 0.99
     },
     "coins": [
       {
         "id": "BTCUSDT",
         "name": "비트코인 (BTC/USDT)",
-        "price": "$50,291.31",
-        "diff": "+1,078.37",
-        "pct": 2.19
+        "price": "$49,845.00",
+        "diff": "+467.92",
+        "pct": 0.95
       },
       {
         "id": "BTCKRW",
         "name": "비트코인 원화 (BTC/KRW)",
-        "price": "67,719,000원",
-        "diff": "+1,555,000",
-        "pct": 2.35
+        "price": "67,233,000원",
+        "diff": "+658,000",
+        "pct": 0.99
       },
       {
         "id": "BTCUSDT.P",
         "name": "비트코인 선물 (BTC Perp)",
-        "price": "$50,265.6",
-        "diff": "+1,080.3",
-        "pct": 2.2
+        "price": "$49,803.9",
+        "diff": "OKX Perp",
+        "pct": 0.86
       },
       {
         "id": "ETHUSDT",
         "name": "이더리움 (ETH/USDT)",
-        "price": "$1,610.77",
-        "diff": "+49.87",
-        "pct": 3.19
+        "price": "$1,594.23",
+        "diff": "+16.59",
+        "pct": 1.05
       },
       {
         "id": "XRPUSDT",
         "name": "리플 (XRP/USDT)",
-        "price": "$0.8287",
-        "diff": "+0.0177",
-        "pct": 2.18
+        "price": "$0.8064",
+        "diff": "-0.0001",
+        "pct": -0.01
       },
       {
         "id": "DOGEUSDT",
         "name": "도지코인 (DOGE/USDT)",
-        "price": "$0.05101",
-        "diff": "+0.00081",
-        "pct": 1.61
+        "price": "$0.04886",
+        "diff": "-0.00042",
+        "pct": -0.85
       },
       {
         "id": "SHIBUSDT",
         "name": "시바이누 (SHIB/USDT)",
-        "price": "$0.00000329",
-        "diff": "+0.00000006",
-        "pct": 1.86
+        "price": "$0.00000320",
+        "diff": "+0.00000004",
+        "pct": 1.21
       }
     ]
   },
@@ -1619,12 +1617,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "국장 · KOSPI",
       "currency": "원",
       "baseDate": "2026-12-24",
-      "priceNum": 326500,
+      "priceNum": 326500.0,
       "price": "326,500원",
       "diff": "+10,000",
       "pct": 3.16,
-      "verdict": "강세 마감 · 환율 우호",
-      "sub": "한국 관심종목 1순위 · 원/달러 1,342원대 상승 구간에서 수출주 상대 강세",
+      "verdict": "과열 · 분할 익절 검토 (3/4)",
+      "sub": "100일선(330,505원) 대비 -1.2% · ATR 4.6% · RSI 83.1",
       "stats": [
         [
           "종가",
@@ -1647,7 +1645,66 @@ textarea { min-height: 92px; resize: vertical; }
           "연말 배당락 변동 주의"
         ]
       ],
-      "note": "한국 관심종목 4개 중 가장 강한 상승폭(+3.16%)을 기록했습니다. 환율 상승(1,342원) 수혜와 연말 배당 수급을 함께 체크하세요."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 3/4, 14일 일중 변동폭(ATR) 4.6%.",
+      "condSummary": "매수 0/4 · 매도 3/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "356,714원",
+          "현재 대비 +9.3%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "349,161원",
+          "현재 대비 +6.9%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "303,839원",
+          "현재 대비 -6.9%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "288,732원",
+          "현재 대비 -11.6%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 107.6"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 85.4"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 221.2"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 83.1"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 107.6"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 85.4"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 221.2"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 83.1"
+        ]
+      ]
     },
     {
       "id": "005930",
@@ -1656,12 +1713,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "국장 · KOSPI",
       "currency": "원",
       "baseDate": "2026-12-24",
-      "priceNum": 183700,
+      "priceNum": 183700.0,
       "price": "183,700원",
       "diff": "+2,900",
       "pct": 1.6,
-      "verdict": "강보합 마감 · 상대 강세",
-      "sub": "트럼프 대중 반도체 수출통제 법안 서명 유보 기대 반영 (12/24 정규장)",
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선(227,320원) 대비 -19.2% · ATR 4.1% · RSI 45.5",
       "stats": [
         [
           "종가",
@@ -1684,7 +1741,66 @@ textarea { min-height: 92px; resize: vertical; }
           "야간선물 -0.22% 참고"
         ]
       ],
-      "note": "SK하이닉스(+0.08%) 대비 상대적 강세를 보였으나, 필라델피아 반도체(SOX -0.90%) 하락분을 다음 개장 시 반영할 수 있어 시가 흐름 확인이 필요합니다."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 4.1%.",
+      "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "198,671원",
+          "현재 대비 +8.1%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "194,929원",
+          "현재 대비 +6.1%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "172,471원",
+          "현재 대비 -6.1%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "164,986원",
+          "현재 대비 -10.2%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 50.0"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 63.0"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 -4.5"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 45.5"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 50.0"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 63.0"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 -4.5"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 45.5"
+        ]
+      ]
     },
     {
       "id": "000660",
@@ -1693,12 +1809,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "국장 · KOSPI",
       "currency": "원",
       "baseDate": "2026-12-24",
-      "priceNum": 1178000,
+      "priceNum": 1178000.0,
       "price": "1,178,000원",
       "diff": "+1,000",
       "pct": 0.08,
-      "verdict": "상승폭 반납 · 보합 마감",
-      "sub": "장중 +2.63% 상승 후 연휴 전 차익실현 출회 · 미 반도체 숨고르기 영향 주시",
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선(1,453,270원) 대비 -18.9% · ATR 6.0% · RSI 41.9",
       "stats": [
         [
           "종가",
@@ -1721,7 +1837,66 @@ textarea { min-height: 92px; resize: vertical; }
           "마이크론 -1.79%"
         ]
       ],
-      "note": "장중 강세를 지키지 못하고 보합권으로 내려왔습니다. 미 반도체 섹터 약세와 코스피200 야간선물(-0.22%) 흐름을 감안해 추격보다 지지선 확인이 유리합니다."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 6.0%.",
+      "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "1,318,429원",
+          "현재 대비 +11.9%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "1,283,321원",
+          "현재 대비 +8.9%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "1,072,679원",
+          "현재 대비 -8.9%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "1,002,464원",
+          "현재 대비 -14.9%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 30.2"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 36.5"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 -53.9"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 41.9"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 30.2"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 36.5"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 -53.9"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 41.9"
+        ]
+      ]
     },
     {
       "id": "006400",
@@ -1730,12 +1905,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "국장 · KOSPI",
       "currency": "원",
       "baseDate": "2026-12-24",
-      "priceNum": 427500,
+      "priceNum": 427500.0,
       "price": "427,500원",
       "diff": "-4,000",
       "pct": -0.93,
-      "verdict": "약보합 · 고금리 부담",
-      "sub": "한국 관심종목 4개 중 유일한 하락 마감 · 미 10년물 5.03% 구간 할인율 부담",
+      "verdict": "과매도 반등 주시 (3/4)",
+      "sub": "100일선(497,675원) 대비 -14.1% · ATR 6.0% · RSI 43.8",
       "stats": [
         [
           "종가",
@@ -1758,7 +1933,66 @@ textarea { min-height: 92px; resize: vertical; }
           "유가 -0.44%"
         ]
       ],
-      "note": "2차전지 섹터는 고금리(US10Y 5%대)에 민감합니다. 성급한 저가 매수보다 아래 개인 가격선 계산기에 지지·손절 기준을 먼저 확정해 두세요."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 3/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 6.0%.",
+      "condSummary": "매수 3/4 · 매도 0/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "478,536원",
+          "현재 대비 +11.9%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "465,777원",
+          "현재 대비 +9.0%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "389,223원",
+          "현재 대비 -9.0%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "363,705원",
+          "현재 대비 -14.9%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 -1.6"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 5.4"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 -179.8"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 43.8"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 -1.6"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 5.4"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 -179.8"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 43.8"
+        ]
+      ]
     },
     {
       "id": "BTCUSDT",
@@ -1766,13 +2000,13 @@ textarea { min-height: 92px; resize: vertical; }
       "cat": "crypto",
       "market": "크립토 · GLOBAL",
       "currency": "$",
-      "baseDate": "2026-12-25",
-      "priceNum": 50291.31,
-      "price": "$50,291.31",
-      "diff": "+1,078.37",
-      "pct": 2.19,
-      "verdict": "5만 달러 회복 · 건전한 반등",
-      "sub": "BTCKRW 67,719,000원(+2.35%) · 스테이블 도미넌스 하락(-1.61%) 동반",
+      "baseDate": "2026-12-27",
+      "priceNum": 49785.91,
+      "price": "$49,785.91",
+      "diff": "+488.27",
+      "pct": 0.99,
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선($68,714.10) 대비 -27.5% · ATR 4.6% · RSI 56.6",
       "stats": [
         [
           "BTC/USDT 현물",
@@ -1795,7 +2029,66 @@ textarea { min-height: 92px; resize: vertical; }
           "-0.05% (과열 없음)"
         ]
       ],
-      "note": "김치프리미엄(+0.33%)과 선물 베이시스(-0.05%) 모두 과열 징후 없이 깔끔한 반등입니다."
+      "note": "자동 산출 기준(12/27 종가): 매수조건 0/4, 매도조건 1/4, 14일 일중 변동폭(ATR) 4.6%.",
+      "condSummary": "매수 0/4 · 매도 1/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "$54,370.06",
+          "현재 대비 +9.2%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "$53,224.02",
+          "현재 대비 +6.9%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "$46,347.80",
+          "현재 대비 -6.9%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "$44,055.72",
+          "현재 대비 -11.5%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 84.9"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 89.4"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 122.0"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 56.6"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 84.9"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 89.4"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 122.0"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 56.6"
+        ]
+      ]
     },
     {
       "id": "ETHUSDT",
@@ -1803,13 +2096,13 @@ textarea { min-height: 92px; resize: vertical; }
       "cat": "crypto",
       "market": "크립토 · GLOBAL",
       "currency": "$",
-      "baseDate": "2026-12-25",
-      "priceNum": 1610.77,
-      "price": "$1,610.77",
-      "diff": "+49.87",
-      "pct": 3.19,
-      "verdict": "메이저 반등 선도",
-      "sub": "주요 코인 중 가장 높은 일간 반등률(+3.19%) 기록",
+      "baseDate": "2026-12-27",
+      "priceNum": 1592.34,
+      "price": "$1,592.34",
+      "diff": "+14.26",
+      "pct": 0.9,
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선($2,063.93) 대비 -22.8% · ATR 5.4% · RSI 60.9",
       "stats": [
         [
           "ETH/USDT",
@@ -1832,7 +2125,66 @@ textarea { min-height: 92px; resize: vertical; }
           "-1.61% (자금 유입)"
         ]
       ],
-      "note": "비트코인(+2.19%) 대비 이더리움(+3.19%)이 강하게 반등했으나, TOTAL3(+0.83%) 확산 여부는 추가 확인이 필요합니다."
+      "note": "자동 산출 기준(12/27 종가): 매수조건 0/4, 매도조건 1/4, 14일 일중 변동폭(ATR) 5.4%.",
+      "condSummary": "매수 0/4 · 매도 1/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "$1,764.74",
+          "현재 대비 +10.8%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "$1,721.64",
+          "현재 대비 +8.1%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "$1,463.04",
+          "현재 대비 -8.1%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "$1,376.84",
+          "현재 대비 -13.5%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 85.4"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 90.2"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 121.0"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 60.9"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 85.4"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 90.2"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 121.0"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 60.9"
+        ]
+      ]
     },
     {
       "id": "009150",
@@ -1841,12 +2193,12 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "참고 · KOSPI",
       "currency": "원",
       "baseDate": "2026-12-24",
-      "priceNum": 932000,
-      "price": "932,000원",
-      "diff": "+3,000",
-      "pct": 0.32,
-      "verdict": "보합 반등 · 참고 종목",
-      "sub": "기존 브리핑 참고 종목 (12/24)",
+      "priceNum": 940000.0,
+      "price": "940,000원",
+      "diff": "+11,000",
+      "pct": 1.18,
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선(1,186,280원) 대비 -20.8% · ATR 5.8% · RSI 46.3",
       "stats": [
         [
           "시가",
@@ -1869,7 +2221,66 @@ textarea { min-height: 92px; resize: vertical; }
           "PER 99.73"
         ]
       ],
-      "note": "SOX(-0.90%) 및 코스피200 야간선물(-0.22%) 약보합과 함께 차기 개장 수급을 지켜볼 구간입니다."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 5.8%.",
+      "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
+      "guards": [
+        [
+          "상단 돌파선 (+2ATR)",
+          "1,048,286원",
+          "현재 대비 +11.5%"
+        ],
+        [
+          "1차 익절선 (+1.5ATR)",
+          "1,021,214원",
+          "현재 대비 +8.6%"
+        ],
+        [
+          "핵심 지지선 (-1.5ATR)",
+          "858,786원",
+          "현재 대비 -8.6%"
+        ],
+        [
+          "최종 손절선 (-2.5ATR)",
+          "804,643원",
+          "현재 대비 -14.4%"
+        ]
+      ],
+      "buys": [
+        [
+          "볼린저 %B ≤ 2",
+          "현재 45.4"
+        ],
+        [
+          "스토캐스틱 ≤ 15",
+          "현재 47.7"
+        ],
+        [
+          "CCI ≤ -130",
+          "현재 -14.7"
+        ],
+        [
+          "RSI ≤ 28",
+          "현재 46.3"
+        ]
+      ],
+      "sells": [
+        [
+          "볼린저 %B ≥ 96",
+          "현재 45.4"
+        ],
+        [
+          "스토캐스틱 ≥ 88",
+          "현재 47.7"
+        ],
+        [
+          "CCI ≥ +140",
+          "현재 -14.7"
+        ],
+        [
+          "RSI ≥ 75",
+          "현재 46.3"
+        ]
+      ]
     },
     {
       "id": "GOOGL",
@@ -1877,74 +2288,75 @@ textarea { min-height: 92px; resize: vertical; }
       "cat": "ref",
       "market": "참고 · NasdaqGS",
       "currency": "$",
-      "baseDate": "2026-12-23",
-      "priceNum": 289.42,
-      "price": "$289.42",
-      "diff": "-0.50",
-      "pct": -0.17,
-      "verdict": "관망 · 현금 사수 (상세 예시)",
-      "sub": "탈출 3단계 · 물타기 금지 · 100일선($319.75) 대비 -9.5%",
+      "baseDate": "2026-12-24",
+      "priceNum": 292.91,
+      "price": "$292.91",
+      "diff": "+3.49",
+      "pct": 1.21,
+      "verdict": "중립 · 추세 관찰",
+      "sub": "100일선($318.91) 대비 -8.2% · ATR 2.8% · RSI 56.3",
       "score": 40,
       "scoreCap": "매수·매도 팽팽",
       "guards": [
         [
-          "상단 돌파 · 홀딩",
-          "$313.04",
-          "현재 대비 +8.2%"
+          "상단 돌파선 (+2ATR)",
+          "$309.10",
+          "현재 대비 +5.5%"
         ],
         [
-          "1차 분할 익절",
-          "$301.00",
-          "1차 매수 대비 +15.4%"
+          "1차 익절선 (+1.5ATR)",
+          "$305.05",
+          "현재 대비 +4.1%"
         ],
         [
-          "핵심 지지선",
-          "$260.78",
-          "2차 바닥 $234.70"
+          "핵심 지지선 (-1.5ATR)",
+          "$280.77",
+          "현재 대비 -4.1%"
         ],
         [
-          "최종 손절",
-          "$230.01",
-          "현재 대비 -20.5%"
+          "최종 손절선 (-2.5ATR)",
+          "$272.68",
+          "현재 대비 -6.9%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 68.3"
+          "현재 73.5"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 79.6"
+          "현재 90.0"
         ],
         [
           "CCI ≤ -130",
-          "현재 53.6"
+          "현재 73.3"
         ],
         [
           "RSI ≤ 28",
-          "현재 53.6"
+          "현재 56.3"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 68.3"
+          "현재 73.5"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 79.6"
+          "현재 90.0"
         ],
         [
           "CCI ≥ +140",
-          "현재 53.6"
+          "현재 73.3"
         ],
         [
           "RSI ≥ 75",
-          "현재 53.6"
+          "현재 56.3"
         ]
       ],
-      "note": "자동 수집(fetch_market.py) 실행 시 한국 4종목에도 동일한 4조건 기술지표와 ATR 가격 안전장치가 자동으로 계산됩니다."
+      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 1/4, 14일 일중 변동폭(ATR) 2.8%.",
+      "condSummary": "매수 0/4 · 매도 1/4 (일봉 실측)"
     }
   ],
   "fearGreed": {
@@ -1954,37 +2366,37 @@ textarea { min-height: 92px; resize: vertical; }
       "color": "var(--amber)",
       "history": [
         [
-          "전일",
-          "63"
+          "현재",
+          "65"
         ],
         [
-          "1주 전",
-          "49"
+          "20일선 대비",
+          "+3.9%"
         ],
         [
-          "1개월 전",
-          "20"
+          "200일선 대비",
+          "-0.5%"
         ],
         [
-          "1년 전",
-          "48"
+          "RSI(14)",
+          "60.7"
         ]
       ],
       "axes": [
         [
           "지수 모멘텀",
-          86
+          84
         ],
         [
           "하락 변동성",
-          62
+          55
         ],
         [
           "RSI",
-          58
+          61
         ],
         [
-          "52주 고점",
+          "52주 위치",
           65
         ],
         [
@@ -1993,10 +2405,10 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "장기 추세",
-          41
+          43
         ]
       ],
-      "note": "나스닥 일봉 6축 산출 (자동 갱신 지원)"
+      "note": "나스닥 종합(^IXIC) 일봉 6축 자동 산출 (2026-12-24)"
     },
     "cnn": {
       "score": 54,
@@ -2035,13 +2447,64 @@ textarea { min-height: 92px; resize: vertical; }
   },
   "news": [
     {
-      "title": "GitHub Actions를 처음 1회 실행하면 당일 한국·미국·크립토 주요 RSS 헤드라인이 여기에 자동 채워집니다.",
-      "source": "시스템 안내",
-      "link": "#",
-      "published": "자동화 대기"
+      "title": "[e마켓클로징] 로봇 기대 현대차 15% 급등···코스피 2.72%↑ - 시사저널e",
+      "source": "한국증시 · 시사저널e",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBnNXEzZnJ3RkF2cnBkZ1lMWVl6eVhZMmxUSHFHV1MwajBTOXhKWVhfd0xyMURwTldPbTM4eldSVTlIdzFucW9ONUVVazY0N0tmZ29jUzU0ZEtaeFROTExKOTNpVG9FTzlNZlN2Tlg5ejhOUQ?oc=5",
+      "published": "Mon, 21 Dec 2026"
+    },
+    {
+      "title": "기관 1.5조원 순매수에 코스피 이틀 연속 상승…5246.43 마감 - https://www.theconnectmoney.com/",
+      "source": "한국증시 · https://www.theconnectmoney.com/",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80OExHUzN0ZFBSbDd6b295S0ZWamM2X0dMYURValhkWFFGTHhxaE4yczVyR1YtczA2b2dVWEtiX3FBSlNab0JaZmh3c2RUa2FHbW9DWjAwLUVkb29LR0ZMWg?oc=5",
+      "published": "Thu, 24 Dec 2026"
+    },
+    {
+      "title": "코스피, 2.72% 상승한 5,290.34 마감…원·달러 환율, 3거래일 연속 하락 - 청년일보",
+      "source": "한국증시 · 청년일보",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5XX3lYRFBHalRIcXlYUUtCZ3VlaS1ORnZvOGYyVnktSGEwZjQ4QW5lRWdHVG1xaHpxbTRaLWE3N2s0U2J6SmU2b1FEUC1TdWlDelFJVEtmQUV4NTZ5MDhxVHkzOEMweEU?oc=5",
+      "published": "Mon, 21 Dec 2026"
+    },
+    {
+      "title": "코스피, 기관 1조5000억원대 순매수에 5246.43 마감…이틀 연속 상승 - https://www.ppss.kr/",
+      "source": "한국증시 · https://www.ppss.kr/",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OaHUwLUtUNU1Hcl9xUEp2X2Jqa0l3aE9TNHdsb1JyQlJFbjBEbGRvR3V4MnhJMHhfRF9kVnpLZ2NpOV9qMHJUem9rNG5kd1kydEl0UWxlV2MzLXd3U0FBeDdkamE?oc=5",
+      "published": "Thu, 24 Dec 2026"
+    },
+    {
+      "title": "코스피 5290선 마감… 현대차 15% 삼성전자 4% 상승 - 뉴스클레임",
+      "source": "한국증시 · 뉴스클레임",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GdnVueGl2amJTS29WMTJIQk9TOU0tS1BrT21qWTBjQnJONmdoMzBwZU1Cc3JCNlpIbXJ1cDlyTHdvUXljYmNCOUUyNUFxNGdyN1JvbFFHVUQ1MVdaV1BMZWIwRjNwVHhNM01NZ0xHdEnSAXRBVV95cUxQR1hpMndLd1BEQm9OclJ1aC10M2prVUdUcU84RlJwdmFVRGp0U042NVdDRVlYd0lrZEFHODBUZVVSeG1taEZZRTRiU1R5ZlBydkNzdktTOXVTalhvRGZ6aUM2V2ZMc1NvYTBraW1lazItZWxWUQ?oc=5",
+      "published": "Mon, 21 Dec 2026"
+    },
+    {
+      "title": "비트코인, 나스닥100 선물 8%대 반등에도 약세…ETF 자금 이탈 부담 - 블루밍비트",
+      "source": "글로벌매크로 · 블루밍비트",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrQzNnQkx2azVvWVQ1aGhySXUyWHdxdjBhVDd2SE44U0R3enpraHpZSENNVmpsZFB4Yl9ZeUNMWjNROGNnMnpRUGEtY0w0UGJv?oc=5",
+      "published": "Mon, 21 Dec 2026"
+    },
+    {
+      "title": "[퇴근길시황] 나스닥 내리자 비트코인 5% 반등… 코스피 5220선 회복, 美물가 주목 - 블록미디어",
+      "source": "글로벌매크로 · 블록미디어",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5paWozR0FPb2o0RFFENzRpa1NNRUxDckFBWGpOV0NHdmJMUlQ1WWFlbTRaRDhNd0JkZC0zN2RPYkxEeFRZYnp4TUUydFowaEJ3cVg4cUY2Wk0?oc=5",
+      "published": "Wed, 23 Dec 2026"
+    },
+    {
+      "title": "나스닥 종일 거래 시작…비트코인 급락 멈춰 - 코리아리포트",
+      "source": "글로벌매크로 · 코리아리포트",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OLW54RVVQeWlrNllDRDdHWDdJeS1TYm1LSmpRWkU0TlJ4Z01GTmF1b3lpU3BfbG5PczZWQlhlczZoR0lDU3RPdFI2d0FpV2M1NkpJRm9yd0dkdzBMRjR0Qmg1aWhuSURIZldpamp2c2U?oc=5",
+      "published": "Sun, 06 Dec 2026"
     }
   ],
   "notes": [
+    {
+      "id": "n_20261227",
+      "date": "12.27",
+      "day": "일",
+      "month": "2026-12",
+      "tag": "자동",
+      "title": "[자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%",
+      "body": "1) 거시 판정: 탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.\n2) 지수·환율: 코스피 5,246.43(+0.44%), S&P500 7,430.93(+0.71%), 필라델피아 반도체(SOX) 9,743.25(-0.90%), 원/달러 1,332.78원(-0.26%), 미 10년물 5.03%.\n3) 관심 한국주: 현대자동차(+3.16%), 삼성전자(+1.60%), SK하이닉스(+0.08%), 삼성SDI(-0.93%).\n4) 크립토: BTC $49,845(+0.95%), TOTAL $1.807T, 스테이블 도미넌스 13.23%.\n5) 참고 헤드라인: [e마켓클로징] 로봇 기대 현대차 15% 급등···코스피 2.72%↑ - 시사저널e / 기관 1.5조원 순매수에 코스피 이틀 연속 상승…5246.43 마감 - https://www.theconnectmoney.com/"
+    },
     {
       "id": "n_20261225",
       "date": "12.25",
