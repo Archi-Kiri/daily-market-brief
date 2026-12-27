@@ -668,8 +668,8 @@ def maybe_generate_gemini_note(
     if not api_key:
         return fallback_title, fallback_body, "0토큰 룰 엔진"
 
-    model = (os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash").strip()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    model = (os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash").strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
     news_titles = "\n".join(f"- {n['title']}" for n in data.get("news", [])[:6])
     prompt = (
@@ -685,12 +685,15 @@ def maybe_generate_gemini_note(
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 480},
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 4096},
     }
     try:
-        resp = requests.post(url, json=payload, headers={"Content-Type": "application/json"}, timeout=20)
+        resp = requests.post(url, json=payload, headers={"x-goog-api-key": api_key}, timeout=60)
         resp.raise_for_status()
-        cand = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        first = resp.json()["candidates"][0]
+        if first.get("finishReason") == "MAX_TOKENS":
+            raise RuntimeError("AI 답변이 길이 제한으로 잘림")
+        cand = first["content"]["parts"][0]["text"].strip()
         m_title = re.search(r"TITLE:\s*(.+)", cand)
         m_body = re.search(r"BODY:\s*(.+)", cand, re.S)
         if m_title and m_body:
@@ -759,7 +762,8 @@ def run_live_update(prev_data: Dict[str, Any]) -> Dict[str, Any]:
     for keep_id in ("K200_D", "K200_N"):
         prev_k = find_prev_item(prev_data.get("indices", []), keep_id)
         if prev_k:
-            prev_k["note"] = "직전 반영 (무료 API 미지원 시 유지)"
+            if "자동갱신 안 됨" not in prev_k.get("note", ""):
+                prev_k["note"] = f"{prev_k.get('note', '')} · 자동갱신 안 됨"
             new_indices.insert(2, prev_k)
     data["indices"] = new_indices
 

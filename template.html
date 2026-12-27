@@ -37,7 +37,7 @@
   --blue: #225ea8;
   --blue-soft: #e8f1fb;
 
-  /* Market direction colors (default: US / TradingView style) */
+  /* Market direction colors (default: US style) */
   --up: var(--green);
   --up-soft: var(--green-soft);
   --down: var(--red);
@@ -873,7 +873,7 @@ textarea { min-height: 92px; resize: vertical; }
       <div class="emblem">데</div>
       <div class="brand-text">
         <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v3.0</span></h1>
-        <div class="brand-sub">TRADINGVIEW SYNC · MACRO · CRYPTO · CROSS-CHECK</div>
+        <div class="brand-sub">GLOBAL MARKET · MACRO · CRYPTO · CROSS-CHECK</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -895,7 +895,7 @@ textarea { min-height: 92px; resize: vertical; }
   <section id="tab-summary" class="panel active">
     <div class="card">
       <div class="section-head">
-        <h2>핵심 시장 펄스 (TradingView · 선물 통합)</h2>
+        <h2>핵심 시장 펄스 (지수 · 선물)</h2>
         <span class="section-note" id="pulseTimestamp">2026-12-25 21:25 KST 기준</span>
       </div>
       <div id="pulseGrid" class="kv-grid kv-grid-6"></div>
@@ -903,7 +903,7 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
-        <h2>내 한국 핵심 종목 4선 (TradingView 왓치리스트)</h2>
+        <h2>내 한국 핵심 종목 4선</h2>
         <span class="section-note">행 클릭 시 아래 상세 분석·목표가 계산기로 이동</span>
       </div>
       <div class="tbl-wrap">
@@ -987,7 +987,7 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
-        <h2>환율 · 미 국채금리 · 원자재 (TradingView 대표 지표)</h2>
+        <h2>환율 · 미 국채금리 · 원자재</h2>
         <span class="section-note">장단기 금리차(10Y-2Y) · 구리/금 비율 자동 산출</span>
       </div>
       <div id="commoditiesGrid" class="kv-grid kv-grid-4"></div>
@@ -995,17 +995,17 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
-        <h2>확장 매크로 · 수급 선행지표 (TradingView 추가 권장)</h2>
-        <span class="section-note">내 종목(현대차·반도체·2차전지·코인) 맞춤 보강 · 직접 입력/JSON 연동 지원</span>
+        <h2>확장 매크로 · 수급 선행지표</h2>
+        <span class="section-note">내 종목(현대차·반도체·2차전지·코인) 맞춤 보강 · 자동 수집, 빈 칸은 직접 입력</span>
       </div>
       <div class="tbl-wrap">
         <table class="mkt-tbl">
           <thead>
             <tr>
               <th>중요도</th>
-              <th>지표 (TV 심볼)</th>
+              <th>지표</th>
               <th>왜 봐야 하는가</th>
-              <th style="text-align:right">현재값 (수동/연동)</th>
+              <th style="text-align:right">현재값</th>
             </tr>
           </thead>
           <tbody id="extMacroTable"></tbody>
@@ -1013,7 +1013,6 @@ textarea { min-height: 92px; resize: vertical; }
       </div>
       <div class="row-actions" style="margin-top:10px">
         <button id="saveExtMacroBtn" class="btn btn-primary btn-sm" type="button">입력값 저장</button>
-        <button id="copyTvListBtn" class="btn btn-sm" type="button">TradingView 추가 심볼 복사</button>
       </div>
     </div>
 
@@ -1072,7 +1071,7 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
-        <h2>관심 코인 시세 (TradingView 왓치리스트)</h2>
+        <h2>관심 코인 시세</h2>
         <span class="section-note">클릭 시 종합 탭에서 개인 목표가 설정 가능</span>
       </div>
       <div class="tbl-wrap">
@@ -1195,7 +1194,7 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
-        <h2>데이터 스냅샷 관리 (프로젝트화 · 자동갱신 준비)</h2>
+        <h2>데이터 관리 (내보내기 · 가져오기)</h2>
         <span class="section-note">JSON 스키마 기반 백업 / 덮어쓰기</span>
       </div>
       <p class="section-note" style="margin:0 0 10px; line-height:1.5">
@@ -1204,10 +1203,10 @@ textarea { min-height: 92px; resize: vertical; }
       <div class="row-actions" style="margin-bottom:10px">
         <button id="exportJsonBtn" class="btn" type="button">현재 데이터 JSON 복사</button>
         <button id="downloadJsonBtn" class="btn" type="button">data.json 파일 다운로드</button>
-        <button id="resetDataBtn" class="btn btn-danger" type="button">기본 스냅샷 복원</button>
+        <button id="resetDataBtn" class="btn btn-danger" type="button">기본 데이터 복원</button>
       </div>
       <div class="field" style="margin-bottom:8px">
-        <label for="importJsonArea">새 JSON 스냅샷 붙여넣기 (일괄 시세 업데이트)</label>
+        <label for="importJsonArea">새 JSON 데이터 붙여넣기 (일괄 시세 업데이트)</label>
         <textarea id="importJsonArea" style="min-height:76px; font-family:JetBrains Mono,monospace; font-size:11.5px;" placeholder='{"meta": {"updatedAt": "2026-12-26 08:00 KST"}, ...}'></textarea>
       </div>
       <button id="importJsonBtn" class="btn btn-primary" type="button">JSON 적용하기</button>
@@ -1215,7 +1214,7 @@ textarea { min-height: 92px; resize: vertical; }
   </section>
 
   <footer class="disclaimer">
-    ※ 본 브리핑 앱(v3.0)은 TradingView 왓치리스트 스냅샷(2026-12-25 21:25 KST)과 기존 브리핑 데이터를 단일 JSON 스키마로 통합한 <strong>개인 투자 참고용 대시보드</strong>입니다. 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
+    ※ 본 브리핑 앱(v3.0)은 야후 파이낸스·FRED·코인게코·업비트·OKX·구글 뉴스의 공개 데이터를 자동 수집해 정리한 <strong>개인 투자 참고용 대시보드</strong>입니다. 시세는 늦거나 빠질 수 있고, 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
   </footer>
 </div>
 
@@ -1251,7 +1250,7 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "5,246.43",
       "diff": "+22.99",
       "pct": 0.44,
-      "note": "12/24 종가 · TV"
+      "note": "12/24 종가"
     },
     {
       "id": "KOSDAQ",
@@ -1291,7 +1290,7 @@ textarea { min-height: 92px; resize: vertical; }
       "value": "28,003.51",
       "diff": "+138.47",
       "pct": 0.5,
-      "note": "TradingView"
+      "note": "12/25 기준"
     },
     {
       "id": "USTECH100",
@@ -1452,7 +1451,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "필수",
       "level": "red",
       "name": "필라델피아 반도체",
-      "tv": "NASDAQ:SOX",
       "yahoo": "^SOX",
       "reason": "삼성전자·SK하이닉스 다음날 시가·방향성 직결",
       "value": "9,743.25 (-0.90%)",
@@ -1463,7 +1461,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "필수",
       "level": "red",
       "name": "코스피200 야간선물",
-      "tv": "KRX:KOSPI200F",
       "yahoo": "야간선물",
       "reason": "미장 마감 후 한국장 시초가 갭 직접 예고",
       "value": "795.00 (-0.22%)",
@@ -1474,7 +1471,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "필수",
       "level": "red",
       "name": "달러/엔 환율",
-      "tv": "FX:USDJPY",
       "yahoo": "JPY=X",
       "reason": "엔캐리 청산(증시·코인 급락 트리거) + 현대차 수출 경쟁력",
       "value": ""
@@ -1484,7 +1480,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "필수",
       "level": "red",
       "name": "한국 증시 ETF",
-      "tv": "AMEX:EWY",
       "yahoo": "EWY",
       "reason": "미장 시간대 외국인 한국 주식 수급 실시간 프록시",
       "value": ""
@@ -1494,7 +1489,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "권장",
       "level": "amber",
       "name": "러셀 2000 (중소형)",
-      "tv": "TVC:RUT",
       "yahoo": "^RUT",
       "reason": "대형주 쏠림 vs 중소형·코스닥·알트코인 유동성 확산 확인",
       "value": ""
@@ -1504,7 +1498,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "권장",
       "level": "amber",
       "name": "미 채권 변동성",
-      "tv": "TVC:MOVE",
       "yahoo": "^MOVE",
       "reason": "US10Y 5%대 구간에서 주식 VIX보다 먼저 울리는 채권 공포지수",
       "value": ""
@@ -1514,7 +1507,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "권장",
       "level": "amber",
       "name": "미 10년 실질금리",
-      "tv": "FRED:DFII10",
       "yahoo": "TIPS 10Y",
       "reason": "삼성SDI·크립토 같은 장기 듀레이션 자산 밸류에이션 직결",
       "value": ""
@@ -1524,7 +1516,6 @@ textarea { min-height: 92px; resize: vertical; }
       "priority": "보조",
       "level": "green",
       "name": "다우존스 산업평균",
-      "tv": "DJ:DJI",
       "yahoo": "^DJI",
       "reason": "전통 경기민감주 참고용 (S&P500과 중복 높아 우선순위 낮음)",
       "value": ""
@@ -1633,10 +1624,10 @@ textarea { min-height: 92px; resize: vertical; }
       "diff": "+10,000",
       "pct": 3.16,
       "verdict": "강세 마감 · 환율 우호",
-      "sub": "TradingView 한국 왓치리스트 1순위 · 원/달러 1,342원대 상승 구간에서 수출주 상대 강세",
+      "sub": "한국 관심종목 1순위 · 원/달러 1,342원대 상승 구간에서 수출주 상대 강세",
       "stats": [
         [
-          "종가 (TV)",
+          "종가",
           "326,500원",
           "전일대비 +10,000원"
         ],
@@ -1656,7 +1647,7 @@ textarea { min-height: 92px; resize: vertical; }
           "연말 배당락 변동 주의"
         ]
       ],
-      "note": "한국 왓치리스트 4종목 중 가장 강한 상승폭(+3.16%)을 기록했습니다. 환율 상승(1,342원) 수혜와 연말 배당 수급을 함께 체크하세요."
+      "note": "한국 관심종목 4개 중 가장 강한 상승폭(+3.16%)을 기록했습니다. 환율 상승(1,342원) 수혜와 연말 배당 수급을 함께 체크하세요."
     },
     {
       "id": "005930",
@@ -1673,7 +1664,7 @@ textarea { min-height: 92px; resize: vertical; }
       "sub": "트럼프 대중 반도체 수출통제 법안 서명 유보 기대 반영 (12/24 정규장)",
       "stats": [
         [
-          "종가 (TV)",
+          "종가",
           "183,700원",
           "전일대비 +2,900원"
         ],
@@ -1710,7 +1701,7 @@ textarea { min-height: 92px; resize: vertical; }
       "sub": "장중 +2.63% 상승 후 연휴 전 차익실현 출회 · 미 반도체 숨고르기 영향 주시",
       "stats": [
         [
-          "종가 (TV)",
+          "종가",
           "1,178,000원",
           "전일대비 +1,000원"
         ],
@@ -1744,10 +1735,10 @@ textarea { min-height: 92px; resize: vertical; }
       "diff": "-4,000",
       "pct": -0.93,
       "verdict": "약보합 · 고금리 부담",
-      "sub": "한국 왓치리스트 4종목 중 유일한 하락 마감 · 미 10년물 5.03% 구간 할인율 부담",
+      "sub": "한국 관심종목 4개 중 유일한 하락 마감 · 미 10년물 5.03% 구간 할인율 부담",
       "stats": [
         [
-          "종가 (TV)",
+          "종가",
           "427,500원",
           "전일대비 -4,000원"
         ],
@@ -2340,7 +2331,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div style="font-size:12px;font-weight:700;color:var(--red);margin:12px 0 6px">매도 4조건</div>
         <div class="cond-list">` + s.sells.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div>`;
     } else if (hasPrice) {
-      // Verified TradingView Watchlist Stock
+      // Stock with price but no technicals yet
       hero.innerHTML = `
         <div class="hero-top">
           <div>
@@ -2382,12 +2373,11 @@ textarea { min-height: 92px; resize: vertical; }
           </div>
           <div class="score-badge">
             <div class="score-num" style="color:var(--muted)">—</div>
-            <div class="score-cap flat">시세 미연동</div>
+            <div class="score-cap flat">시세 자동수집 제외</div>
           </div>
         </div>
         <div class="pill-row">
-          <span class="pill red"><span class="dot red"></span>시장 공통: 탈출 3/4 경고</span>
-          <span class="pill amber"><span class="dot amber"></span>회복 1단계</span>
+          <span class="pill ${escapeHtml(DATA.meta.macroBadgeLevel || 'amber')}"><span class="dot ${escapeHtml(DATA.meta.macroBadgeLevel || 'amber')}"></span>시장 공통: ${escapeHtml(DATA.meta.verdictStage || '거시 점검')}</span>
         </div>
         <div class="row-actions">
           <button id="copyStockAskBtn" class="btn btn-primary" type="button">${escapeHtml(s.name)} 분석 프롬프트 복사</button>
@@ -2399,7 +2389,7 @@ textarea { min-height: 92px; resize: vertical; }
         </div>`;
 
       guard.innerHTML = `<div class="section-head"><h2>종목 정보</h2><span class="section-note">수동 추가</span></div>
-        <div class="empty">추후 자동화(JSON 연동) 또는 교차검증 탭에서 시세를 반영할 수 있습니다.</div>`;
+        <div class="empty">직접 추가한 종목은 시세가 자동으로 채워지지 않습니다.</div>`;
     }
 
     // Interactive Personal Price Plan & R:R Calculator (Right Card for ALL stocks)
@@ -2610,11 +2600,11 @@ textarea { min-height: 92px; resize: vertical; }
         const curVal = item.readonly ? item.value : (savedExt[item.id] !== undefined ? savedExt[item.id] : (item.value || ""));
         const inputCell = item.readonly
           ? `<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(curVal)}</span>`
-          : `<input type="text" data-ext-id="${escapeHtml(item.id)}" value="${escapeHtml(curVal)}" placeholder="미연동 · 직접입력" style="max-width:136px;padding:5px 8px;font-size:12px;text-align:right;font-family:JetBrains Mono,monospace;">`;
+          : `<input type="text" data-ext-id="${escapeHtml(item.id)}" value="${escapeHtml(curVal)}" placeholder="수집 전 · 직접입력" style="max-width:136px;padding:5px 8px;font-size:12px;text-align:right;font-family:JetBrains Mono,monospace;">`;
         return `
           <tr>
             <td><span class="pill ${item.level}">${escapeHtml(item.priority)}</span></td>
-            <td><strong>${escapeHtml(item.name)}</strong><span class="ticker-tag">${escapeHtml(item.tv)}</span></td>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
             <td style="white-space:normal;min-width:200px;color:var(--muted);font-size:12px">${escapeHtml(item.reason)}</td>
             <td class="num">${inputCell}</td>
           </tr>`;
@@ -2981,11 +2971,6 @@ textarea { min-height: 92px; resize: vertical; }
     showToast("확장 매크로 입력값 저장 완료!");
   });
 
-  document.getElementById("copyTvListBtn").addEventListener("click", () => {
-    const list = "NASDAQ:SOX, FX:USDJPY, AMEX:EWY, TVC:RUT, TVC:MOVE, FRED:DFII10, DJ:DJI";
-    copyText(list, "TradingView 심볼 리스트 복사 완료!");
-  });
-
   document.getElementById("fgBtns").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-fg]");
     if (!btn) return;
@@ -3087,7 +3072,7 @@ textarea { min-height: 92px; resize: vertical; }
       DATA = parsed;
       localStorage.setItem(LS_PREFIX + "snapshot", JSON.stringify(DATA));
       renderAll();
-      showToast("새 JSON 스냅샷이 적용됐습니다!");
+      showToast("새 JSON 데이터가 적용됐습니다!");
     } catch (e) {
       showToast("JSON 형식이 올바르지 않습니다");
     }
@@ -3097,7 +3082,7 @@ textarea { min-height: 92px; resize: vertical; }
     localStorage.removeItem(LS_PREFIX + "snapshot");
     DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
     renderAll();
-    showToast("기본 2026-12-25 스냅샷으로 복원됐습니다");
+    showToast("기본 데이터로 복원됐습니다");
   });
 
   function renderAll() {

@@ -30,7 +30,7 @@ jobs:
           # [선택] Google AI Studio 무료 키를 등록하면 모닝 3줄 요약 활성화
           # 등록하지 않거나 한도 초과 시 자동으로 0토큰 룰 엔진으로 동작 (오류 없음)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.8-flash
         run: python scripts/fetch_market.py
 
       - name: Commit & Push updated briefing
