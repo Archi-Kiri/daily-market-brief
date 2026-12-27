@@ -1,0 +1,46 @@
+name: Daily Market Brief Auto Update
+
+on:
+  schedule:
+    # 월~금 매일 오전 08:00 KST (UTC 전일 23:00) 자동 실행
+    - cron: '0 23 * * 0-4'
+  workflow_dispatch: # GitHub Actions 탭에서 수동 즉시 실행 버튼 활성화
+
+permissions:
+  contents: write
+
+jobs:
+  update-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch market data & build single-file index.html
+        env:
+          # [선택] Google AI Studio 무료 키를 등록하면 모닝 3줄 요약 활성화
+          # 등록하지 않거나 한도 초과 시 자동으로 0토큰 룰 엔진으로 동작 (오류 없음)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python scripts/fetch_market.py
+
+      - name: Commit & Push updated briefing
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html data/latest.json data/archive/
+          if git diff --staged --quiet; then
+            echo "변경 사항 없음 (커밋 생략)"
+          else
+            git commit -m "chore(data): daily market brief update $(date +'%Y-%m-%d')"
+            git push
+          fi
