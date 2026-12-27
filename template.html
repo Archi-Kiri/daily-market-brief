@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>길길이 데일리 증시 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355a583'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='700' text-anchor='middle' fill='%23111814'%3E길%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -465,6 +466,10 @@ body {
 .dot.red { background: var(--red); }
 .dot.amber { background: var(--amber); }
 .dot.green { background: var(--green); }
+.dot.neutral { background: var(--muted); }
+details.card > summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+details.card[open] > summary { margin-bottom: 12px; }
+.brief-h { font-weight: 700; color: var(--accent); margin-top: 10px; }
 
 .up { color: var(--up) !important; }
 .down { color: var(--down) !important; }
@@ -870,9 +875,9 @@ textarea { min-height: 92px; resize: vertical; }
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="emblem">데</div>
+      <div class="emblem">길</div>
       <div class="brand-text">
-        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v3.0</span></h1>
+        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v4.0</span></h1>
         <div class="brand-sub">GLOBAL MARKET · MACRO · CRYPTO · CROSS-CHECK</div>
       </div>
     </div>
@@ -895,7 +900,7 @@ textarea { min-height: 92px; resize: vertical; }
   <section id="tab-summary" class="panel active">
     <div class="card">
       <div class="section-head">
-        <h2>핵심 시장 펄스 (지수 · 선물)</h2>
+        <h2>핵심 시장 한눈에</h2>
         <span class="section-note" id="pulseTimestamp">2026-12-25 21:25 KST 기준</span>
       </div>
       <div id="pulseGrid" class="kv-grid kv-grid-6"></div>
@@ -907,7 +912,7 @@ textarea { min-height: 92px; resize: vertical; }
         <span class="section-note" id="briefMode"></span>
       </div>
       <div id="briefTitle" style="font-weight:700;font-size:15px;line-height:1.5;margin-bottom:8px"></div>
-      <div id="briefBody" style="white-space:pre-line;font-size:13.5px;line-height:1.7"></div>
+      <div id="briefBody" style="font-size:14px;line-height:1.7"></div>
     </div>
 
     <div class="card">
@@ -921,7 +926,7 @@ textarea { min-height: 92px; resize: vertical; }
     <div class="card">
       <div class="section-head">
         <h2>내 한국 핵심 종목 4선</h2>
-        <span class="section-note">행 클릭 시 아래 상세 분석·목표가 계산기로 이동</span>
+        <span class="section-note">종목을 누르면 아래에 자세히 나옵니다</span>
       </div>
       <div class="tbl-wrap">
         <table class="mkt-tbl">
@@ -929,7 +934,6 @@ textarea { min-height: 92px; resize: vertical; }
             <tr>
               <th>종목</th>
               <th style="text-align:right">현재가</th>
-              <th style="text-align:right">전일대비</th>
               <th style="text-align:right">등락률</th>
               <th style="text-align:right">내 계획</th>
             </tr>
@@ -948,11 +952,12 @@ textarea { min-height: 92px; resize: vertical; }
           <button class="cat-btn" data-cat="ref" type="button">참고</button>
         </div>
         <div class="chip-add-row">
-          <input id="stockInput" class="search-input" type="text" placeholder="종목 추가 (예: SOXL, 팔란티어, 네이버)">
+          <input id="stockInput" class="search-input" type="text" placeholder="메모용 종목 추가 (시세는 자동으로 안 나옴)">
           <button id="addStockBtn" class="btn btn-primary" type="button">추가</button>
         </div>
       </div>
       <div id="chipStrip" class="chip-scroll"></div>
+      <button id="unhideBtn" class="btn btn-sm" type="button" hidden>숨긴 종목 다시 보기</button>
     </section>
 
     <div class="hero-stack">
@@ -964,11 +969,9 @@ textarea { min-height: 92px; resize: vertical; }
       <div class="card" id="condCard"></div>
     </div>
 
-    <div class="card">
-      <div class="section-head">
-        <h2>내 시드 · 원금 안전선 계산기</h2>
-        <span class="section-note">로컬 브라우저 자동 저장 (외부 전송 없음)</span>
-      </div>
+    <details class="card" id="seedCard">
+      <summary>내 시드 · 원금 안전선 계산기</summary>
+      <p class="section-note" style="margin:0 0 10px">입력한 금액은 이 브라우저에만 저장됩니다.</p>
       <div class="inline-form" style="margin-bottom:12px">
         <div class="field" style="margin:0">
           <label for="seedTotal">총 운용자금 (만원)</label>
@@ -989,7 +992,7 @@ textarea { min-height: 92px; resize: vertical; }
         <button id="copyBriefBtn" class="btn" type="button">오늘 브리핑 AI 프롬프트 복사</button>
         <button class="btn" type="button" data-goto="mailbox">교차검증 보드 열기</button>
       </div>
-    </div>
+    </details>
   </section>
 
   <!-- TAB 2: 매크로·원자재 -->
@@ -1012,8 +1015,16 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
+        <h2>미국 달러 유동성</h2>
+        <span class="section-note">연준 자산 - 재무부 잔고 - 역레포, 매주 갱신</span>
+      </div>
+      <div id="usdLiquidityNote" class="callout" style="margin-top:0"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
         <h2>확장 매크로 · 수급 선행지표</h2>
-        <span class="section-note">내 종목(현대차·반도체·2차전지·코인) 맞춤 보강 · 자동 수집, 빈 칸은 직접 입력</span>
+        <span class="section-note">내 종목과 관련이 큰 지표</span>
       </div>
       <div class="tbl-wrap">
         <table class="mkt-tbl">
@@ -1028,16 +1039,13 @@ textarea { min-height: 92px; resize: vertical; }
           <tbody id="extMacroTable"></tbody>
         </table>
       </div>
-      <div class="row-actions" style="margin-top:10px">
-        <button id="saveExtMacroBtn" class="btn btn-primary btn-sm" type="button">입력값 저장</button>
-      </div>
     </div>
 
     <div class="two-col">
       <div class="card">
         <div class="section-head">
-          <h2>거시 방어 체크리스트</h2>
-          <span id="macroStagePill" class="pill amber">탈출 3단계 · 경고 3/4</span>
+          <h2>시장 부담 점검표</h2>
+          <span id="macroStagePill" class="pill neutral">확인 중</span>
         </div>
         <div id="macroChecklist"></div>
         <div id="macroSummaryCallout" class="callout"></div>
@@ -1045,12 +1053,11 @@ textarea { min-height: 92px; resize: vertical; }
 
       <div class="card">
         <div class="section-head">
-          <h2>공포탐욕 지수</h2>
+          <h2>공포탐욕 지수 (자체 계산)</h2>
           <span id="fgDateNote" class="section-note">기준일</span>
         </div>
         <div class="fg-btns" id="fgBtns">
           <button class="fg-btn active" data-fg="nasdaq" type="button">나스닥</button>
-          <button class="fg-btn" data-fg="cnn" type="button">CNN 미국</button>
         </div>
         <div class="gauge-wrap">
           <svg id="fgGauge" viewBox="0 0 240 138" width="240" height="138" aria-label="공포탐욕 게이지">
@@ -1155,8 +1162,7 @@ textarea { min-height: 92px; resize: vertical; }
       </div>
       <div class="row-actions" style="margin-bottom:10px">
         <button class="fg-btn active" data-month="all" type="button">전체</button>
-        <button class="fg-btn" data-month="2026-12" type="button">2026.12</button>
-        <button class="fg-btn" data-month="2026-11" type="button">2026.11</button>
+        <span id="monthBtns" style="display:contents"></span>
         <input id="noteSearch" class="search-input" type="text" placeholder="키워드 검색 (예: 10년물, PCE, 코스피)" style="min-width:160px">
       </div>
       <div id="noteList"></div>
@@ -1224,30 +1230,10 @@ textarea { min-height: 92px; resize: vertical; }
       <button id="saveMemoBtn" class="btn btn-primary" type="button">봉투에 저장</button>
       <div id="memoList"></div>
     </div>
-
-    <div class="card">
-      <div class="section-head">
-        <h2>데이터 관리 (내보내기 · 가져오기)</h2>
-        <span class="section-note">JSON 스키마 기반 백업 / 덮어쓰기</span>
-      </div>
-      <p class="section-note" style="margin:0 0 10px; line-height:1.5">
-        향후 Python 스크립트나 GitHub Actions로 일일 JSON만 생성해 붙여 넣으면 화면 전체 시세가 한 번에 갱신되도록 데이터 구조를 분리했습니다.
-      </p>
-      <div class="row-actions" style="margin-bottom:10px">
-        <button id="exportJsonBtn" class="btn" type="button">현재 데이터 JSON 복사</button>
-        <button id="downloadJsonBtn" class="btn" type="button">data.json 파일 다운로드</button>
-        <button id="resetDataBtn" class="btn btn-danger" type="button">기본 데이터 복원</button>
-      </div>
-      <div class="field" style="margin-bottom:8px">
-        <label for="importJsonArea">새 JSON 데이터 붙여넣기 (일괄 시세 업데이트)</label>
-        <textarea id="importJsonArea" style="min-height:76px; font-family:JetBrains Mono,monospace; font-size:11.5px;" placeholder='{"meta": {"updatedAt": "2026-12-26 08:00 KST"}, ...}'></textarea>
-      </div>
-      <button id="importJsonBtn" class="btn btn-primary" type="button">JSON 적용하기</button>
-    </div>
   </section>
 
   <footer class="disclaimer">
-    ※ 본 브리핑 앱(v3.0)은 야후 파이낸스·FRED·코인게코·업비트·OKX·구글 뉴스의 공개 데이터를 자동 수집해 정리한 <strong>개인 투자 참고용 대시보드</strong>입니다. 시세는 늦거나 빠질 수 있고, 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
+    ※ 본 브리핑 앱(v4.0)은 야후 파이낸스·FRED·코인게코·업비트·OKX·구글 뉴스의 공개 데이터를 자동 수집해 정리한 <strong>개인 투자 참고용 대시보드</strong>입니다. 시세는 늦거나 빠질 수 있고, 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
   </footer>
 </div>
 
@@ -2107,13 +2093,8 @@ textarea { min-height: 92px; resize: vertical; }
   let activeMonth = "all";
 
   function loadDataSnapshot() {
-    try {
-      const raw = localStorage.getItem(LS_PREFIX + "snapshot");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.meta && Array.isArray(parsed.stocks)) return parsed;
-      }
-    } catch (e) {}
+    // An old pasted snapshot would hide every daily update, so drop it
+    try { localStorage.removeItem(LS_PREFIX + "snapshot"); } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
 
@@ -2225,6 +2206,13 @@ textarea { min-height: 92px; resize: vertical; }
   /* =========================================================================
      RENDER: TAB 1 (PULSE, KR WATCHLIST TABLE, CHIPS, STOCK DETAIL, SEED)
      ========================================================================= */
+  // "12/24 마감" style label; carried-over values say so
+  function asOf(x) {
+    if (!x) return DATA.crypto.btc.spotOk === false ? "이전 값" : "실시간에 가까움";
+    const m = /\d{4}-(\d\d)-(\d\d)/.exec(x.note || "");
+    return (x.stale ? "이전 값 · " : "") + (m ? `${m[1]}/${m[2]} 기준` : "");
+  }
+
   function renderPulse() {
     document.getElementById("datePill").textContent = DATA.meta.dateShort;
     document.getElementById("pulseTimestamp").textContent = `${DATA.meta.updatedAt} 기준`;
@@ -2232,19 +2220,19 @@ textarea { min-height: 92px; resize: vertical; }
     const findIdx = id => DATA.indices.find(x => x.id === id) || {};
     const findCom = id => DATA.commodities.find(x => x.id === id) || {};
     const kospi = findIdx("KOSPI");
-    const night = findIdx("K200_N");
+    const spx = findIdx("SPX");
     const sox = findIdx("SOX");
     const fx = findCom("USDKRW");
     const us10y = findCom("US10Y");
     const btc = DATA.crypto.btc;
 
     const items = [
-      { label: "코스피", val: kospi.value, sub: `${kospi.diff} (${fmtPct(kospi.pct)})`, cls: dirClass(kospi.pct) },
-      { label: "코스피200 야간", val: night.value, sub: `${night.diff} (${fmtPct(night.pct)})`, cls: dirClass(night.pct) },
-      { label: "원/달러 환율", val: `${fx.value}원`, sub: `${fx.diff} (${fmtPct(fx.pct)})`, cls: dirClass(fx.pct) },
-      { label: "미 10년물 금리", val: `${us10y.value}%`, sub: `${us10y.diff} (${fmtPct(us10y.pct)})`, cls: "red" },
-      { label: "필라델피아 SOX", val: sox.value, sub: fmtPct(sox.pct), cls: dirClass(sox.pct) },
-      { label: "비트코인 (USDT)", val: `$${btc.spotUsd.toLocaleString()}`, sub: `${fmtPct(btc.spotPct)} · 김프 ${calcKimchiPrem().toFixed(2)}%`, cls: dirClass(btc.spotPct) }
+      { label: "코스피", val: kospi.value, sub: `${kospi.diff} (${fmtPct(kospi.pct)})`, cls: dirClass(kospi.pct), src: kospi },
+      { label: "S&P500 (미국)", val: spx.value, sub: `${spx.diff} (${fmtPct(spx.pct)})`, cls: dirClass(spx.pct), src: spx },
+      { label: "원/달러 환율", val: `${fx.value}원`, sub: `${fx.diff} (${fmtPct(fx.pct)})`, cls: dirClass(fx.pct), src: fx },
+      { label: "미 10년물 금리", val: `${us10y.value}%`, sub: `${us10y.diff} (${fmtPct(us10y.pct)})`, cls: "", src: us10y },
+      { label: "미국 반도체지수", val: sox.value, sub: `${sox.diff} (${fmtPct(sox.pct)})`, cls: dirClass(sox.pct), src: sox },
+      { label: "비트코인", val: `$${btc.spotUsd.toLocaleString()}`, sub: `${fmtPct(btc.spotPct)}${kimchiText(" · 김프 ")}`, cls: dirClass(btc.spotPct) }
     ];
 
     document.getElementById("pulseGrid").innerHTML = items.map(i => `
@@ -2252,6 +2240,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-label">${escapeHtml(i.label)}</div>
         <div class="kv-val sm">${escapeHtml(i.val)}</div>
         <div class="kv-sub ${i.cls}">${escapeHtml(i.sub)}</div>
+        <div class="kv-sub">${escapeHtml(asOf(i.src))}</div>
       </div>
     `).join("");
   }
@@ -2268,9 +2257,8 @@ textarea { min-height: 92px; resize: vertical; }
       const cls = dirClass(s.pct);
       return `
         <tr data-select-stock="${escapeHtml(s.id)}">
-          <td><strong>${escapeHtml(s.name)}</strong><span class="ticker-tag">${escapeHtml(s.id)}</span></td>
+          <td style="white-space:normal"><strong>${escapeHtml(s.name)}</strong><span class="ticker-tag">${escapeHtml(s.id)}</span><div class="section-note">${s.stale ? "이전 값" : escapeHtml(s.verdict || "—")}</div></td>
           <td class="num">${escapeHtml(s.price)}</td>
-          <td class="num ${cls}">${escapeHtml(s.diff || "—")}</td>
           <td class="num ${cls}">${fmtPct(s.pct)}</td>
           <td class="num" style="font-size:11.5px; color:${hasPlan ? "var(--accent)" : "var(--muted)"}">${escapeHtml(planText)}</td>
         </tr>`;
@@ -2288,6 +2276,7 @@ textarea { min-height: 92px; resize: vertical; }
   }
 
   function renderChips() {
+    document.getElementById("unhideBtn").hidden = getHiddenIds().size === 0;
     const strip = document.getElementById("chipStrip");
     const all = allVisibleStocks();
     const filtered = activeCat === "all" ? all : all.filter(s => (s.cat || "ref") === activeCat);
@@ -2336,7 +2325,7 @@ textarea { min-height: 92px; resize: vertical; }
       hero.innerHTML = `
         <div class="hero-top">
           <div>
-            <div class="section-note">상세 템플릿 · ${escapeHtml(s.name)} (${escapeHtml(s.id)})</div>
+            <div class="section-note">${s.stale ? "이전 값 · " : ""}${escapeHtml(s.name)} (${escapeHtml(s.id)})</div>
             <h2 class="verdict-title">${escapeHtml(s.verdict)}</h2>
             <p class="verdict-sub">${escapeHtml(s.sub)}</p>
           </div>
@@ -2355,14 +2344,13 @@ textarea { min-height: 92px; resize: vertical; }
         `</div>
         <div class="stamp-row">
           <span class="section-note">${escapeHtml(s.note)}</span>
-          <span class="seal">참</span>
         </div>`;
 
-      guard.innerHTML = `<div class="section-head"><h2>매수 · 매도 기술 기준 (실측)</h2><span class="section-note">${escapeHtml(s.condSummary || "일봉 기준 자동 산출")}</span></div>
-        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">매수 4조건</div>
+      guard.innerHTML = `<details class="card" style="margin:0;padding:0;border:0;box-shadow:none;background:none"><summary>차트 지표 자세히 보기</summary><p class="section-note" style="margin:0 0 10px">${escapeHtml(s.condSummary || "일봉 기준 자동 산출")} · 4개 중 3개 이상이면 신호로 봅니다.</p>
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">많이 내렸는지 보는 4조건</div>
         <div class="cond-list">` + s.buys.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div>
-        <div style="font-size:12px;font-weight:700;color:var(--red);margin:12px 0 6px">매도 4조건</div>
-        <div class="cond-list">` + s.sells.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div>`;
+        <div style="font-size:12px;font-weight:700;color:var(--red);margin:12px 0 6px">많이 올랐는지 보는 4조건</div>
+        <div class="cond-list">` + s.sells.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div></details>`;
     } else if (hasPrice) {
       // Stock with price but no technicals yet
       hero.innerHTML = `
@@ -2509,7 +2497,7 @@ textarea { min-height: 92px; resize: vertical; }
     const askBtn = document.getElementById("copyStockAskBtn");
     if (askBtn) {
       askBtn.onclick = () => {
-        copyText(`[${DATA.meta.updatedAt}] ${s.name}의 최신 주가, 최근 이슈, 주요 지지선·저항선 및 현재 거시환경(US10Y 5.03%, DXY 106.12, 환율 1,342원)에서의 리스크를 객관적으로 정리해 줘.`, `${s.name} 질문 복사됨!`);
+        copyText(`[${DATA.meta.updatedAt}] ${s.name}의 최신 주가, 최근 이슈, 주요 지지선·저항선 및 현재 시장 판정(${DATA.meta.verdictStage || "-"})에서의 리스크를 객관적으로 정리해 줘.`, `${s.name} 질문 복사됨!`);
       };
     }
 
@@ -2528,6 +2516,7 @@ textarea { min-height: 92px; resize: vertical; }
     document.getElementById("seedTotal").value = isNaN(total) ? "" : total;
     document.getElementById("seedFloor").value = isNaN(floor) ? "" : floor;
     document.getElementById("seedCashPct").value = isNaN(cashPct) ? "" : cashPct;
+    if (!isNaN(total)) document.getElementById("seedCard").open = true;
 
     const bufferAmt = (!isNaN(total) && !isNaN(floor)) ? (total - floor) : null;
     const bufferPct = (bufferAmt !== null && total > 0) ? (bufferAmt / total) * 100 : null;
@@ -2572,7 +2561,7 @@ textarea { min-height: 92px; resize: vertical; }
     }
     const callout = document.getElementById("macroSummaryCallout");
     if (callout) {
-      callout.innerHTML = `<strong>판정 요약 (${escapeHtml(DATA.meta.summaryMode || "룰 엔진")})</strong> · ${escapeHtml(DATA.meta.macroSummary || "")}`;
+      callout.innerHTML = `<strong>판정 요약</strong> · ${escapeHtml(DATA.meta.macroSummary || "")}`;
     }
 
     document.getElementById("indicesGrid").innerHTML = DATA.indices.map(x => `
@@ -2583,9 +2572,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-sub">${escapeHtml(x.note)}</div>
       </div>`).join("");
 
-    const us10 = parseFloat((DATA.commodities.find(c => c.id === "US10Y") || {}).value);
-    const us02 = parseFloat((DATA.commodities.find(c => c.id === "US02Y") || {}).value);
-    const spread = (!isNaN(us10) && !isNaN(us02)) ? (us10 - us02) : null;
+    const spread = DATA.spread ? DATA.spread.value : null;
 
     const comCards = DATA.commodities.map(c => {
       const displayVal = c.unit === "$" ? `$${c.value}` : `${c.value}${c.unit}`;
@@ -2608,7 +2595,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-box" style="border-color:var(--accent)">
           <div class="kv-label">미 장단기 금리차 (10Y-2Y)</div>
           <div class="kv-val sm ${spread >= 0 ? "green" : "red"}">${spread >= 0 ? "+" : ""}${spread.toFixed(2)}%p</div>
-          <div class="kv-sub">10Y ${us10}% − 2Y ${us02}%</div>
+          <div class="kv-sub">연준 자료 ${escapeHtml(DATA.spread.date.slice(5).replace("-", "/"))} 기준</div>
           <div class="kv-sub">${spread >= 0 ? "정상화(양수) 유지" : "역전 경계"}</div>
         </div>`);
     }
@@ -2624,16 +2611,12 @@ textarea { min-height: 92px; resize: vertical; }
     document.getElementById("commoditiesGrid").innerHTML = comCards.join("");
 
     // Render Extended Macro table
-    let savedExt = {};
-    try { savedExt = JSON.parse(localStorage.getItem(LS_PREFIX + "extmacro")) || {}; } catch {}
-    const extList = DATA.extendedMacro || DEFAULT_DATA.extendedMacro;
+    const extList = DATA.extendedMacro || [];
     const extTbody = document.getElementById("extMacroTable");
     if (extTbody) {
       extTbody.innerHTML = extList.map(item => {
-        const curVal = item.readonly ? item.value : (savedExt[item.id] !== undefined ? savedExt[item.id] : (item.value || ""));
-        const inputCell = item.readonly
-          ? `<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(curVal)}</span>`
-          : `<input type="text" data-ext-id="${escapeHtml(item.id)}" value="${escapeHtml(curVal)}" placeholder="수집 전 · 직접입력" style="max-width:136px;padding:5px 8px;font-size:12px;text-align:right;font-family:JetBrains Mono,monospace;">`;
+        const val = item.value ? (item.stale ? "이전 값 · " : "") + item.value : "수집 못 함";
+        const inputCell = `<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(val)}</span>`;
         return `
           <tr>
             <td><span class="pill ${item.level}">${escapeHtml(item.priority)}</span></td>
@@ -2643,6 +2626,8 @@ textarea { min-height: 92px; resize: vertical; }
           </tr>`;
       }).join("");
     }
+
+    document.getElementById("usdLiquidityNote").textContent = (DATA.liquidity || {}).usdText || "이번에 확인하지 못했습니다.";
 
     document.getElementById("macroChecklist").innerHTML = DATA.macroChecks.map(m => `
       <div class="macro-item">
@@ -2691,6 +2676,12 @@ textarea { min-height: 92px; resize: vertical; }
     return implied > 0 ? ((b.krwPrice / implied) - 1) * 100 : 0;
   }
 
+  // Only meaningful when the dollar and won prices came from the same run
+  function kimchiText(prefix) {
+    const b = DATA.crypto.btc;
+    return b.spotOk && b.krwOk ? `${prefix}${calcKimchiPrem().toFixed(2)}%` : "";
+  }
+
   function renderCrypto() {
     const fxNote = document.getElementById("btcFxNote");
     if (fxNote) fxNote.textContent = `적용 환율 USDKRW ${Number(DATA.meta.usdkrw || 0).toLocaleString()}원`;
@@ -2699,16 +2690,15 @@ textarea { min-height: 92px; resize: vertical; }
 
     const liqCards = [liq.total, liq.total3, liq.btcD, liq.stableD].map(x => `
       <div class="kv-box">
-        <div class="kv-label">${escapeHtml(x.label)}</div>
+        <div class="kv-label">${liq.ok === false ? "이전 값 · " : ""}${escapeHtml(x.label)}</div>
         <div class="kv-val sm">${escapeHtml(x.val)}</div>
-        <div class="kv-sub ${dirClass(x.pct)}">${escapeHtml(x.diff)} (${fmtPct(x.pct)})</div>
+        <div class="kv-sub ${dirClass(x.pct)}">${escapeHtml(x.diff)}${typeof x.pct === "number" && !/%p/.test(x.diff) ? ` (${fmtPct(x.pct)})` : ""}</div>
       </div>`);
     document.getElementById("cryptoLiquidityGrid").innerHTML = liqCards.join("");
 
     const liqText = DATA.liquidity || {};
     document.getElementById("cryptoLiquidityNote").innerHTML =
-      `<strong>유동성 해석</strong> · ${escapeHtml(liqText.cryptoText || "다음 자동 갱신 때 채워집니다.")} 알트코인이 전체 시총에서 차지하는 비중은 <strong>${altShare.toFixed(1)}%</strong>입니다.`
-      + (liqText.usdText ? `<br><strong>달러 유동성</strong> · ${escapeHtml(liqText.usdText)}` : "");
+      `<strong>유동성 해석</strong> · ${escapeHtml(liqText.cryptoText || "다음 자동 갱신 때 채워집니다.")} 알트코인이 전체 시총에서 차지하는 비중은 <strong>${altShare.toFixed(1)}%</strong>입니다.`;
 
     const b = DATA.crypto.btc;
     const impliedKrw = Math.round(b.spotUsd * DATA.meta.usdkrw);
@@ -2729,13 +2719,13 @@ textarea { min-height: 92px; resize: vertical; }
       </div>
       <div class="kv-box" style="border-color:var(--accent)">
         <div class="kv-label">김치프리미엄 (자동)</div>
-        <div class="kv-val sm ${kimp > 3 ? "red" : "green"}">${kimp >= 0 ? "+" : ""}${kimp.toFixed(2)}%</div>
-        <div class="kv-sub">${kimp > 3 ? "국내 과열 주의" : "안정적 정상 구간"}</div>
+        <div class="kv-val sm">${b.spotOk && b.krwOk ? (kimp >= 0 ? "+" : "") + kimp.toFixed(2) + "%" : "—"}</div>
+        <div class="kv-sub">${!(b.spotOk && b.krwOk) ? "이번에 계산하지 못함" : kimp > 3 ? "국내 가격이 많이 비쌈" : kimp < -1 ? "국내 가격이 더 쌈" : "보통 수준"}</div>
       </div>
       <div class="kv-box">
-        <div class="kv-label">선물-현물 베이시스</div>
-        <div class="kv-val sm">${basis >= 0 ? "+" : ""}$${basis.toFixed(1)}</div>
-        <div class="kv-sub">${basisPct.toFixed(2)}% · ${Math.abs(basisPct) < 0.2 ? "레버리지 과열 없음" : "베이시스 확대"}</div>
+        <div class="kv-label">선물-현물 가격 차이</div>
+        <div class="kv-val sm">${b.perpOk ? (basis >= 0 ? "+" : "-") + "$" + Math.abs(basis).toFixed(1) : "—"}</div>
+        <div class="kv-sub">${b.perpOk ? `${basisPct.toFixed(2)}% · ${Math.abs(basisPct) < 0.2 ? "차이 작음" : basisPct > 0 ? "선물이 더 비쌈" : "선물이 더 쌈"}` : "이번에 계산하지 못함"}</div>
       </div>`;
 
     document.getElementById("cryptoTable").innerHTML = DATA.crypto.coins.map(c => `
@@ -2780,10 +2770,11 @@ textarea { min-height: 92px; resize: vertical; }
   function renderBrief() {
     const note = (DATA.notes || [])[0] || {};
     const mode = DATA.meta.summaryMode || "";
-    document.getElementById("briefMode").textContent = `${note.date || ""} · ` + (mode.startsWith("AI") ? mode
-      : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설");
+    const label = mode.startsWith("AI") ? mode : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설";
+    document.getElementById("briefMode").textContent = `${note.date || ""} ${note.madeAt || ""} · ${label}`;
     document.getElementById("briefTitle").textContent = (note.title || "아직 해설이 없습니다").replace(/^\[(자동룰|AI요약)\]\s*/, "");
-    document.getElementById("briefBody").textContent = note.body || "";
+    document.getElementById("briefBody").innerHTML = (note.body || "").split("\n").filter(x => x.trim()).map(x =>
+      x.startsWith("■") ? `<div class="brief-h">${escapeHtml(x.slice(1).trim())}</div>` : `<div>${escapeHtml(x)}</div>`).join("");
   }
 
   function fillNews(box, news) {
@@ -2808,6 +2799,10 @@ textarea { min-height: 92px; resize: vertical; }
   function renderNotes() {
     const q = (document.getElementById("noteSearch").value || "").trim().toLowerCase();
     const merged = [...getUserNotes(), ...DATA.notes];
+    const months = [...new Set(merged.map(n => n.month).filter(m => /^\d{4}-\d{2}$/.test(m)))].sort().reverse();
+    if (activeMonth !== "all" && !months.includes(activeMonth)) activeMonth = "all";
+    document.getElementById("monthBtns").innerHTML = months.map(m => `<button class="fg-btn" data-month="${m}" type="button">${m.replace("-", ".")}</button>`).join("");
+    document.querySelectorAll("[data-month]").forEach(x => x.classList.toggle("active", x.dataset.month === activeMonth));
     const list = merged.filter(n =>
       (activeMonth === "all" || n.month === activeMonth) &&
       (!q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q))
@@ -2828,7 +2823,7 @@ textarea { min-height: 92px; resize: vertical; }
           <div class="note-title">${escapeHtml(n.title)}</div>
         </button>
         <div class="note-body">
-          <div>${escapeHtml(n.body)}</div>
+          <div style="white-space:pre-line">${escapeHtml(n.body)}</div>
           ${n._key ? `<div style="margin-top:8px"><button class="btn btn-sm btn-danger del-note-btn" type="button">내 노트 삭제</button></div>` : ""}
         </div>`;
       el.querySelector(".note-head").addEventListener("click", () => {
@@ -2840,8 +2835,7 @@ textarea { min-height: 92px; resize: vertical; }
       if (delBtn) {
         delBtn.addEventListener("click", () => {
           localStorage.removeItem(n._key);
-          renderNews();
-    renderNotes();
+          renderNotes();
           showToast("노트 삭제 완료");
         });
       }
@@ -2853,9 +2847,7 @@ textarea { min-height: 92px; resize: vertical; }
      RENDER: TAB 5 (DYNAMIC AI PROMPT, CROSS-CHECK, MEMOS)
      ========================================================================= */
   function getExtPromptSuffix() {
-    let savedExt = {};
-    try { savedExt = JSON.parse(localStorage.getItem(LS_PREFIX + "extmacro")) || {}; } catch {}
-    const parts = Object.entries(savedExt).filter(([k, v]) => v && String(v).trim()).map(([k, v]) => `${k} ${v}`);
+    const parts = (DATA.extendedMacro || []).filter(x => x.value && !x.stale && x.id !== "SOX").map(x => `${x.name} ${x.value}`);
     return parts.length ? ", 추가지표(" + parts.join(", ") + ")" : "";
   }
 
@@ -2872,13 +2864,13 @@ textarea { min-height: 92px; resize: vertical; }
       ? `내 시드 현황: 총 ${Number(seed.total).toLocaleString()}만원 / 원금 안전선 ${seed.floor ? Number(seed.floor).toLocaleString() + "만원" : "미설정"} / 현금 비중 ${seed.cashPct || "미입력"}%`
       : `내 시드 현황: 미입력 (보수적 원금 방어 기준 적용)`;
 
-    const idxLine = ["KOSPI","KOSDAQ","K200_N","SPX","NDQ","SOX"]
+    const idxLine = ["KOSPI","KOSDAQ","SPX","NDQ","SOX"]
       .map(id => { const x = findIdx(id); return `${x.name || id} ${x.value}(${fmtPct(x.pct)})`; }).join(", ");
 
     return `[${DATA.meta.updatedAt} 증시·크립토 교차검증 요청]
 1) 주요 지수: ${idxLine}
 2) 거시·원자재: USDKRW ${findCom("USDKRW").value}원(${fmtPct(findCom("USDKRW").pct)}), DXY ${findCom("DXY").value}, US10Y ${findCom("US10Y").value}%, US02Y ${findCom("US02Y").value}%, 금 $${findCom("GOLD").value}, WTI $${findCom("CL1").value}, 구리 $${findCom("COPPER").value}, 천연가스 $${findCom("NGAS").value}(${fmtPct(findCom("NGAS").pct)}), VIX ${findChk("VIX").num}, 하이일드 ${findChk("HY").num}${getExtPromptSuffix()}
-3) 크립토 유동성: BTC $${DATA.crypto.btc.spotUsd.toLocaleString()}(${fmtPct(DATA.crypto.btc.spotPct)}, 김프 ${calcKimchiPrem().toFixed(2)}%), TOTAL ${liq.total.val}(${fmtPct(liq.total.pct)}), TOTAL3 ${liq.total3.val}(${fmtPct(liq.total3.pct)}), BTC.D ${liq.btcD.val}, 스테이블 도미넌스 ${liq.stableD.val}(${fmtPct(liq.stableD.pct)})
+3) 크립토 유동성: BTC $${DATA.crypto.btc.spotUsd.toLocaleString()}(${fmtPct(DATA.crypto.btc.spotPct)}${kimchiText(", 김프 ")}), TOTAL ${liq.total.val}(${fmtPct(liq.total.pct)}), TOTAL3 ${liq.total3.val}(${fmtPct(liq.total3.pct)}), BTC.D ${liq.btcD.val}, 스테이블 도미넌스 ${liq.stableD.val}(${liq.stableD.diff})
 4) 한국 관심 종목: ${krLine}
 5) ${seedLine}
 
@@ -2972,6 +2964,12 @@ textarea { min-height: 92px; resize: vertical; }
     renderChips();
   });
 
+  document.getElementById("unhideBtn").addEventListener("click", () => {
+    lsKeys(LS_PREFIX + "hide_").forEach(k => localStorage.removeItem(k));
+    renderAll();
+    showToast("숨긴 종목을 다시 표시했어요");
+  });
+
   function handleAddStock() {
     const inp = document.getElementById("stockInput");
     const name = inp.value.trim();
@@ -3008,17 +3006,6 @@ textarea { min-height: 92px; resize: vertical; }
     copyText(buildCrossCheckPrompt(), "오늘 브리핑 AI 프롬프트 복사 완료!");
   });
 
-  document.getElementById("saveExtMacroBtn").addEventListener("click", () => {
-    const obj = {};
-    document.querySelectorAll("input[data-ext-id]").forEach(inp => {
-      const val = inp.value.trim();
-      if (val) obj[inp.dataset.extId] = val;
-    });
-    localStorage.setItem(LS_PREFIX + "extmacro", JSON.stringify(obj));
-    renderPromptBox();
-    showToast("확장 매크로 입력값 저장 완료!");
-  });
-
   document.getElementById("fgBtns").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-fg]");
     if (!btn) return;
@@ -3026,13 +3013,13 @@ textarea { min-height: 92px; resize: vertical; }
     renderFG(btn.dataset.fg);
   });
 
-  document.querySelectorAll("[data-month]").forEach(b => {
-    b.addEventListener("click", () => {
-      activeMonth = b.dataset.month;
-      document.querySelectorAll("[data-month]").forEach(x => x.classList.toggle("active", x === b));
-      renderNotes();
-    });
+  document.getElementById("tab-notes").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-month]");
+    if (!btn) return;
+    activeMonth = btn.dataset.month;
+    renderNotes();
   });
+
   document.getElementById("noteSearch").addEventListener("input", renderNotes);
 
   document.getElementById("addNoteBtn").addEventListener("click", () => {
@@ -3188,47 +3175,6 @@ textarea { min-height: 92px; resize: vertical; }
     } finally {
       e.target.value = "";
     }
-  });
-
-  // Data Snapshot Import / Export (Projectification bridge)
-  document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    copyText(JSON.stringify(DATA, null, 2), "현재 데이터 JSON 복사 완료!");
-  });
-
-  document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `briefing-data-${DATA.meta.dateShort.slice(0,10).replace(/\./g, "-")}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("data.json 다운로드 시작!");
-  });
-
-  document.getElementById("importJsonBtn").addEventListener("click", () => {
-    const raw = document.getElementById("importJsonArea").value.trim();
-    if (!raw) { showToast("JSON을 먼저 붙여 넣어 주세요"); return; }
-    try {
-      const parsed = JSON.parse(raw);
-      if (!parsed.meta || !Array.isArray(parsed.stocks)) {
-        showToast("meta와 stocks 배열이 포함된 유효한 스키마가 필요해요");
-        return;
-      }
-      DATA = parsed;
-      localStorage.setItem(LS_PREFIX + "snapshot", JSON.stringify(DATA));
-      renderAll();
-      showToast("새 JSON 데이터가 적용됐습니다!");
-    } catch (e) {
-      showToast("JSON 형식이 올바르지 않습니다");
-    }
-  });
-
-  document.getElementById("resetDataBtn").addEventListener("click", () => {
-    localStorage.removeItem(LS_PREFIX + "snapshot");
-    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    renderAll();
-    showToast("기본 데이터로 복원됐습니다");
   });
 
   function renderAll() {

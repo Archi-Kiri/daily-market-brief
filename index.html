@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>길길이 데일리 증시 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2355a583'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='700' text-anchor='middle' fill='%23111814'%3E길%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -465,6 +466,10 @@ body {
 .dot.red { background: var(--red); }
 .dot.amber { background: var(--amber); }
 .dot.green { background: var(--green); }
+.dot.neutral { background: var(--muted); }
+details.card > summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+details.card[open] > summary { margin-bottom: 12px; }
+.brief-h { font-weight: 700; color: var(--accent); margin-top: 10px; }
 
 .up { color: var(--up) !important; }
 .down { color: var(--down) !important; }
@@ -870,9 +875,9 @@ textarea { min-height: 92px; resize: vertical; }
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="emblem">데</div>
+      <div class="emblem">길</div>
       <div class="brand-text">
-        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v3.0</span></h1>
+        <h1>길길이 데일리 증시 브리핑 <span style="font-size:12px;color:var(--accent);font-family:JetBrains Mono,monospace;">v4.0</span></h1>
         <div class="brand-sub">GLOBAL MARKET · MACRO · CRYPTO · CROSS-CHECK</div>
       </div>
     </div>
@@ -895,7 +900,7 @@ textarea { min-height: 92px; resize: vertical; }
   <section id="tab-summary" class="panel active">
     <div class="card">
       <div class="section-head">
-        <h2>핵심 시장 펄스 (지수 · 선물)</h2>
+        <h2>핵심 시장 한눈에</h2>
         <span class="section-note" id="pulseTimestamp">2026-12-25 21:25 KST 기준</span>
       </div>
       <div id="pulseGrid" class="kv-grid kv-grid-6"></div>
@@ -907,7 +912,7 @@ textarea { min-height: 92px; resize: vertical; }
         <span class="section-note" id="briefMode"></span>
       </div>
       <div id="briefTitle" style="font-weight:700;font-size:15px;line-height:1.5;margin-bottom:8px"></div>
-      <div id="briefBody" style="white-space:pre-line;font-size:13.5px;line-height:1.7"></div>
+      <div id="briefBody" style="font-size:14px;line-height:1.7"></div>
     </div>
 
     <div class="card">
@@ -921,7 +926,7 @@ textarea { min-height: 92px; resize: vertical; }
     <div class="card">
       <div class="section-head">
         <h2>내 한국 핵심 종목 4선</h2>
-        <span class="section-note">행 클릭 시 아래 상세 분석·목표가 계산기로 이동</span>
+        <span class="section-note">종목을 누르면 아래에 자세히 나옵니다</span>
       </div>
       <div class="tbl-wrap">
         <table class="mkt-tbl">
@@ -929,7 +934,6 @@ textarea { min-height: 92px; resize: vertical; }
             <tr>
               <th>종목</th>
               <th style="text-align:right">현재가</th>
-              <th style="text-align:right">전일대비</th>
               <th style="text-align:right">등락률</th>
               <th style="text-align:right">내 계획</th>
             </tr>
@@ -948,11 +952,12 @@ textarea { min-height: 92px; resize: vertical; }
           <button class="cat-btn" data-cat="ref" type="button">참고</button>
         </div>
         <div class="chip-add-row">
-          <input id="stockInput" class="search-input" type="text" placeholder="종목 추가 (예: SOXL, 팔란티어, 네이버)">
+          <input id="stockInput" class="search-input" type="text" placeholder="메모용 종목 추가 (시세는 자동으로 안 나옴)">
           <button id="addStockBtn" class="btn btn-primary" type="button">추가</button>
         </div>
       </div>
       <div id="chipStrip" class="chip-scroll"></div>
+      <button id="unhideBtn" class="btn btn-sm" type="button" hidden>숨긴 종목 다시 보기</button>
     </section>
 
     <div class="hero-stack">
@@ -964,11 +969,9 @@ textarea { min-height: 92px; resize: vertical; }
       <div class="card" id="condCard"></div>
     </div>
 
-    <div class="card">
-      <div class="section-head">
-        <h2>내 시드 · 원금 안전선 계산기</h2>
-        <span class="section-note">로컬 브라우저 자동 저장 (외부 전송 없음)</span>
-      </div>
+    <details class="card" id="seedCard">
+      <summary>내 시드 · 원금 안전선 계산기</summary>
+      <p class="section-note" style="margin:0 0 10px">입력한 금액은 이 브라우저에만 저장됩니다.</p>
       <div class="inline-form" style="margin-bottom:12px">
         <div class="field" style="margin:0">
           <label for="seedTotal">총 운용자금 (만원)</label>
@@ -989,7 +992,7 @@ textarea { min-height: 92px; resize: vertical; }
         <button id="copyBriefBtn" class="btn" type="button">오늘 브리핑 AI 프롬프트 복사</button>
         <button class="btn" type="button" data-goto="mailbox">교차검증 보드 열기</button>
       </div>
-    </div>
+    </details>
   </section>
 
   <!-- TAB 2: 매크로·원자재 -->
@@ -1012,8 +1015,16 @@ textarea { min-height: 92px; resize: vertical; }
 
     <div class="card">
       <div class="section-head">
+        <h2>미국 달러 유동성</h2>
+        <span class="section-note">연준 자산 - 재무부 잔고 - 역레포, 매주 갱신</span>
+      </div>
+      <div id="usdLiquidityNote" class="callout" style="margin-top:0"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
         <h2>확장 매크로 · 수급 선행지표</h2>
-        <span class="section-note">내 종목(현대차·반도체·2차전지·코인) 맞춤 보강 · 자동 수집, 빈 칸은 직접 입력</span>
+        <span class="section-note">내 종목과 관련이 큰 지표</span>
       </div>
       <div class="tbl-wrap">
         <table class="mkt-tbl">
@@ -1028,16 +1039,13 @@ textarea { min-height: 92px; resize: vertical; }
           <tbody id="extMacroTable"></tbody>
         </table>
       </div>
-      <div class="row-actions" style="margin-top:10px">
-        <button id="saveExtMacroBtn" class="btn btn-primary btn-sm" type="button">입력값 저장</button>
-      </div>
     </div>
 
     <div class="two-col">
       <div class="card">
         <div class="section-head">
-          <h2>거시 방어 체크리스트</h2>
-          <span id="macroStagePill" class="pill amber">탈출 3단계 · 경고 3/4</span>
+          <h2>시장 부담 점검표</h2>
+          <span id="macroStagePill" class="pill neutral">확인 중</span>
         </div>
         <div id="macroChecklist"></div>
         <div id="macroSummaryCallout" class="callout"></div>
@@ -1045,12 +1053,11 @@ textarea { min-height: 92px; resize: vertical; }
 
       <div class="card">
         <div class="section-head">
-          <h2>공포탐욕 지수</h2>
+          <h2>공포탐욕 지수 (자체 계산)</h2>
           <span id="fgDateNote" class="section-note">기준일</span>
         </div>
         <div class="fg-btns" id="fgBtns">
           <button class="fg-btn active" data-fg="nasdaq" type="button">나스닥</button>
-          <button class="fg-btn" data-fg="cnn" type="button">CNN 미국</button>
         </div>
         <div class="gauge-wrap">
           <svg id="fgGauge" viewBox="0 0 240 138" width="240" height="138" aria-label="공포탐욕 게이지">
@@ -1155,8 +1162,7 @@ textarea { min-height: 92px; resize: vertical; }
       </div>
       <div class="row-actions" style="margin-bottom:10px">
         <button class="fg-btn active" data-month="all" type="button">전체</button>
-        <button class="fg-btn" data-month="2026-12" type="button">2026.12</button>
-        <button class="fg-btn" data-month="2026-11" type="button">2026.11</button>
+        <span id="monthBtns" style="display:contents"></span>
         <input id="noteSearch" class="search-input" type="text" placeholder="키워드 검색 (예: 10년물, PCE, 코스피)" style="min-width:160px">
       </div>
       <div id="noteList"></div>
@@ -1224,30 +1230,10 @@ textarea { min-height: 92px; resize: vertical; }
       <button id="saveMemoBtn" class="btn btn-primary" type="button">봉투에 저장</button>
       <div id="memoList"></div>
     </div>
-
-    <div class="card">
-      <div class="section-head">
-        <h2>데이터 관리 (내보내기 · 가져오기)</h2>
-        <span class="section-note">JSON 스키마 기반 백업 / 덮어쓰기</span>
-      </div>
-      <p class="section-note" style="margin:0 0 10px; line-height:1.5">
-        향후 Python 스크립트나 GitHub Actions로 일일 JSON만 생성해 붙여 넣으면 화면 전체 시세가 한 번에 갱신되도록 데이터 구조를 분리했습니다.
-      </p>
-      <div class="row-actions" style="margin-bottom:10px">
-        <button id="exportJsonBtn" class="btn" type="button">현재 데이터 JSON 복사</button>
-        <button id="downloadJsonBtn" class="btn" type="button">data.json 파일 다운로드</button>
-        <button id="resetDataBtn" class="btn btn-danger" type="button">기본 데이터 복원</button>
-      </div>
-      <div class="field" style="margin-bottom:8px">
-        <label for="importJsonArea">새 JSON 데이터 붙여넣기 (일괄 시세 업데이트)</label>
-        <textarea id="importJsonArea" style="min-height:76px; font-family:JetBrains Mono,monospace; font-size:11.5px;" placeholder='{"meta": {"updatedAt": "2026-12-26 08:00 KST"}, ...}'></textarea>
-      </div>
-      <button id="importJsonBtn" class="btn btn-primary" type="button">JSON 적용하기</button>
-    </div>
   </section>
 
   <footer class="disclaimer">
-    ※ 본 브리핑 앱(v3.0)은 야후 파이낸스·FRED·코인게코·업비트·OKX·구글 뉴스의 공개 데이터를 자동 수집해 정리한 <strong>개인 투자 참고용 대시보드</strong>입니다. 시세는 늦거나 빠질 수 있고, 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
+    ※ 본 브리핑 앱(v4.0)은 야후 파이낸스·FRED·코인게코·업비트·OKX·구글 뉴스의 공개 데이터를 자동 수집해 정리한 <strong>개인 투자 참고용 대시보드</strong>입니다. 시세는 늦거나 빠질 수 있고, 추정 기술지표는 임의로 생성하지 않으며, 모든 매매 판단과 책임은 사용자 본인에게 있습니다.
   </footer>
 </div>
 
@@ -1263,16 +1249,16 @@ textarea { min-height: 92px; resize: vertical; }
 {
   "meta": {
     "version": "3.0.0",
-    "dateShort": "2026.12.27 22:36",
-    "updatedAt": "2026-12-27 22:36 KST",
-    "fgDate": "2026-12-27 기준",
-    "verdictStage": "탈출 3단계 (경고 3/4) · 회복 3단계",
-    "verdictShort": "탈출 3단계",
-    "verdictSub": "회복 3단계 · 강력 방어",
-    "macroBadge": "탈출 3단계 · 경고 3/4",
+    "dateShort": "2026.12.27 22:56",
+    "updatedAt": "2026-12-27 22:56 KST",
+    "fgDate": "2026-12-24 기준",
+    "verdictStage": "방어 (부담 신호 3/4) · 반등 신호와 엇갈림",
+    "verdictShort": "방어",
+    "verdictSub": "부담 신호 3/4 · 반등 신호와 엇갈림",
+    "macroBadge": "방어 · 부담 신호 3/4",
     "macroBadgeLevel": "red",
-    "macroSummary": "탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.",
-    "mailboxSummary": "• 판정: 탈출 3단계 (경고 3/4) · 회복 3단계\n• 요약(0토큰 룰 엔진): [자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%\n• 환율/금리: USDKRW 1,332.78원, US10Y 5.03%, DXY 106.06\n• 한국 4선: 현대자동차(+3.16%) · 삼성전자(+1.60%) · SK하이닉스(+0.08%) · 삼성SDI(-0.93%)",
+    "macroSummary": "새로 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다. 부담 신호: 강한 달러(달러지수 106.1, 기준 106), 높은 미국 금리(10년물 5.03%, 기준 4.5%), 미국 기술주 약세(나스닥100이 최근 100일 평균보다 낮음). 다만 미국 주가와 불안 지수는 좋아지고 있어 신호가 엇갈립니다.",
+    "mailboxSummary": "• 판정: 방어 (부담 신호 3/4) · 반등 신호와 엇갈림\n• 요약(0토큰 룰 엔진): 방어 · 새로 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다\n• 환율/금리: USDKRW 1,332.78원, US10Y 5.03%, DXY 106.06\n• 한국 4선: 현대자동차(+3.16%) · 삼성전자(+1.60%) · SK하이닉스(+0.08%) · 삼성SDI(-0.93%)",
     "summaryMode": "0토큰 룰 엔진",
     "usdkrw": 1332.78,
     "aiErrors": []
@@ -1293,22 +1279,6 @@ textarea { min-height: 92px; resize: vertical; }
       "diff": "-3.30",
       "pct": -0.45,
       "note": "2026-12-24 기준"
-    },
-    {
-      "id": "K200_N",
-      "name": "코스피200 야간선물",
-      "value": "795.00",
-      "diff": "-1.75",
-      "pct": -0.22,
-      "note": "12/25 06:00 마감 · 자동갱신 안 됨"
-    },
-    {
-      "id": "K200_D",
-      "name": "코스피200 주간선물",
-      "value": "796.75",
-      "diff": "+6.55",
-      "pct": 0.83,
-      "note": "12/24 정규장 · 자동갱신 안 됨"
     },
     {
       "id": "SPX",
@@ -1437,11 +1407,11 @@ textarea { min-height: 92px; resize: vertical; }
     {
       "id": "VIX",
       "level": "green",
-      "title": "VIX · 시장 변동성",
-      "desc": "최근 7거래일 연속 25 미만 유지",
+      "title": "VIX · 시장 불안 정도",
+      "desc": "최근 7거래일 연속 25 미만 (25를 넘으면 급락 신호)",
       "num": "14.82",
       "sub": "-5.48%",
-      "subClass": "up"
+      "subClass": "flat"
     },
     {
       "id": "DXY",
@@ -1456,19 +1426,28 @@ textarea { min-height: 92px; resize: vertical; }
       "id": "US10Y",
       "level": "red",
       "title": "미 10년물 국채금리",
-      "desc": "4.5% 이상 성장주 할인율 부담 (10Y-2Y +0.18%p)",
+      "desc": "4.5% 이상 성장주 할인율 부담 (10년-2년 금리차 +0.17%p)",
       "num": "5.03%",
       "sub": "+0.00%",
-      "subClass": "red"
+      "subClass": "flat"
     },
     {
       "id": "HY",
       "level": "amber",
       "title": "하이일드 가산금리 (FRED 2026-12-23)",
-      "desc": "경보선 4.00% 대비 +0.45%p 여유",
+      "desc": "경보선 4.00%까지 0.45%p 남음",
       "num": "3.55%",
       "sub": "주의",
       "subClass": "amber"
+    },
+    {
+      "id": "QQQ",
+      "level": "red",
+      "title": "나스닥100 추세 (QQQ)",
+      "desc": "최근 100일 평균보다 낮음",
+      "num": "약세",
+      "sub": "100일선",
+      "subClass": "flat"
     }
   ],
   "extendedMacro": [
@@ -1480,17 +1459,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "^SOX",
       "reason": "삼성전자·SK하이닉스 다음날 시가·방향성 직결",
       "value": "9,743.25 (-0.90%)",
-      "readonly": true
-    },
-    {
-      "id": "K200_N",
-      "priority": "필수",
-      "level": "red",
-      "name": "코스피200 야간선물",
-      "yahoo": "야간선물",
-      "reason": "미장 마감 후 한국장 시초가 갭 직접 예고",
-      "value": "795.00 (-0.22%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "USDJPY",
@@ -1500,7 +1470,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "JPY=X",
       "reason": "엔캐리 청산(증시·코인 급락 트리거) + 현대차 수출 경쟁력",
       "value": "161.81 (+0.12%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "EWY",
@@ -1510,7 +1481,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "EWY",
       "reason": "미장 시간대 외국인 한국 주식 수급 실시간 프록시",
       "value": "126.69 (-0.51%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "RUT",
@@ -1520,7 +1492,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "^RUT",
       "reason": "대형주 쏠림 vs 중소형·코스닥·알트코인 유동성 확산 확인",
       "value": "2,701.40 (+0.47%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "MOVE",
@@ -1530,7 +1503,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "^MOVE",
       "reason": "US10Y 5%대 구간에서 주식 VIX보다 먼저 울리는 채권 공포지수",
       "value": "82.73 (-2.73%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "DFII10",
@@ -1540,7 +1514,8 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "TIPS 10Y",
       "reason": "삼성SDI·크립토 같은 장기 듀레이션 자산 밸류에이션 직결",
       "value": "2.86% (2026-12-22)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     },
     {
       "id": "DJI",
@@ -1550,97 +1525,102 @@ textarea { min-height: 92px; resize: vertical; }
       "yahoo": "^DJI",
       "reason": "전통 경기민감주 참고용 (S&P500과 중복 높아 우선순위 낮음)",
       "value": "50,539.15 (+0.86%)",
-      "readonly": true
+      "readonly": true,
+      "stale": false
     }
   ],
   "crypto": {
     "liquidity": {
       "total": {
         "label": "전체 크립토 시총 (TOTAL)",
-        "val": "$1.806T",
-        "diff": "$-65.39B",
-        "pct": -3.49,
-        "rawB": 1806.44
+        "val": "$1.795T",
+        "diff": "비교 자료 쌓는 중",
+        "pct": null,
+        "rawB": 1794.53
       },
       "total3": {
         "label": "알트코인 시총 (TOTAL3)",
-        "val": "$609.40B",
-        "diff": "BTC·ETH 제외",
-        "pct": -3.49,
-        "rawB": 609.4
+        "val": "$607.30B",
+        "diff": "비교 자료 쌓는 중",
+        "pct": null,
+        "rawB": 607.3
       },
       "btcD": {
         "label": "비트코인 도미넌스 (BTC.D)",
-        "val": "55.48%",
+        "val": "55.41%",
         "diff": "비교 자료 쌓는 중",
-        "pct": 0.0
+        "pct": null
       },
       "stableD": {
         "label": "스테이블 도미넌스 (USDT+USDC)",
-        "val": "13.23%",
+        "val": "13.32%",
         "diff": "비교 자료 쌓는 중",
-        "pct": 0.0
+        "pct": null
       },
-      "base": ""
+      "base": "",
+      "ok": true
     },
     "btc": {
-      "spotUsd": 49483.0,
-      "spotPct": 0.25,
-      "perpUsd": 49317.4,
-      "perpPct": -0.16,
-      "krwPrice": 66620000,
-      "krwDiff": "+45,000",
-      "krwPct": 0.07
+      "spotOk": true,
+      "krwOk": true,
+      "perpOk": true,
+      "spotUsd": 49529.0,
+      "spotPct": 0.31,
+      "perpUsd": 49521.3,
+      "perpPct": 0.26,
+      "krwPrice": 66869000,
+      "krwDiff": "+294,000",
+      "krwPct": 0.44
     },
     "coins": [
       {
         "id": "BTCUSDT",
         "name": "비트코인 (BTC/USDT)",
-        "price": "$49,483.00",
-        "diff": "+123.27",
-        "pct": 0.25
+        "price": "$49,529.00",
+        "diff": "+153.38",
+        "pct": 0.31
       },
       {
         "id": "BTCKRW",
         "name": "비트코인 원화 (BTC/KRW)",
-        "price": "66,620,000원",
-        "diff": "+45,000",
-        "pct": 0.07
+        "price": "66,869,000원",
+        "diff": "+294,000",
+        "pct": 0.44
       },
       {
         "id": "BTCUSDT.P",
         "name": "비트코인 선물 (BTC Perp)",
-        "price": "$49,317.4",
+        "price": "$49,521.3",
         "diff": "OKX Perp",
-        "pct": -0.16
+        "pct": 0.26
       },
       {
         "id": "ETHUSDT",
         "name": "이더리움 (ETH/USDT)",
-        "price": "$1,577.06",
-        "diff": "+0.70",
-        "pct": 0.04
+        "price": "$1,580.82",
+        "diff": "+5.30",
+        "pct": 0.34
       },
       {
         "id": "XRPUSDT",
         "name": "리플 (XRP/USDT)",
-        "price": "$0.7992",
-        "diff": "-0.0059",
-        "pct": -0.73
+        "price": "$0.7985",
+        "diff": "-0.0082",
+        "pct": -1.01
       },
       {
         "id": "DOGEUSDT",
         "name": "도지코인 (DOGE/USDT)",
-        "price": "$0.04830",
-        "diff": "-0.00092",
-        "pct": -1.87
+        "price": "$0.04832",
+        "diff": "-0.00091",
+        "pct": -1.85
       },
       {
         "id": "SHIBUSDT",
         "name": "시바이누 (SHIB/USDT)",
-        "price": "$0.00000318",
-        "diff": "+0.00000003",
-        "pct": 0.89
+        "price": "$0.00000317",
+        "diff": "+0.00000002",
+        "pct": 0.63
       }
     ]
   },
@@ -1656,58 +1636,36 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "326,500원",
       "diff": "+10,000",
       "pct": 3.16,
-      "verdict": "과열 · 분할 익절 검토 (3/4)",
-      "sub": "100일선(330,505원) 대비 -1.2% · ATR 4.6% · RSI 83.1",
-      "stats": [
-        [
-          "종가",
-          "326,500원",
-          "전일대비 +10,000원"
-        ],
-        [
-          "추정 전일종가",
-          "316,500원",
-          "등락률 +3.16%"
-        ],
-        [
-          "핵심 연동 변수",
-          "USDKRW 1,342.13",
-          "환율 +0.65% 우호"
-        ],
-        [
-          "관전 포인트",
-          "배당·수급",
-          "연말 배당락 변동 주의"
-        ]
-      ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 3/4, 14일 일중 변동폭(ATR) 4.6%.",
-      "condSummary": "매수 0/4 · 매도 3/4 (일봉 실측)",
+      "verdict": "크게 오름",
+      "sub": "최근 100일 평균(330,505원)보다 -1.2% · 하루에 보통 4.9%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
+      "condSummary": "매수 0/4 · 매도 2/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "356,714원",
-          "현재 대비 +9.3%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "358,651원",
+          "현재 대비 +9.8%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "349,161원",
-          "현재 대비 +6.9%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "350,613원",
+          "현재 대비 +7.4%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "303,839원",
-          "현재 대비 -6.9%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "302,387원",
+          "현재 대비 -7.4%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "288,732원",
-          "현재 대비 -11.6%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "286,311원",
+          "현재 대비 -12.3%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 107.6"
+          "현재 109.1"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -1719,13 +1677,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 83.1"
+          "현재 71.1"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 107.6"
+          "현재 109.1"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -1737,9 +1695,12 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 83.1"
+          "현재 71.1"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 2
     },
     {
       "id": "005930",
@@ -1752,58 +1713,36 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "183,700원",
       "diff": "+2,900",
       "pct": 1.6,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선(227,320원) 대비 -19.2% · ATR 4.1% · RSI 45.5",
-      "stats": [
-        [
-          "종가",
-          "183,700원",
-          "전일대비 +2,900원"
-        ],
-        [
-          "추정 전일종가",
-          "180,800원",
-          "등락률 +1.60%"
-        ],
-        [
-          "거래량",
-          "약 1,122만 주",
-          "연휴 전 거래 감소"
-        ],
-        [
-          "연동 변수",
-          "SOX -0.90%",
-          "야간선물 -0.22% 참고"
-        ]
-      ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 4.1%.",
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균(227,320원)보다 -19.2% · 하루에 보통 5.0%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "198,671원",
-          "현재 대비 +8.1%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "201,998원",
+          "현재 대비 +10.0%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "194,929원",
-          "현재 대비 +6.1%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "197,424원",
+          "현재 대비 +7.5%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "172,471원",
-          "현재 대비 -6.1%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "169,976원",
+          "현재 대비 -7.5%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "164,986원",
-          "현재 대비 -10.2%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "160,827원",
+          "현재 대비 -12.5%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 50.0"
+          "현재 49.9"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -1815,13 +1754,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 45.5"
+          "현재 47.7"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 50.0"
+          "현재 49.9"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -1833,9 +1772,12 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 45.5"
+          "현재 47.7"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 0
     },
     {
       "id": "000660",
@@ -1848,58 +1790,36 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "1,178,000원",
       "diff": "+1,000",
       "pct": 0.08,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선(1,453,270원) 대비 -18.9% · ATR 6.0% · RSI 41.9",
-      "stats": [
-        [
-          "종가",
-          "1,178,000원",
-          "전일대비 +1,000원"
-        ],
-        [
-          "추정 전일종가",
-          "1,177,000원",
-          "등락률 +0.08%"
-        ],
-        [
-          "거래량",
-          "약 177만 주",
-          "시가 1,201,000원"
-        ],
-        [
-          "연동 지표",
-          "SOX -0.90%",
-          "마이크론 -1.79%"
-        ]
-      ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 6.0%.",
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균(1,453,270원)보다 -18.9% · 하루에 보통 6.8%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "1,318,429원",
-          "현재 대비 +11.9%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "1,338,074원",
+          "현재 대비 +13.6%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "1,283,321원",
-          "현재 대비 +8.9%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "1,298,056원",
+          "현재 대비 +10.2%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "1,072,679원",
-          "현재 대비 -8.9%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "1,057,944원",
+          "현재 대비 -10.2%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "1,002,464원",
-          "현재 대비 -14.9%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "977,907원",
+          "현재 대비 -17.0%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 30.2"
+          "현재 29.7"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -1911,13 +1831,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 41.9"
+          "현재 46.2"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 30.2"
+          "현재 29.7"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -1929,9 +1849,12 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 41.9"
+          "현재 46.2"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 0
     },
     {
       "id": "006400",
@@ -1944,58 +1867,36 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "427,500원",
       "diff": "-4,000",
       "pct": -0.93,
-      "verdict": "과매도 반등 주시 (3/4)",
-      "sub": "100일선(497,675원) 대비 -14.1% · ATR 6.0% · RSI 43.8",
-      "stats": [
-        [
-          "종가",
-          "427,500원",
-          "전일대비 -4,000원"
-        ],
-        [
-          "추정 전일종가",
-          "431,500원",
-          "등락률 -0.93%"
-        ],
-        [
-          "거시 부담",
-          "US10Y 5.03%",
-          "성장주 밸류 압박"
-        ],
-        [
-          "원자재 체크",
-          "구리 +0.08%",
-          "유가 -0.44%"
-        ]
-      ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 3/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 6.0%.",
+      "verdict": "많이 내린 상태 (과매도 3/4)",
+      "sub": "최근 100일 평균(497,675원)보다 -14.1% · 하루에 보통 6.4%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 3/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "478,536원",
-          "현재 대비 +11.9%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "482,566원",
+          "현재 대비 +12.9%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "465,777원",
-          "현재 대비 +9.0%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "468,799원",
+          "현재 대비 +9.7%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "389,223원",
-          "현재 대비 -9.0%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "386,201원",
+          "현재 대비 -9.7%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "363,705원",
-          "현재 대비 -14.9%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "358,668원",
+          "현재 대비 -16.1%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 -1.6"
+          "현재 -2.9"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -2007,13 +1908,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 43.8"
+          "현재 41.3"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 -1.6"
+          "현재 -2.9"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -2025,9 +1926,12 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 43.8"
+          "현재 41.3"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 3,
+      "sellHits": 0
     },
     {
       "id": "BTCUSDT",
@@ -2036,94 +1940,75 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "크립토 · GLOBAL",
       "currency": "$",
       "baseDate": "2026-12-27",
-      "priceNum": 49365.78,
-      "price": "$49,365.78",
-      "diff": "+68.14",
-      "pct": 0.14,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선($68,709.90) 대비 -28.2% · ATR 4.6% · RSI 55.5",
-      "stats": [
-        [
-          "BTC/USDT 현물",
-          "$50,291.31",
-          "+2.19%"
-        ],
-        [
-          "BTC/KRW 원화",
-          "67,719,000원",
-          "김프 +0.33%"
-        ],
-        [
-          "BTC.D 도미넌스",
-          "56.09%",
-          "+0.35% (비트 주도)"
-        ],
-        [
-          "선물 베이시스",
-          "$50,265.6",
-          "-0.05% (과열 없음)"
-        ]
-      ],
-      "note": "자동 산출 기준(12/27 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 4.6%.",
+      "priceNum": 49529.0,
+      "price": "$49,529.00",
+      "diff": "+153.38",
+      "pct": 0.31,
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균($68,711.59)보다 -27.9% · 하루에 보통 5.2%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/27 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "$53,949.93",
-          "현재 대비 +9.3%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "$54,664.78",
+          "현재 대비 +10.4%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "$52,803.89",
-          "현재 대비 +7.0%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "$53,382.09",
+          "현재 대비 +7.8%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "$45,927.67",
-          "현재 대비 -7.0%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "$45,685.95",
+          "현재 대비 -7.8%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "$43,635.60",
-          "현재 대비 -11.6%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "$43,120.57",
+          "현재 대비 -12.9%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 80.1"
+          "현재 82.9"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 84.3"
+          "현재 86.3"
         ],
         [
           "CCI ≤ -130",
-          "현재 116.2"
+          "현재 118.5"
         ],
         [
           "RSI ≤ 28",
-          "현재 55.5"
+          "현재 48.4"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 80.1"
+          "현재 82.9"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 84.3"
+          "현재 86.3"
         ],
         [
           "CCI ≥ +140",
-          "현재 116.2"
+          "현재 118.5"
         ],
         [
           "RSI ≥ 75",
-          "현재 55.5"
+          "현재 48.4"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 0
     },
     {
       "id": "ETHUSDT",
@@ -2132,94 +2017,75 @@ textarea { min-height: 92px; resize: vertical; }
       "market": "크립토 · GLOBAL",
       "currency": "$",
       "baseDate": "2026-12-27",
-      "priceNum": 1576.78,
-      "price": "$1,576.78",
-      "diff": "-1.30",
-      "pct": -0.08,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선($2,063.77) 대비 -23.6% · ATR 5.5% · RSI 59.8",
-      "stats": [
-        [
-          "ETH/USDT",
-          "$1,610.77",
-          "+49.87 (+3.19%)"
-        ],
-        [
-          "TOTAL 시총",
-          "$1.804T",
-          "+1.89%"
-        ],
-        [
-          "TOTAL3 알트",
-          "$594.818B",
-          "+0.83%"
-        ],
-        [
-          "USDT+USDC.D",
-          "13.26%",
-          "-1.61% (자금 유입)"
-        ]
-      ],
-      "note": "자동 산출 기준(12/27 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 5.5%.",
+      "priceNum": 1580.82,
+      "price": "$1,580.82",
+      "diff": "+5.30",
+      "pct": 0.34,
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균($2,063.82)보다 -23.4% · 하루에 보통 5.4%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/27 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "$1,749.18",
-          "현재 대비 +10.9%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "$1,753.09",
+          "현재 대비 +10.8%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "$1,706.08",
-          "현재 대비 +8.2%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "$1,710.23",
+          "현재 대비 +8.1%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "$1,447.48",
-          "현재 대비 -8.2%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "$1,453.09",
+          "현재 대비 -8.1%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "$1,361.28",
-          "현재 대비 -13.7%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "$1,367.37",
+          "현재 대비 -13.5%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 80.7"
+          "현재 83.0"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 85.4"
+          "현재 86.9"
         ],
         [
           "CCI ≤ -130",
-          "현재 115.6"
+          "현재 117.3"
         ],
         [
           "RSI ≤ 28",
-          "현재 59.8"
+          "현재 52.7"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 80.7"
+          "현재 83.0"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 85.4"
+          "현재 86.9"
         ],
         [
           "CCI ≥ +140",
-          "현재 115.6"
+          "현재 117.3"
         ],
         [
           "RSI ≥ 75",
-          "현재 59.8"
+          "현재 52.7"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 0
     },
     {
       "id": "009150",
@@ -2232,58 +2098,36 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "940,000원",
       "diff": "+11,000",
       "pct": 1.18,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선(1,186,280원) 대비 -20.8% · ATR 5.8% · RSI 46.3",
-      "stats": [
-        [
-          "시가",
-          "948,000원",
-          "12/24 장 시작"
-        ],
-        [
-          "고가 / 저가",
-          "952,000 / 927,000",
-          "일중 변동폭 2.7%"
-        ],
-        [
-          "거래량",
-          "243,159주",
-          "거래대금 2,277억 원"
-        ],
-        [
-          "52주 범위",
-          "2,417,000 / 250,000",
-          "PER 99.73"
-        ]
-      ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 0/4, 14일 일중 변동폭(ATR) 5.8%.",
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균(1,186,280원)보다 -20.8% · 하루에 보통 7.1%쯤 움직이는 종목",
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "1,048,286원",
-          "현재 대비 +11.5%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "1,073,900원",
+          "현재 대비 +14.2%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "1,021,214원",
-          "현재 대비 +8.6%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "1,040,425원",
+          "현재 대비 +10.7%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "858,786원",
-          "현재 대비 -8.6%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "839,575원",
+          "현재 대비 -10.7%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "804,643원",
-          "현재 대비 -14.4%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "772,625원",
+          "현재 대비 -17.8%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 45.4"
+          "현재 45.3"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -2295,13 +2139,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 46.3"
+          "현재 48.7"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 45.4"
+          "현재 45.3"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -2313,9 +2157,12 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 46.3"
+          "현재 48.7"
         ]
-      ]
+      ],
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 0
     },
     {
       "id": "GOOGL",
@@ -2328,36 +2175,35 @@ textarea { min-height: 92px; resize: vertical; }
       "price": "$292.91",
       "diff": "+3.49",
       "pct": 1.21,
-      "verdict": "중립 · 추세 관찰",
-      "sub": "100일선($318.91) 대비 -8.2% · ATR 2.8% · RSI 56.3",
-      "score": 40,
+      "verdict": "특별한 신호 없음",
+      "sub": "최근 100일 평균($318.91)보다 -8.2% · 하루에 보통 3.1%쯤 움직이는 종목",
       "scoreCap": "매수·매도 팽팽",
       "guards": [
         [
-          "상단 돌파선 (+2ATR)",
-          "$309.10",
-          "현재 대비 +5.5%"
+          "위쪽 참고선 2 (+2 변동폭)",
+          "$310.93",
+          "현재 대비 +6.2%"
         ],
         [
-          "1차 익절선 (+1.5ATR)",
-          "$305.05",
-          "현재 대비 +4.1%"
+          "위쪽 참고선 1 (+1.5 변동폭)",
+          "$306.42",
+          "현재 대비 +4.6%"
         ],
         [
-          "핵심 지지선 (-1.5ATR)",
-          "$280.77",
-          "현재 대비 -4.1%"
+          "아래쪽 참고선 1 (-1.5 변동폭)",
+          "$279.40",
+          "현재 대비 -4.6%"
         ],
         [
-          "최종 손절선 (-2.5ATR)",
-          "$272.68",
-          "현재 대비 -6.9%"
+          "아래쪽 참고선 2 (-2.5 변동폭)",
+          "$270.39",
+          "현재 대비 -7.7%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 73.5"
+          "현재 74.1"
         ],
         [
           "스토캐스틱 ≤ 15",
@@ -2369,13 +2215,13 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≤ 28",
-          "현재 56.3"
+          "현재 56.0"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 73.5"
+          "현재 74.1"
         ],
         [
           "스토캐스틱 ≥ 88",
@@ -2387,22 +2233,25 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI ≥ 75",
-          "현재 56.3"
+          "현재 56.0"
         ]
       ],
-      "note": "자동 산출 기준(12/24 종가): 매수조건 0/4, 매도조건 1/4, 14일 일중 변동폭(ATR) 2.8%.",
-      "condSummary": "매수 0/4 · 매도 1/4 (일봉 실측)"
+      "note": "자동 산출 기준(12/24 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
+      "condSummary": "매수 0/4 · 매도 1/4 (일봉 실측)",
+      "stale": false,
+      "buyHits": 0,
+      "sellHits": 1
     }
   ],
   "fearGreed": {
     "nasdaq": {
-      "score": 65,
+      "score": 64,
       "label": "탐욕 · 나스닥",
       "color": "var(--amber)",
       "history": [
         [
           "현재",
-          "65"
+          "64"
         ],
         [
           "20일선 대비",
@@ -2414,7 +2263,7 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI(14)",
-          "60.7"
+          "57.7"
         ]
       ],
       "axes": [
@@ -2428,7 +2277,7 @@ textarea { min-height: 92px; resize: vertical; }
         ],
         [
           "RSI",
-          61
+          58
         ],
         [
           "52주 위치",
@@ -2444,87 +2293,53 @@ textarea { min-height: 92px; resize: vertical; }
         ]
       ],
       "note": "나스닥 종합(^IXIC) 일봉 6축 자동 산출 (2026-12-24)"
-    },
-    "cnn": {
-      "score": 54,
-      "label": "중립 · CNN S&P500",
-      "color": "var(--green)",
-      "history": [
-        [
-          "상태",
-          "중립"
-        ],
-        [
-          "기준일",
-          "12-24"
-        ],
-        [
-          "연계 지표",
-          "VIX 14.82"
-        ],
-        [
-          "방어선",
-          "200일선"
-        ]
-      ],
-      "axes": [
-        [
-          "심리 균형도",
-          54
-        ],
-        [
-          "변동성 안정",
-          76
-        ]
-      ],
-      "note": "CNN 미국 공포탐욕 지수 참고값"
     }
   },
   "news": [
     {
-      "title": "\"확전·고유가 없으면 하반기 달러 약세\"…내년 외환시장 시나리오 - 뉴시스",
+      "title": "\"확전·고유가 없으면 하반기 달러 약세\"…내년 외환시장 시나리오",
       "source": "한국증시 · 뉴시스",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfVloxLTJmLXlTNlZjdmJZMy1UZnZRVC1OOUdlT1pJUXhZenhVUWs5bk1xal9aTHVQWm14QlRzWE9WUkVPUWF4NFl6VDZNbS01UFUzeFBzRE5wRkhCV3NKWNIBeEFVX3lxTFB0VmM5SElidWtxSlNLSl9sSjdkaFpIZDhXZFVjNkQxT2dIXzR5dTNUVnZIS18yeXpCNjAxanVnQXFnN21nOEJCVWJFRGE5Sl9EQi1aRW4xT0k1NkdWN09aU2VvMVF5QUpIUHZtZkhJeDlFWlN1X05wSg?oc=5",
       "published": "12/27 17:01"
     },
     {
-      "title": "[클로징 벨 위클리] 490개 종목이 내렸는데 코스피는 왜 올랐을까 - https://www.standingout.kr/",
-      "source": "한국증시 · https://www.standingout.kr/",
+      "title": "[클로징 벨 위클리] 490개 종목이 내렸는데 코스피는 왜 올랐을까",
+      "source": "한국증시 · standingout.kr",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZT1VueTNJZ2xuSFd5UjJlOVJCb3pEZ2RHMGxKUTR0MTFuVENSS2dIZjlpZURwN1kwVkFvcGh3ZUF6ajNqNjYwM2pHSm1UV0tJQTBZUU1JbDY2QmdaMzY4d2U0Z3NFaDlzRTNZ?oc=5",
       "published": "12/27 13:02"
     },
     {
-      "title": "[IF투자전략] 원·달러 환율 1200원 시대가 온다면… 대한항공과 현대차의 다른 셈법 - https://www.theconnectmoney.com/",
-      "source": "한국증시 · https://www.theconnectmoney.com/",
+      "title": "[IF투자전략] 원·달러 환율 1200원 시대가 온다면… 대한항공과 현대차의 다른 셈법",
+      "source": "한국증시 · theconnectmoney.com",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93VFRXT19kUlJabEQtc1prQW9jaGNoa2p2ODF5Z0tFMFlCbzVSWW1oNGVGZi1PVFlieDhMVWFYRlhkWFhQdzRvb3pZRjE1ZzRiWTh2NERRREJaRkN5dEMyQQ?oc=5",
       "published": "12/27 12:27"
     },
     {
-      "title": "삼전닉스 주춤하자 현대차 펄펄…자동차 아닌 로봇이 띄운 주가 [주간 증시해설서] - 더스쿠프",
+      "title": "삼전닉스 주춤하자 현대차 펄펄…자동차 아닌 로봇이 띄운 주가 [주간 증시해설서]",
       "source": "한국증시 · 더스쿠프",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00X3lBZWl2akpHcTNpaGNZb0xidUpwb2NVRDhmY0hoQmNvY0ZheE9OclZXaWlPUnhwWHBsZ3l3NkVaZnZYVFI3bGdOWnAxT3M0c2xraW9IUUxqYk9LajAtSzYwb3RfTGg3dHJ1TXFn?oc=5",
       "published": "12/26 10:05"
     },
     {
-      "title": "[서학개미 레이더] 연말 4거래일 63% 올랐지만…최근 10년은 4승 6패 - 코인리더스",
+      "title": "[서학개미 레이더] 연말 4거래일 63% 올랐지만…최근 10년은 4승 6패",
       "source": "글로벌매크로 · 코인리더스",
       "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9uZ3hNMmM2Tkc4MmJ2NEhtN21lTUlQanpQd3ozdmJKZEJqeVh0Y0JOR2lreW03TmJBMUxtdV9DbDlLOW1VODVrWktR?oc=5",
       "published": "12/27 20:48"
     },
     {
-      "title": "\"비트코인, 내년 금보다 부진할 것…적정가는 3만2000달러\" - 블루밍비트",
+      "title": "비트코인, 상승 사이클 복귀냐 얼음처럼 녹느냐",
+      "source": "글로벌매크로 · 블록미디어",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBUWjNWU01VOWU3UUloYThpQTYzbU91R0tuM0FmS0E4QzUtVmdUVEVxM1VBd1hWVG9CZExnd0ItTXJ6bFFENHdmSU9mWEJ2T3o4aDIzaHdZdXE?oc=5",
+      "published": "12/27 12:17"
+    },
+    {
+      "title": "\"비트코인, 내년 금보다 부진할 것…적정가는 3만2000달러\"",
       "source": "글로벌매크로 · 블루밍비트",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1vNXc5UDhoVjNUM1R4Qm1PbTNkbklKOUl1emVOZlhpaDhIS2RNOTUtY3l0NW5rckJJODJXNU8tbG5GTlhhRzhfLVJiWEhNUXJ0?oc=5",
       "published": "12/26 22:29"
     },
     {
-      "title": "27년 1월 1주차 핵심 주간 투자전략 / 지난주 1주 단기종목 수익률 +3.48%! - 네이버 프리미엄콘텐츠",
-      "source": "글로벌매크로 · 네이버 프리미엄콘텐츠",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQajgwT2c5Z09tSVpjdFhYbG14VlJNUHdVUE5YN2ZINVg4cmp3Z1pRSVUxRy1IeUotVWx4X3htWXkzZExvWXo1S2lFUkhONW42dGhTV2VIckpYcTVKTkZrOWgtazVlMUNyY1V5S2RORFpzZ1g4dzZ5NE9aSDNfM2VEeGhhRUl4WjRHa2ltLXl0NWJoWkZnczM0?oc=5",
-      "published": "12/26 20:21"
-    },
-    {
-      "title": "[숏폼뉴스] 2026년 12월 넷째 주, 시장과 상품 변화율 - 기호일보",
+      "title": "[숏폼뉴스] 2026년 12월 넷째 주, 시장과 상품 변화율",
       "source": "글로벌매크로 · 기호일보",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnemw0QmF4Q1dfOW85c0x1VUdYTFAyNFRiWTZOdUlyby14YmlHOTI2b3pJa3RESjZBb0FDTGRVVW1URkFnRTBpbGYtNzB3VHZlVG95QU5wYThoak5teHpHdll6ajk4YjFyR1kzR3MyZw?oc=5",
       "published": "12/26 09:30"
@@ -2537,8 +2352,12 @@ textarea { min-height: 92px; resize: vertical; }
       "day": "일",
       "month": "2026-12",
       "tag": "자동",
-      "title": "[자동룰] 탈출 3단계 · S&P500 +0.71%, SOX -0.90%, 환율 1,332.78원, US10Y 5.03%",
-      "body": "1) 거시 판정: 탈출 3단계(경고 3/4: DXY ≥106 (106.06), US10Y ≥4.5% (5.03%), QQQ 100일선 하회) / 회복 3단계(충족 3/3). 강력 방어 · 현금 버퍼 최우선.\n2) 지수·환율: 코스피 5,246.43(+0.44%), S&P500 7,430.93(+0.71%), 필라델피아 반도체(SOX) 9,743.25(-0.90%), 원/달러 1,332.78원(-0.26%), 미 10년물 5.03%.\n3) 관심 한국주: 현대자동차(+3.16%), 삼성전자(+1.60%), SK하이닉스(+0.08%), 삼성SDI(-0.93%).\n4) 크립토: BTC $49,483(+0.25%), TOTAL $1.806T, 스테이블 도미넌스 13.23%.\n5) 참고 헤드라인: \"확전·고유가 없으면 하반기 달러 약세\"…내년 외환시장 시나리오 - 뉴시스 / [클로징 벨 위클리] 490개 종목이 내렸는데 코스피는 왜 올랐을까 - https://www.standingout.kr/\n\n[유동성 해설]\n· 달러: 미국 달러 순유동성은 약 5.89조 달러로 4주 전보다 +660억 달러, 1주 전보다 +150억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 환경입니다. (연준 자료 12/16 기준)\n· 코인: 코인 전체 시총은 $1.806T로 24시간 전보다 -3.49%입니다. 스테이블코인 비중은 13.23%, 비트코인 비중은 55.48%입니다. 같은 출처의 전날 기록이 쌓이면 자금 방향도 함께 해석합니다."
+      "title": "방어 · 새로 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다",
+      "body": "■ 결론\n새로 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다. 다만 신호가 엇갈려 방향을 단정하기 어렵습니다.\n\n■ 이유\n· 강한 달러(달러지수 106.1, 기준 106)\n· 높은 미국 금리(10년물 5.03%, 기준 4.5%)\n· 미국 기술주 약세(나스닥100이 최근 100일 평균보다 낮음)\n· 반대로 미국 주가 추세와 불안 지수(VIX)는 안정적이라 신호가 엇갈립니다.\n\n■ 시장\n· 코스피 5,246.43, 0.4% 오름 (12/24 기준)\n· S&P500 7,430.93, 0.7% 오름 (12/24 기준)\n· 원/달러 환율 1,332.78원, 0.3% 내림 (12/26 기준)\n\n■ 내 종목\n· 현대자동차: 3.2% 오름. 환율이 0.3% 내림, 수출 영향은 작음.\n· 삼성전자: 1.6% 오름. 미국 반도체지수(12/24)가 0.9% 내림, 부담 요인.\n· SK하이닉스: 거의 변화 없음. 미국 반도체지수(12/24)가 0.9% 내림, 부담 요인.\n· 삼성SDI: 0.9% 내림. 많이 내린 상태지만 시장 전체가 불안해 반등을 단정하기 이른 자리. 미국 10년 금리가 5.03%로 높아 부담.\n\n■ 오늘 볼 것\n· 달러지수가 106 아래로 내려오는지\n· 미국 10년 금리가 4.5% 쪽으로 내려오는지\n· 나스닥100이 최근 100일 평균을 되찾는지\n\n■ 유동성\n· 달러: 미국 달러 순유동성은 약 5.89조 달러로 4주 전보다 +660억 달러, 1주 전보다 +150억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 요인입니다. (연준 자료 12/16 기준)\n· 코인: 코인 전체 시총은 $1.795T입니다. 스테이블코인 비중은 13.32%, 비트코인 비중은 55.41%입니다. 같은 출처의 전날 기록이 쌓이면 자금 방향도 함께 해석합니다.",
+      "mode": "0토큰 룰 엔진",
+      "madeAt": "22:56",
+      "aiBody": "",
+      "verdict": "방어 (부담 신호 3/4) · 반등 신호와 엇갈림"
     },
     {
       "id": "n_20261225",
@@ -2566,8 +2385,12 @@ textarea { min-height: 92px; resize: vertical; }
       "week": 15,
       "month": 66
     },
-    "usdText": "미국 달러 순유동성은 약 5.89조 달러로 4주 전보다 +660억 달러, 1주 전보다 +150억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 환경입니다. (연준 자료 12/16 기준)",
-    "cryptoText": "코인 전체 시총은 $1.806T로 24시간 전보다 -3.49%입니다. 스테이블코인 비중은 13.23%, 비트코인 비중은 55.48%입니다. 같은 출처의 전날 기록이 쌓이면 자금 방향도 함께 해석합니다."
+    "usdText": "미국 달러 순유동성은 약 5.89조 달러로 4주 전보다 +660억 달러, 1주 전보다 +150억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 요인입니다. (연준 자료 12/16 기준)",
+    "cryptoText": "코인 전체 시총은 $1.795T입니다. 스테이블코인 비중은 13.32%, 비트코인 비중은 55.41%입니다. 같은 출처의 전날 기록이 쌓이면 자금 방향도 함께 해석합니다."
+  },
+  "spread": {
+    "date": "2026-12-22",
+    "value": 0.17
   }
 }
   /* __DATA_END__ */;
@@ -2582,13 +2405,8 @@ textarea { min-height: 92px; resize: vertical; }
   let activeMonth = "all";
 
   function loadDataSnapshot() {
-    try {
-      const raw = localStorage.getItem(LS_PREFIX + "snapshot");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.meta && Array.isArray(parsed.stocks)) return parsed;
-      }
-    } catch (e) {}
+    // An old pasted snapshot would hide every daily update, so drop it
+    try { localStorage.removeItem(LS_PREFIX + "snapshot"); } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
 
@@ -2700,6 +2518,13 @@ textarea { min-height: 92px; resize: vertical; }
   /* =========================================================================
      RENDER: TAB 1 (PULSE, KR WATCHLIST TABLE, CHIPS, STOCK DETAIL, SEED)
      ========================================================================= */
+  // "12/24 마감" style label; carried-over values say so
+  function asOf(x) {
+    if (!x) return DATA.crypto.btc.spotOk === false ? "이전 값" : "실시간에 가까움";
+    const m = /\d{4}-(\d\d)-(\d\d)/.exec(x.note || "");
+    return (x.stale ? "이전 값 · " : "") + (m ? `${m[1]}/${m[2]} 기준` : "");
+  }
+
   function renderPulse() {
     document.getElementById("datePill").textContent = DATA.meta.dateShort;
     document.getElementById("pulseTimestamp").textContent = `${DATA.meta.updatedAt} 기준`;
@@ -2707,19 +2532,19 @@ textarea { min-height: 92px; resize: vertical; }
     const findIdx = id => DATA.indices.find(x => x.id === id) || {};
     const findCom = id => DATA.commodities.find(x => x.id === id) || {};
     const kospi = findIdx("KOSPI");
-    const night = findIdx("K200_N");
+    const spx = findIdx("SPX");
     const sox = findIdx("SOX");
     const fx = findCom("USDKRW");
     const us10y = findCom("US10Y");
     const btc = DATA.crypto.btc;
 
     const items = [
-      { label: "코스피", val: kospi.value, sub: `${kospi.diff} (${fmtPct(kospi.pct)})`, cls: dirClass(kospi.pct) },
-      { label: "코스피200 야간", val: night.value, sub: `${night.diff} (${fmtPct(night.pct)})`, cls: dirClass(night.pct) },
-      { label: "원/달러 환율", val: `${fx.value}원`, sub: `${fx.diff} (${fmtPct(fx.pct)})`, cls: dirClass(fx.pct) },
-      { label: "미 10년물 금리", val: `${us10y.value}%`, sub: `${us10y.diff} (${fmtPct(us10y.pct)})`, cls: "red" },
-      { label: "필라델피아 SOX", val: sox.value, sub: fmtPct(sox.pct), cls: dirClass(sox.pct) },
-      { label: "비트코인 (USDT)", val: `$${btc.spotUsd.toLocaleString()}`, sub: `${fmtPct(btc.spotPct)} · 김프 ${calcKimchiPrem().toFixed(2)}%`, cls: dirClass(btc.spotPct) }
+      { label: "코스피", val: kospi.value, sub: `${kospi.diff} (${fmtPct(kospi.pct)})`, cls: dirClass(kospi.pct), src: kospi },
+      { label: "S&P500 (미국)", val: spx.value, sub: `${spx.diff} (${fmtPct(spx.pct)})`, cls: dirClass(spx.pct), src: spx },
+      { label: "원/달러 환율", val: `${fx.value}원`, sub: `${fx.diff} (${fmtPct(fx.pct)})`, cls: dirClass(fx.pct), src: fx },
+      { label: "미 10년물 금리", val: `${us10y.value}%`, sub: `${us10y.diff} (${fmtPct(us10y.pct)})`, cls: "", src: us10y },
+      { label: "미국 반도체지수", val: sox.value, sub: `${sox.diff} (${fmtPct(sox.pct)})`, cls: dirClass(sox.pct), src: sox },
+      { label: "비트코인", val: `$${btc.spotUsd.toLocaleString()}`, sub: `${fmtPct(btc.spotPct)}${kimchiText(" · 김프 ")}`, cls: dirClass(btc.spotPct) }
     ];
 
     document.getElementById("pulseGrid").innerHTML = items.map(i => `
@@ -2727,6 +2552,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-label">${escapeHtml(i.label)}</div>
         <div class="kv-val sm">${escapeHtml(i.val)}</div>
         <div class="kv-sub ${i.cls}">${escapeHtml(i.sub)}</div>
+        <div class="kv-sub">${escapeHtml(asOf(i.src))}</div>
       </div>
     `).join("");
   }
@@ -2743,9 +2569,8 @@ textarea { min-height: 92px; resize: vertical; }
       const cls = dirClass(s.pct);
       return `
         <tr data-select-stock="${escapeHtml(s.id)}">
-          <td><strong>${escapeHtml(s.name)}</strong><span class="ticker-tag">${escapeHtml(s.id)}</span></td>
+          <td style="white-space:normal"><strong>${escapeHtml(s.name)}</strong><span class="ticker-tag">${escapeHtml(s.id)}</span><div class="section-note">${s.stale ? "이전 값" : escapeHtml(s.verdict || "—")}</div></td>
           <td class="num">${escapeHtml(s.price)}</td>
-          <td class="num ${cls}">${escapeHtml(s.diff || "—")}</td>
           <td class="num ${cls}">${fmtPct(s.pct)}</td>
           <td class="num" style="font-size:11.5px; color:${hasPlan ? "var(--accent)" : "var(--muted)"}">${escapeHtml(planText)}</td>
         </tr>`;
@@ -2763,6 +2588,7 @@ textarea { min-height: 92px; resize: vertical; }
   }
 
   function renderChips() {
+    document.getElementById("unhideBtn").hidden = getHiddenIds().size === 0;
     const strip = document.getElementById("chipStrip");
     const all = allVisibleStocks();
     const filtered = activeCat === "all" ? all : all.filter(s => (s.cat || "ref") === activeCat);
@@ -2811,7 +2637,7 @@ textarea { min-height: 92px; resize: vertical; }
       hero.innerHTML = `
         <div class="hero-top">
           <div>
-            <div class="section-note">상세 템플릿 · ${escapeHtml(s.name)} (${escapeHtml(s.id)})</div>
+            <div class="section-note">${s.stale ? "이전 값 · " : ""}${escapeHtml(s.name)} (${escapeHtml(s.id)})</div>
             <h2 class="verdict-title">${escapeHtml(s.verdict)}</h2>
             <p class="verdict-sub">${escapeHtml(s.sub)}</p>
           </div>
@@ -2830,14 +2656,13 @@ textarea { min-height: 92px; resize: vertical; }
         `</div>
         <div class="stamp-row">
           <span class="section-note">${escapeHtml(s.note)}</span>
-          <span class="seal">참</span>
         </div>`;
 
-      guard.innerHTML = `<div class="section-head"><h2>매수 · 매도 기술 기준 (실측)</h2><span class="section-note">${escapeHtml(s.condSummary || "일봉 기준 자동 산출")}</span></div>
-        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">매수 4조건</div>
+      guard.innerHTML = `<details class="card" style="margin:0;padding:0;border:0;box-shadow:none;background:none"><summary>차트 지표 자세히 보기</summary><p class="section-note" style="margin:0 0 10px">${escapeHtml(s.condSummary || "일봉 기준 자동 산출")} · 4개 중 3개 이상이면 신호로 봅니다.</p>
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">많이 내렸는지 보는 4조건</div>
         <div class="cond-list">` + s.buys.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div>
-        <div style="font-size:12px;font-weight:700;color:var(--red);margin:12px 0 6px">매도 4조건</div>
-        <div class="cond-list">` + s.sells.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div>`;
+        <div style="font-size:12px;font-weight:700;color:var(--red);margin:12px 0 6px">많이 올랐는지 보는 4조건</div>
+        <div class="cond-list">` + s.sells.map(b => `<div class="cond-item"><span>${escapeHtml(b[0])}</span><span class="cond-val">${escapeHtml(b[1])}</span></div>`).join("") + `</div></details>`;
     } else if (hasPrice) {
       // Stock with price but no technicals yet
       hero.innerHTML = `
@@ -2984,7 +2809,7 @@ textarea { min-height: 92px; resize: vertical; }
     const askBtn = document.getElementById("copyStockAskBtn");
     if (askBtn) {
       askBtn.onclick = () => {
-        copyText(`[${DATA.meta.updatedAt}] ${s.name}의 최신 주가, 최근 이슈, 주요 지지선·저항선 및 현재 거시환경(US10Y 5.03%, DXY 106.12, 환율 1,342원)에서의 리스크를 객관적으로 정리해 줘.`, `${s.name} 질문 복사됨!`);
+        copyText(`[${DATA.meta.updatedAt}] ${s.name}의 최신 주가, 최근 이슈, 주요 지지선·저항선 및 현재 시장 판정(${DATA.meta.verdictStage || "-"})에서의 리스크를 객관적으로 정리해 줘.`, `${s.name} 질문 복사됨!`);
       };
     }
 
@@ -3003,6 +2828,7 @@ textarea { min-height: 92px; resize: vertical; }
     document.getElementById("seedTotal").value = isNaN(total) ? "" : total;
     document.getElementById("seedFloor").value = isNaN(floor) ? "" : floor;
     document.getElementById("seedCashPct").value = isNaN(cashPct) ? "" : cashPct;
+    if (!isNaN(total)) document.getElementById("seedCard").open = true;
 
     const bufferAmt = (!isNaN(total) && !isNaN(floor)) ? (total - floor) : null;
     const bufferPct = (bufferAmt !== null && total > 0) ? (bufferAmt / total) * 100 : null;
@@ -3047,7 +2873,7 @@ textarea { min-height: 92px; resize: vertical; }
     }
     const callout = document.getElementById("macroSummaryCallout");
     if (callout) {
-      callout.innerHTML = `<strong>판정 요약 (${escapeHtml(DATA.meta.summaryMode || "룰 엔진")})</strong> · ${escapeHtml(DATA.meta.macroSummary || "")}`;
+      callout.innerHTML = `<strong>판정 요약</strong> · ${escapeHtml(DATA.meta.macroSummary || "")}`;
     }
 
     document.getElementById("indicesGrid").innerHTML = DATA.indices.map(x => `
@@ -3058,9 +2884,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-sub">${escapeHtml(x.note)}</div>
       </div>`).join("");
 
-    const us10 = parseFloat((DATA.commodities.find(c => c.id === "US10Y") || {}).value);
-    const us02 = parseFloat((DATA.commodities.find(c => c.id === "US02Y") || {}).value);
-    const spread = (!isNaN(us10) && !isNaN(us02)) ? (us10 - us02) : null;
+    const spread = DATA.spread ? DATA.spread.value : null;
 
     const comCards = DATA.commodities.map(c => {
       const displayVal = c.unit === "$" ? `$${c.value}` : `${c.value}${c.unit}`;
@@ -3083,7 +2907,7 @@ textarea { min-height: 92px; resize: vertical; }
         <div class="kv-box" style="border-color:var(--accent)">
           <div class="kv-label">미 장단기 금리차 (10Y-2Y)</div>
           <div class="kv-val sm ${spread >= 0 ? "green" : "red"}">${spread >= 0 ? "+" : ""}${spread.toFixed(2)}%p</div>
-          <div class="kv-sub">10Y ${us10}% − 2Y ${us02}%</div>
+          <div class="kv-sub">연준 자료 ${escapeHtml(DATA.spread.date.slice(5).replace("-", "/"))} 기준</div>
           <div class="kv-sub">${spread >= 0 ? "정상화(양수) 유지" : "역전 경계"}</div>
         </div>`);
     }
@@ -3099,16 +2923,12 @@ textarea { min-height: 92px; resize: vertical; }
     document.getElementById("commoditiesGrid").innerHTML = comCards.join("");
 
     // Render Extended Macro table
-    let savedExt = {};
-    try { savedExt = JSON.parse(localStorage.getItem(LS_PREFIX + "extmacro")) || {}; } catch {}
-    const extList = DATA.extendedMacro || DEFAULT_DATA.extendedMacro;
+    const extList = DATA.extendedMacro || [];
     const extTbody = document.getElementById("extMacroTable");
     if (extTbody) {
       extTbody.innerHTML = extList.map(item => {
-        const curVal = item.readonly ? item.value : (savedExt[item.id] !== undefined ? savedExt[item.id] : (item.value || ""));
-        const inputCell = item.readonly
-          ? `<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(curVal)}</span>`
-          : `<input type="text" data-ext-id="${escapeHtml(item.id)}" value="${escapeHtml(curVal)}" placeholder="수집 전 · 직접입력" style="max-width:136px;padding:5px 8px;font-size:12px;text-align:right;font-family:JetBrains Mono,monospace;">`;
+        const val = item.value ? (item.stale ? "이전 값 · " : "") + item.value : "수집 못 함";
+        const inputCell = `<span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(val)}</span>`;
         return `
           <tr>
             <td><span class="pill ${item.level}">${escapeHtml(item.priority)}</span></td>
@@ -3118,6 +2938,8 @@ textarea { min-height: 92px; resize: vertical; }
           </tr>`;
       }).join("");
     }
+
+    document.getElementById("usdLiquidityNote").textContent = (DATA.liquidity || {}).usdText || "이번에 확인하지 못했습니다.";
 
     document.getElementById("macroChecklist").innerHTML = DATA.macroChecks.map(m => `
       <div class="macro-item">
@@ -3166,6 +2988,12 @@ textarea { min-height: 92px; resize: vertical; }
     return implied > 0 ? ((b.krwPrice / implied) - 1) * 100 : 0;
   }
 
+  // Only meaningful when the dollar and won prices came from the same run
+  function kimchiText(prefix) {
+    const b = DATA.crypto.btc;
+    return b.spotOk && b.krwOk ? `${prefix}${calcKimchiPrem().toFixed(2)}%` : "";
+  }
+
   function renderCrypto() {
     const fxNote = document.getElementById("btcFxNote");
     if (fxNote) fxNote.textContent = `적용 환율 USDKRW ${Number(DATA.meta.usdkrw || 0).toLocaleString()}원`;
@@ -3174,16 +3002,15 @@ textarea { min-height: 92px; resize: vertical; }
 
     const liqCards = [liq.total, liq.total3, liq.btcD, liq.stableD].map(x => `
       <div class="kv-box">
-        <div class="kv-label">${escapeHtml(x.label)}</div>
+        <div class="kv-label">${liq.ok === false ? "이전 값 · " : ""}${escapeHtml(x.label)}</div>
         <div class="kv-val sm">${escapeHtml(x.val)}</div>
-        <div class="kv-sub ${dirClass(x.pct)}">${escapeHtml(x.diff)} (${fmtPct(x.pct)})</div>
+        <div class="kv-sub ${dirClass(x.pct)}">${escapeHtml(x.diff)}${typeof x.pct === "number" && !/%p/.test(x.diff) ? ` (${fmtPct(x.pct)})` : ""}</div>
       </div>`);
     document.getElementById("cryptoLiquidityGrid").innerHTML = liqCards.join("");
 
     const liqText = DATA.liquidity || {};
     document.getElementById("cryptoLiquidityNote").innerHTML =
-      `<strong>유동성 해석</strong> · ${escapeHtml(liqText.cryptoText || "다음 자동 갱신 때 채워집니다.")} 알트코인이 전체 시총에서 차지하는 비중은 <strong>${altShare.toFixed(1)}%</strong>입니다.`
-      + (liqText.usdText ? `<br><strong>달러 유동성</strong> · ${escapeHtml(liqText.usdText)}` : "");
+      `<strong>유동성 해석</strong> · ${escapeHtml(liqText.cryptoText || "다음 자동 갱신 때 채워집니다.")} 알트코인이 전체 시총에서 차지하는 비중은 <strong>${altShare.toFixed(1)}%</strong>입니다.`;
 
     const b = DATA.crypto.btc;
     const impliedKrw = Math.round(b.spotUsd * DATA.meta.usdkrw);
@@ -3204,13 +3031,13 @@ textarea { min-height: 92px; resize: vertical; }
       </div>
       <div class="kv-box" style="border-color:var(--accent)">
         <div class="kv-label">김치프리미엄 (자동)</div>
-        <div class="kv-val sm ${kimp > 3 ? "red" : "green"}">${kimp >= 0 ? "+" : ""}${kimp.toFixed(2)}%</div>
-        <div class="kv-sub">${kimp > 3 ? "국내 과열 주의" : "안정적 정상 구간"}</div>
+        <div class="kv-val sm">${b.spotOk && b.krwOk ? (kimp >= 0 ? "+" : "") + kimp.toFixed(2) + "%" : "—"}</div>
+        <div class="kv-sub">${!(b.spotOk && b.krwOk) ? "이번에 계산하지 못함" : kimp > 3 ? "국내 가격이 많이 비쌈" : kimp < -1 ? "국내 가격이 더 쌈" : "보통 수준"}</div>
       </div>
       <div class="kv-box">
-        <div class="kv-label">선물-현물 베이시스</div>
-        <div class="kv-val sm">${basis >= 0 ? "+" : ""}$${basis.toFixed(1)}</div>
-        <div class="kv-sub">${basisPct.toFixed(2)}% · ${Math.abs(basisPct) < 0.2 ? "레버리지 과열 없음" : "베이시스 확대"}</div>
+        <div class="kv-label">선물-현물 가격 차이</div>
+        <div class="kv-val sm">${b.perpOk ? (basis >= 0 ? "+" : "-") + "$" + Math.abs(basis).toFixed(1) : "—"}</div>
+        <div class="kv-sub">${b.perpOk ? `${basisPct.toFixed(2)}% · ${Math.abs(basisPct) < 0.2 ? "차이 작음" : basisPct > 0 ? "선물이 더 비쌈" : "선물이 더 쌈"}` : "이번에 계산하지 못함"}</div>
       </div>`;
 
     document.getElementById("cryptoTable").innerHTML = DATA.crypto.coins.map(c => `
@@ -3255,10 +3082,11 @@ textarea { min-height: 92px; resize: vertical; }
   function renderBrief() {
     const note = (DATA.notes || [])[0] || {};
     const mode = DATA.meta.summaryMode || "";
-    document.getElementById("briefMode").textContent = `${note.date || ""} · ` + (mode.startsWith("AI") ? mode
-      : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설");
+    const label = mode.startsWith("AI") ? mode : mode.includes("폴백") ? "자동 계산 해설 (AI 응답 실패)" : "자동 계산 해설";
+    document.getElementById("briefMode").textContent = `${note.date || ""} ${note.madeAt || ""} · ${label}`;
     document.getElementById("briefTitle").textContent = (note.title || "아직 해설이 없습니다").replace(/^\[(자동룰|AI요약)\]\s*/, "");
-    document.getElementById("briefBody").textContent = note.body || "";
+    document.getElementById("briefBody").innerHTML = (note.body || "").split("\n").filter(x => x.trim()).map(x =>
+      x.startsWith("■") ? `<div class="brief-h">${escapeHtml(x.slice(1).trim())}</div>` : `<div>${escapeHtml(x)}</div>`).join("");
   }
 
   function fillNews(box, news) {
@@ -3283,6 +3111,10 @@ textarea { min-height: 92px; resize: vertical; }
   function renderNotes() {
     const q = (document.getElementById("noteSearch").value || "").trim().toLowerCase();
     const merged = [...getUserNotes(), ...DATA.notes];
+    const months = [...new Set(merged.map(n => n.month).filter(m => /^\d{4}-\d{2}$/.test(m)))].sort().reverse();
+    if (activeMonth !== "all" && !months.includes(activeMonth)) activeMonth = "all";
+    document.getElementById("monthBtns").innerHTML = months.map(m => `<button class="fg-btn" data-month="${m}" type="button">${m.replace("-", ".")}</button>`).join("");
+    document.querySelectorAll("[data-month]").forEach(x => x.classList.toggle("active", x.dataset.month === activeMonth));
     const list = merged.filter(n =>
       (activeMonth === "all" || n.month === activeMonth) &&
       (!q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q))
@@ -3303,7 +3135,7 @@ textarea { min-height: 92px; resize: vertical; }
           <div class="note-title">${escapeHtml(n.title)}</div>
         </button>
         <div class="note-body">
-          <div>${escapeHtml(n.body)}</div>
+          <div style="white-space:pre-line">${escapeHtml(n.body)}</div>
           ${n._key ? `<div style="margin-top:8px"><button class="btn btn-sm btn-danger del-note-btn" type="button">내 노트 삭제</button></div>` : ""}
         </div>`;
       el.querySelector(".note-head").addEventListener("click", () => {
@@ -3315,8 +3147,7 @@ textarea { min-height: 92px; resize: vertical; }
       if (delBtn) {
         delBtn.addEventListener("click", () => {
           localStorage.removeItem(n._key);
-          renderNews();
-    renderNotes();
+          renderNotes();
           showToast("노트 삭제 완료");
         });
       }
@@ -3328,9 +3159,7 @@ textarea { min-height: 92px; resize: vertical; }
      RENDER: TAB 5 (DYNAMIC AI PROMPT, CROSS-CHECK, MEMOS)
      ========================================================================= */
   function getExtPromptSuffix() {
-    let savedExt = {};
-    try { savedExt = JSON.parse(localStorage.getItem(LS_PREFIX + "extmacro")) || {}; } catch {}
-    const parts = Object.entries(savedExt).filter(([k, v]) => v && String(v).trim()).map(([k, v]) => `${k} ${v}`);
+    const parts = (DATA.extendedMacro || []).filter(x => x.value && !x.stale && x.id !== "SOX").map(x => `${x.name} ${x.value}`);
     return parts.length ? ", 추가지표(" + parts.join(", ") + ")" : "";
   }
 
@@ -3347,13 +3176,13 @@ textarea { min-height: 92px; resize: vertical; }
       ? `내 시드 현황: 총 ${Number(seed.total).toLocaleString()}만원 / 원금 안전선 ${seed.floor ? Number(seed.floor).toLocaleString() + "만원" : "미설정"} / 현금 비중 ${seed.cashPct || "미입력"}%`
       : `내 시드 현황: 미입력 (보수적 원금 방어 기준 적용)`;
 
-    const idxLine = ["KOSPI","KOSDAQ","K200_N","SPX","NDQ","SOX"]
+    const idxLine = ["KOSPI","KOSDAQ","SPX","NDQ","SOX"]
       .map(id => { const x = findIdx(id); return `${x.name || id} ${x.value}(${fmtPct(x.pct)})`; }).join(", ");
 
     return `[${DATA.meta.updatedAt} 증시·크립토 교차검증 요청]
 1) 주요 지수: ${idxLine}
 2) 거시·원자재: USDKRW ${findCom("USDKRW").value}원(${fmtPct(findCom("USDKRW").pct)}), DXY ${findCom("DXY").value}, US10Y ${findCom("US10Y").value}%, US02Y ${findCom("US02Y").value}%, 금 $${findCom("GOLD").value}, WTI $${findCom("CL1").value}, 구리 $${findCom("COPPER").value}, 천연가스 $${findCom("NGAS").value}(${fmtPct(findCom("NGAS").pct)}), VIX ${findChk("VIX").num}, 하이일드 ${findChk("HY").num}${getExtPromptSuffix()}
-3) 크립토 유동성: BTC $${DATA.crypto.btc.spotUsd.toLocaleString()}(${fmtPct(DATA.crypto.btc.spotPct)}, 김프 ${calcKimchiPrem().toFixed(2)}%), TOTAL ${liq.total.val}(${fmtPct(liq.total.pct)}), TOTAL3 ${liq.total3.val}(${fmtPct(liq.total3.pct)}), BTC.D ${liq.btcD.val}, 스테이블 도미넌스 ${liq.stableD.val}(${fmtPct(liq.stableD.pct)})
+3) 크립토 유동성: BTC $${DATA.crypto.btc.spotUsd.toLocaleString()}(${fmtPct(DATA.crypto.btc.spotPct)}${kimchiText(", 김프 ")}), TOTAL ${liq.total.val}(${fmtPct(liq.total.pct)}), TOTAL3 ${liq.total3.val}(${fmtPct(liq.total3.pct)}), BTC.D ${liq.btcD.val}, 스테이블 도미넌스 ${liq.stableD.val}(${liq.stableD.diff})
 4) 한국 관심 종목: ${krLine}
 5) ${seedLine}
 
@@ -3447,6 +3276,12 @@ textarea { min-height: 92px; resize: vertical; }
     renderChips();
   });
 
+  document.getElementById("unhideBtn").addEventListener("click", () => {
+    lsKeys(LS_PREFIX + "hide_").forEach(k => localStorage.removeItem(k));
+    renderAll();
+    showToast("숨긴 종목을 다시 표시했어요");
+  });
+
   function handleAddStock() {
     const inp = document.getElementById("stockInput");
     const name = inp.value.trim();
@@ -3483,17 +3318,6 @@ textarea { min-height: 92px; resize: vertical; }
     copyText(buildCrossCheckPrompt(), "오늘 브리핑 AI 프롬프트 복사 완료!");
   });
 
-  document.getElementById("saveExtMacroBtn").addEventListener("click", () => {
-    const obj = {};
-    document.querySelectorAll("input[data-ext-id]").forEach(inp => {
-      const val = inp.value.trim();
-      if (val) obj[inp.dataset.extId] = val;
-    });
-    localStorage.setItem(LS_PREFIX + "extmacro", JSON.stringify(obj));
-    renderPromptBox();
-    showToast("확장 매크로 입력값 저장 완료!");
-  });
-
   document.getElementById("fgBtns").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-fg]");
     if (!btn) return;
@@ -3501,13 +3325,13 @@ textarea { min-height: 92px; resize: vertical; }
     renderFG(btn.dataset.fg);
   });
 
-  document.querySelectorAll("[data-month]").forEach(b => {
-    b.addEventListener("click", () => {
-      activeMonth = b.dataset.month;
-      document.querySelectorAll("[data-month]").forEach(x => x.classList.toggle("active", x === b));
-      renderNotes();
-    });
+  document.getElementById("tab-notes").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-month]");
+    if (!btn) return;
+    activeMonth = btn.dataset.month;
+    renderNotes();
   });
+
   document.getElementById("noteSearch").addEventListener("input", renderNotes);
 
   document.getElementById("addNoteBtn").addEventListener("click", () => {
@@ -3663,47 +3487,6 @@ textarea { min-height: 92px; resize: vertical; }
     } finally {
       e.target.value = "";
     }
-  });
-
-  // Data Snapshot Import / Export (Projectification bridge)
-  document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    copyText(JSON.stringify(DATA, null, 2), "현재 데이터 JSON 복사 완료!");
-  });
-
-  document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `briefing-data-${DATA.meta.dateShort.slice(0,10).replace(/\./g, "-")}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("data.json 다운로드 시작!");
-  });
-
-  document.getElementById("importJsonBtn").addEventListener("click", () => {
-    const raw = document.getElementById("importJsonArea").value.trim();
-    if (!raw) { showToast("JSON을 먼저 붙여 넣어 주세요"); return; }
-    try {
-      const parsed = JSON.parse(raw);
-      if (!parsed.meta || !Array.isArray(parsed.stocks)) {
-        showToast("meta와 stocks 배열이 포함된 유효한 스키마가 필요해요");
-        return;
-      }
-      DATA = parsed;
-      localStorage.setItem(LS_PREFIX + "snapshot", JSON.stringify(DATA));
-      renderAll();
-      showToast("새 JSON 데이터가 적용됐습니다!");
-    } catch (e) {
-      showToast("JSON 형식이 올바르지 않습니다");
-    }
-  });
-
-  document.getElementById("resetDataBtn").addEventListener("click", () => {
-    localStorage.removeItem(LS_PREFIX + "snapshot");
-    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    renderAll();
-    showToast("기본 데이터로 복원됐습니다");
   });
 
   function renderAll() {

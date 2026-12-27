@@ -2,16 +2,22 @@ name: Daily Market Brief Auto Update
 
 on:
   schedule:
-    # 월~금 매일 오전 08:00 KST (UTC 전일 23:00) 자동 실행
-    - cron: '0 23 * * 0-4'
+    # 월~토 오전 08:00 KST (UTC 전일 23:00). 토요일은 금요일 미국장 결과 반영용
+    - cron: '0 23 * * 0-5'
   workflow_dispatch: # GitHub Actions 탭에서 수동 즉시 실행 버튼 활성화
 
 permissions:
   contents: write
 
+# 두 번 겹쳐 실행돼도 하나씩 차례로 처리
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
 jobs:
   update-briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,6 +47,11 @@ jobs:
           if git diff --staged --quiet; then
             echo "변경 사항 없음 (커밋 생략)"
           else
-            git commit -m "chore(data): daily market brief update $(date +'%Y-%m-%d')"
-            git push
+            git commit -m "chore(data): daily market brief update $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+            # 실행 중에 다른 커밋이 올라왔으면 최신 위에 다시 얹어 재시도 (겹치면 이번 데이터 우선)
+            for i in 1 2 3; do
+              git push && exit 0
+              git pull --rebase -X theirs
+            done
+            exit 1
           fi
