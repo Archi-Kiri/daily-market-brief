@@ -1,6 +1,6 @@
 # 길길이 데일리 증시 브리핑 (v3.0 자동화 스타터)
 
-매일 아침 08:00(KST) GitHub Actions가 한국 관심 4종목·글로벌 지수·환율·미 국채금리·원자재·크립토 유동성·RSS 헤드라인을 자동 수집하고, **단일 파일 `index.html`**과 `data/latest.json`을 자동으로 갱신하는 개인 증시 대시보드입니다.
+월~토 아침 06:00과 06:30(KST)에 GitHub Actions가 한국 관심 4종목·글로벌 지수·환율·미 국채금리·원자재·크립토 유동성·RSS 헤드라인을 자동 수집하고, **단일 파일 `index.html`**과 `data/latest.json`을 자동으로 갱신하는 개인 증시 대시보드입니다.
 
 ---
 
@@ -16,7 +16,7 @@ daily-market-brief/
 ├── scripts/
 │   └── fetch_market.py               # 0토큰 시세·기술지표·거시 판정 엔진 + 선택형 AI 요약
 ├── .github/workflows/
-│   └── daily-update.yml              # 매일 08:00 KST 자동 실행 스케줄
+│   └── daily-update.yml              # 월~토 06:00·06:30 KST 자동 실행 스케줄
 ├── requirements.txt
 ├── CHANGELOG.md
 └── README.md
@@ -58,7 +58,7 @@ daily-market-brief/
   3. Name: `GEMINI_API_KEY`, Value: 발급받은 키 입력 후 저장.
 * **과금 안전 체크**:
   * Google Cloud 결제 계정을 연결해 유료(Tier 1)로 전환하지 않은 무료 키는 **절대 자동 결제되지 않습니다.** 한도 초과 시 `429` 에러만 발생하며, 본 스크립트는 에러가 나면 즉시 0토큰 룰 요약으로 폴백합니다.
-  * 하루 1회(월 ~22회 평일 기준)만 호출하므로 무료 한도 대비 사용량이 극히 적습니다.
+  * 하루 두 번 정도만 호출하므로 무료 한도 대비 사용량이 극히 적습니다.
 
 ---
 
