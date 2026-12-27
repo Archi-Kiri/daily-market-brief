@@ -105,8 +105,8 @@ def extract_last_change(df: Optional[pd.DataFrame]) -> Optional[Tuple[float, flo
     return cur, diff, pct, dt_str
 
 
-def fetch_fred_latest(series_id: str) -> Optional[Tuple[float, float, str]]:
-    """Fetch latest two valid observations from official public FRED CSV."""
+def fetch_fred_rows(series_id: str) -> List[Tuple[str, float]]:
+    """All valid (date, value) observations from the official public FRED CSV."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -119,17 +119,93 @@ def fetch_fred_latest(series_id: str) -> Optional[Tuple[float, float, str]]:
                 v = safe_float(row[1])
                 if v is not None:
                     rows.append((row[0], v))
-        if not rows:
-            return None
-        last_date, last_val = rows[-1]
-        prev_val = rows[-2][1] if len(rows) >= 2 else last_val
-        return last_val, last_val - prev_val, last_date
+        return rows
     except Exception as exc:
         print(f"[WARN] FRED failed ({series_id}): {exc}", file=sys.stderr)
+        return []
+
+
+def fetch_fred_latest(series_id: str) -> Optional[Tuple[float, float, str]]:
+    """Latest value, change from the previous observation, and its date."""
+    rows = fetch_fred_rows(series_id)
+    if not rows:
         return None
+    last_date, last_val = rows[-1]
+    prev_val = rows[-2][1] if len(rows) >= 2 else last_val
+    return last_val, last_val - prev_val, last_date
 
 
-def fetch_crypto_bundle(prev_crypto: Dict[str, Any]) -> Dict[str, Any]:
+# ---------------------------------------------------------------------------
+# Liquidity commentary (free data, no AI needed)
+# ---------------------------------------------------------------------------
+def load_baseline_crypto(today: str) -> Tuple[Optional[Dict[str, Any]], str]:
+    """Crypto liquidity saved on the most recent earlier day, so reruns on one day do not reset the change."""
+    for path in sorted(ARCHIVE_DIR.glob("*.json"), reverse=True):
+        if path.stem >= today:
+            continue
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+            # The first snapshot used another source with different definitions
+            if old["meta"].get("summaryMode") == "초기 스냅샷":
+                return None, ""
+            return old["crypto"]["liquidity"], path.stem[5:].replace("-", "/")
+        except (OSError, ValueError, KeyError):
+            continue
+    return None, ""
+
+
+def compute_usd_liquidity() -> Optional[Dict[str, Any]]:
+    """US net liquidity = Fed assets - Treasury account - reverse repo (weekly, trillion USD)."""
+    assets, tga, rrp = (fetch_fred_rows(s) for s in ("WALCL", "WTREGEN", "RRPONTSYD"))
+    tga_map = dict(tga)
+    points: List[Tuple[str, float]] = []
+    for day, value in assets[-12:]:
+        rrp_then = [v for d, v in rrp if d <= day]
+        if day in tga_map and rrp_then:
+            points.append((day, (value - tga_map[day] - rrp_then[-1] * 1000.0) / 1e6))
+    if len(points) < 5:
+        return None
+    date, now_t = points[-1]
+    return {
+        "date": date,
+        "netT": round(now_t, 3),
+        "week": round((now_t - points[-2][1]) * 1000),
+        "month": round((now_t - points[-5][1]) * 1000),
+    }
+
+
+def usd_liquidity_text(usd: Optional[Dict[str, Any]]) -> str:
+    if not usd:
+        return ""
+    m = usd["month"]
+    # Under 50B USD in four weeks (below 1% of the total) is treated as flat
+    view = ("시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 환경" if m >= 50
+            else "시장에 도는 달러가 줄어드는 쪽이라 위험자산에 부담이 되는 환경" if m <= -50
+            else "큰 방향 변화가 없는 중립 구간")
+    return (f"미국 달러 순유동성은 약 {usd['netT']:.2f}조 달러로 4주 전보다 {m * 10:+,}억 달러"
+            + f", 1주 전보다 {usd['week'] * 10:+,}억 달러입니다. {view}입니다. (연준 자료 {usd['date'][5:].replace('-', '/')} 기준)")
+
+
+def crypto_liquidity_text(liq: Dict[str, Any]) -> str:
+    total, stable, btcd, base = liq["total"], liq["stableD"], liq["btcD"], liq.get("base", "")
+    text = f"코인 전체 시총은 {total['val']}로 24시간 전보다 {total['pct']:+.2f}%입니다. "
+    if base:
+        s, b = stable["pct"], btcd["pct"]
+        text += f"대기 자금 성격인 스테이블코인 비중은 {stable['val']}({base} 대비 {s:+.2f}%p)로 "
+        text += ("낮아져 코인을 사는 쪽으로 기운 신호입니다. " if s <= -0.1
+                 else "높아져 관망하거나 위험을 줄이는 신호입니다. " if s >= 0.1 else "거의 그대로입니다. ")
+        text += f"비트코인 비중은 {btcd['val']}({b:+.2f}%p)로 "
+        text += ("커져 알트코인보다 비트코인에 자금이 몰리고 있습니다." if b >= 0.2
+                 else "줄어 알트코인 쪽으로 자금이 옮겨 가고 있습니다." if b <= -0.2 else "큰 변화가 없습니다.")
+    else:
+        text += (f"스테이블코인 비중은 {stable['val']}, 비트코인 비중은 {btcd['val']}입니다. "
+                 "같은 출처의 전날 기록이 쌓이면 자금 방향도 함께 해석합니다.")
+    return text
+
+
+def fetch_crypto_bundle(
+    prev_crypto: Dict[str, Any], base: Optional[Dict[str, Any]] = None, base_date: str = ""
+) -> Dict[str, Any]:
     """US-server friendly crypto fetcher: CoinGecko + Upbit + OKX."""
     crypto = json.loads(json.dumps(prev_crypto))
 
@@ -168,22 +244,23 @@ def fetch_crypto_bundle(prev_crypto: Dict[str, Any]) -> Dict[str, Any]:
                     "rawB": round(total3_b, 2),
                 }
             if btc_d is not None:
-                prev_btcd = safe_float(str(prev_crypto["liquidity"]["btcD"]["val"]).replace("%", ""))
+                crypto["liquidity"]["base"] = base_date if base else ""
+                prev_btcd = safe_float(str(base["btcD"]["val"]).replace("%", "")) if base else None
                 diff_btcd = (btc_d - prev_btcd) if prev_btcd is not None else 0.0
                 crypto["liquidity"]["btcD"] = {
                     "label": "비트코인 도미넌스 (BTC.D)",
                     "val": f"{btc_d:.2f}%",
-                    "diff": f"{fmt_signed(diff_btcd, 2)}%p",
+                    "diff": f"{fmt_signed(diff_btcd, 2)}%p" if base else "비교 자료 쌓는 중",
                     "pct": round(diff_btcd, 2),
                 }
             stable_d = usdt_d + usdc_d
             if stable_d > 0:
-                prev_st = safe_float(str(prev_crypto["liquidity"]["stableD"]["val"]).replace("%", ""))
+                prev_st = safe_float(str(base["stableD"]["val"]).replace("%", "")) if base else None
                 diff_st = (stable_d - prev_st) if prev_st is not None else 0.0
                 crypto["liquidity"]["stableD"] = {
                     "label": "스테이블 도미넌스 (USDT+USDC)",
                     "val": f"{stable_d:.2f}%",
-                    "diff": f"{fmt_signed(diff_st, 2)}%p",
+                    "diff": f"{fmt_signed(diff_st, 2)}%p" if base else "비교 자료 쌓는 중",
                     "pct": round(diff_st, 2),
                 }
     except Exception as exc:
@@ -691,10 +768,11 @@ def maybe_generate_gemini_note(
         "아래 공개 지표와 헤드라인만 바탕으로 한국어 모닝 브리핑을 작성하라. "
         "없는 숫자를 지어내지 말고, 매수/매도 추천 문구는 쓰지 마라.\n\n"
         f"[지표 요약]\n{fallback_body}\n\n"
-        f"[당일 헤드라인]\n{news_titles}\n\n"
+        f"[유동성]\n{data.get('liquidity', {}).get('usdText', '')}\n{data.get('liquidity', {}).get('cryptoText', '')}\n\n"
+        f"[최근 헤드라인]\n{news_titles}\n\n"
         "출력 형식 (반드시 2줄 구성):\n"
         "TITLE: (40자 이내 핵심 제목)\n"
-        "BODY: (4~5문장으로 시장 핵심, 리스크, 한국 관심 4종목 관전 포인트 정리)"
+        "BODY: (5~6문장으로 시장 핵심, 유동성이 주는 의미, 리스크, 한국 관심 4종목 관전 포인트 정리)"
     )
 
     payload = {
@@ -930,7 +1008,17 @@ def run_live_update(prev_data: Dict[str, Any]) -> Dict[str, Any]:
     )
 
     # 6. Crypto Bundle
-    data["crypto"] = fetch_crypto_bundle(prev_data["crypto"])
+    base, base_date = load_baseline_crypto(now_kst.strftime("%Y-%m-%d"))
+    data["crypto"] = fetch_crypto_bundle(prev_data["crypto"], base, base_date)
+
+    # 6-1. Liquidity commentary (keeps the last weekly figure if FRED is down)
+    old_liq = prev_data.get("liquidity", {})
+    usd_liq = compute_usd_liquidity() or old_liq.get("usd")
+    data["liquidity"] = {
+        "usd": usd_liq,
+        "usdText": usd_liquidity_text(usd_liq),
+        "cryptoText": crypto_liquidity_text(data["crypto"]["liquidity"]),
+    }
 
     # 7. Watchlist Stocks + Technical Indicators
     stock_yf_map = {
@@ -960,6 +1048,9 @@ def run_live_update(prev_data: Dict[str, Any]) -> Dict[str, Any]:
     # 9. Daily Briefing Note (0-Token Rule Engine + Optional 1-Call Gemini Flash)
     rule_title, rule_body = build_rule_based_note(data, now_kst)
     final_title, final_body, mode_label = maybe_generate_gemini_note(data, rule_title, rule_body)
+    liq_lines = [f"· {label}: {data['liquidity'][key]}" for label, key in (("달러", "usdText"), ("코인", "cryptoText"))
+                 if data["liquidity"][key]]
+    final_body += "\n\n[유동성 해설]\n" + "\n".join(liq_lines)
     data["meta"]["summaryMode"] = mode_label
     data["meta"]["aiErrors"] = list(AI_ERRORS)
 

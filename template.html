@@ -2705,8 +2705,10 @@ textarea { min-height: 92px; resize: vertical; }
       </div>`);
     document.getElementById("cryptoLiquidityGrid").innerHTML = liqCards.join("");
 
+    const liqText = DATA.liquidity || {};
     document.getElementById("cryptoLiquidityNote").innerHTML =
-      `<strong>유동성 해석</strong> · 스테이블코인 도미넌스(<code>USDT.D+USDC.D</code>)가 <strong>${liq.stableD.val} (${fmtPct(liq.stableD.pct)})</strong>로 내려오며 대기 자금이 코인 시장으로 유입되는 흐름입니다. 다만 <code>BTC.D(${liq.btcD.val})</code>가 상승 중이고 알트 시총 비중(TOTAL3/TOTAL)은 <strong>${altShare.toFixed(1)}%</strong>로 아직 비트코인·메이저 우위 장세입니다.`;
+      `<strong>유동성 해석</strong> · ${escapeHtml(liqText.cryptoText || "다음 자동 갱신 때 채워집니다.")} 알트코인이 전체 시총에서 차지하는 비중은 <strong>${altShare.toFixed(1)}%</strong>입니다.`
+      + (liqText.usdText ? `<br><strong>달러 유동성</strong> · ${escapeHtml(liqText.usdText)}` : "");
 
     const b = DATA.crypto.btc;
     const impliedKrw = Math.round(b.spotUsd * DATA.meta.usdkrw);
