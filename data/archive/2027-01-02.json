@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.0.0",
-    "dateShort": "2027.01.02 06:43",
-    "updatedAt": "2027-01-02 06:43 KST",
+    "dateShort": "2027.01.02 10:58",
+    "updatedAt": "2027-01-02 10:58 KST",
     "fgDate": "2026-12-31 기준",
     "verdictStage": "방어 (부담 신호 3/4 + 급락 신호 1개)",
     "verdictShort": "방어",
@@ -10,9 +10,9 @@
     "macroBadge": "방어 · 부담 신호 3/4 + 급락 신호 1개",
     "macroBadgeLevel": "red",
     "macroSummary": "새로 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다. 부담 신호: 미국 주가 하락 추세(S&P500이 50일·200일 평균 모두 아래), 강한 달러(달러지수 107.4, 기준 106), 높은 미국 금리(10년물 5.20%, 기준 4.5%), 미국 기술주 약세(나스닥100이 최근 100일 평균보다 낮음).",
-    "mailboxSummary": "• 판정: 방어 (부담 신호 3/4 + 급락 신호 1개)\n• 요약(AI 요약 (gemini-3.5-flash-lite)): 원금과 현금을 지키는 방어적 투자 구간\n• 환율/금리: USDKRW 1,326.80원, US10Y 5.20%, DXY 107.44\n• 한국 4선: 현대자동차(-0.16%) · 삼성전자(-2.76%) · SK하이닉스(-2.85%) · 삼성SDI(+0.64%)",
+    "mailboxSummary": "• 판정: 방어 (부담 신호 3/4 + 급락 신호 1개)\n• 요약(AI 요약 (gemini-3.5-flash-lite)): 새로 사기보다 원금과 현금을 지키는 구간\n• 환율/금리: USDKRW 1,333.61원, US10Y 5.20%, DXY 107.44\n• 한국 4선: 현대자동차(-0.16%) · 삼성전자(-2.76%) · SK하이닉스(-2.85%) · 삼성SDI(+0.64%)",
     "summaryMode": "AI 요약 (gemini-3.5-flash-lite)",
-    "usdkrw": 1326.8,
+    "usdkrw": 1333.61,
     "aiErrors": []
   },
   "indices": [
@@ -85,11 +85,11 @@
     {
       "id": "USDKRW",
       "name": "원/달러 환율 (USDKRW)",
-      "value": "1,326.80",
+      "value": "1,333.61",
       "unit": "원",
-      "diff": "-6.81",
-      "pct": -0.51,
-      "note": "2027-01-01 기준"
+      "diff": "+3.06",
+      "pct": 0.23,
+      "note": "2026-12-31 기준"
     },
     {
       "id": "DXY",
@@ -169,7 +169,7 @@
       "id": "DXY",
       "level": "red",
       "title": "달러인덱스 (DXY)",
-      "desc": "106 이상 강달러 압박 (USDKRW 1,326.80원)",
+      "desc": "106 이상 강달러 압박 (USDKRW 1,333.61원)",
       "num": "107.440",
       "sub": "+0.41%",
       "subClass": "flat"
@@ -221,13 +221,13 @@
       "name": "달러/엔 환율",
       "yahoo": "JPY=X",
       "reason": "엔캐리 청산(증시·코인 급락 트리거) + 현대차 수출 경쟁력",
-      "value": "162.55 (+0.08%)",
+      "value": "162.43 (-0.19%)",
       "readonly": true,
       "stale": false,
-      "price": "162.55",
-      "diff": "+0.12",
-      "pct": 0.08,
-      "note": "2027-01-01 기준"
+      "price": "162.43",
+      "diff": "-0.31",
+      "pct": -0.19,
+      "note": "2026-12-31 기준"
     },
     {
       "id": "EWY",
@@ -305,29 +305,29 @@
     "liquidity": {
       "total": {
         "label": "전체 크립토 시총 (TOTAL)",
-        "val": "$1.797T",
-        "diff": "-19.2B (01/01 대비)",
-        "pct": -1.05,
-        "rawB": 1797.44
+        "val": "$1.763T",
+        "diff": "-53.2B (01/01 대비)",
+        "pct": -2.93,
+        "rawB": 1763.42
       },
       "total3": {
         "label": "알트코인 시총 (TOTAL3)",
-        "val": "$635.54B",
-        "diff": "+2.4B (01/01 대비)",
-        "pct": 0.38,
-        "rawB": 635.54
+        "val": "$626.80B",
+        "diff": "-6.3B (01/01 대비)",
+        "pct": -0.99,
+        "rawB": 626.8
       },
       "btcD": {
         "label": "비트코인 도미넌스 (BTC.D)",
-        "val": "53.90%",
-        "diff": "-0.54%p",
-        "pct": -0.54
+        "val": "53.74%",
+        "diff": "-0.70%p",
+        "pct": -0.7
       },
       "stableD": {
         "label": "스테이블 도미넌스 (USDT+USDC)",
-        "val": "13.27%",
-        "diff": "+0.20%p",
-        "pct": 0.2
+        "val": "13.47%",
+        "diff": "+0.40%p",
+        "pct": 0.4
       },
       "base": "01/01",
       "ok": true
@@ -336,63 +336,63 @@
       "spotOk": true,
       "krwOk": true,
       "perpOk": true,
-      "spotUsd": 47601.0,
-      "spotPct": -3.65,
-      "perpUsd": 47573.9,
-      "perpPct": -3.76,
-      "krwPrice": 64640000,
-      "krwDiff": "-2,108,000",
-      "krwPct": -3.16
+      "spotUsd": 47148.0,
+      "spotPct": -4.1,
+      "perpUsd": 47154.0,
+      "perpPct": -3.98,
+      "krwPrice": 64149000,
+      "krwDiff": "-250,000",
+      "krwPct": -0.39
     },
     "coins": [
       {
         "id": "BTCUSDT",
         "name": "비트코인 (BTC/USDT)",
-        "price": "$47,601.00",
-        "diff": "-1,803.91",
-        "pct": -3.65
+        "price": "$47,148.00",
+        "diff": "-2,014.83",
+        "pct": -4.1
       },
       {
         "id": "BTCKRW",
         "name": "비트코인 원화 (BTC/KRW)",
-        "price": "64,640,000원",
-        "diff": "-2,108,000",
-        "pct": -3.16
+        "price": "64,149,000원",
+        "diff": "-250,000",
+        "pct": -0.39
       },
       {
         "id": "BTCUSDT.P",
         "name": "비트코인 선물 (BTC Perp)",
-        "price": "$47,573.9",
+        "price": "$47,154.0",
         "diff": "OKX Perp",
-        "pct": -3.76
+        "pct": -3.98
       },
       {
         "id": "ETHUSDT",
         "name": "이더리움 (ETH/USDT)",
-        "price": "$1,563.88",
-        "diff": "-32.90",
-        "pct": -2.06
+        "price": "$1,546.84",
+        "diff": "-40.79",
+        "pct": -2.57
       },
       {
         "id": "XRPUSDT",
         "name": "리플 (XRP/USDT)",
-        "price": "$0.7353",
-        "diff": "-0.0073",
-        "pct": -0.98
+        "price": "$0.7211",
+        "diff": "-0.0180",
+        "pct": -2.43
       },
       {
         "id": "DOGEUSDT",
         "name": "도지코인 (DOGE/USDT)",
-        "price": "$0.04421",
-        "diff": "-0.00197",
-        "pct": -4.27
+        "price": "$0.04376",
+        "diff": "-0.00222",
+        "pct": -4.83
       },
       {
         "id": "SHIBUSDT",
         "name": "시바이누 (SHIB/USDT)",
-        "price": "$0.00000295",
-        "diff": "-0.00000001",
-        "pct": -0.49
+        "price": "$0.00000291",
+        "diff": "-0.00000006",
+        "pct": -2.07
       }
     ]
   },
@@ -711,71 +711,71 @@
       "cat": "crypto",
       "market": "크립토 · GLOBAL",
       "currency": "$",
-      "baseDate": "2027-01-01",
-      "priceNum": 47601.0,
-      "price": "$47,601.00",
-      "diff": "-1,803.91",
-      "pct": -3.65,
+      "baseDate": "2027-01-02",
+      "priceNum": 47148.0,
+      "price": "$47,148.00",
+      "diff": "-2,014.83",
+      "pct": -4.1,
       "verdict": "크게 내림",
-      "sub": "최근 100일 평균($66,951.50)보다 -29.0% · 하루에 보통 5.1%쯤 움직이는 종목",
-      "note": "자동 산출 기준(01/01 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
+      "sub": "최근 100일 평균($66,947.12)보다 -29.6% · 하루에 보통 5.3%쯤 움직이는 종목",
+      "note": "자동 산출 기준(01/02 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
           "위쪽 참고선 2 (+2 변동폭)",
-          "$52,459.15",
-          "현재 대비 +10.3%"
+          "$52,129.53",
+          "현재 대비 +10.6%"
         ],
         [
           "위쪽 참고선 1 (+1.5 변동폭)",
-          "$51,235.22",
-          "현재 대비 +7.7%"
+          "$50,878.58",
+          "현재 대비 +8.0%"
         ],
         [
           "아래쪽 참고선 1 (-1.5 변동폭)",
-          "$43,891.66",
-          "현재 대비 -7.7%"
+          "$43,372.92",
+          "현재 대비 -8.0%"
         ],
         [
           "아래쪽 참고선 2 (-2.5 변동폭)",
-          "$41,443.81",
-          "현재 대비 -12.9%"
+          "$40,871.03",
+          "현재 대비 -13.3%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 53.0"
+          "현재 47.4"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 43.2"
+          "현재 37.1"
         ],
         [
           "CCI ≤ -130",
-          "현재 36.4"
+          "현재 -13.0"
         ],
         [
           "RSI ≤ 28",
-          "현재 43.5"
+          "현재 42.5"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 53.0"
+          "현재 47.4"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 43.2"
+          "현재 37.1"
         ],
         [
           "CCI ≥ +140",
-          "현재 36.4"
+          "현재 -13.0"
         ],
         [
           "RSI ≥ 75",
-          "현재 43.5"
+          "현재 42.5"
         ]
       ],
       "stale": false,
@@ -788,71 +788,71 @@
       "cat": "crypto",
       "market": "크립토 · GLOBAL",
       "currency": "$",
-      "baseDate": "2027-01-01",
-      "priceNum": 1563.88,
-      "price": "$1,563.88",
-      "diff": "-32.90",
-      "pct": -2.06,
+      "baseDate": "2027-01-02",
+      "priceNum": 1546.84,
+      "price": "$1,546.84",
+      "diff": "-40.79",
+      "pct": -2.57,
       "verdict": "크게 내림",
-      "sub": "최근 100일 평균($2,007.55)보다 -22.1% · 하루에 보통 5.2%쯤 움직이는 종목",
-      "note": "자동 산출 기준(01/01 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
+      "sub": "최근 100일 평균($2,007.37)보다 -23.0% · 하루에 보통 5.3%쯤 움직이는 종목",
+      "note": "자동 산출 기준(01/02 종가): 참고선은 최근 14일 변동폭으로 계산한 값이며, 내 손절가나 목표가가 아닙니다.",
       "condSummary": "매수 0/4 · 매도 0/4 (일봉 실측)",
       "guards": [
         [
           "위쪽 참고선 2 (+2 변동폭)",
-          "$1,725.52",
-          "현재 대비 +10.3%"
+          "$1,708.85",
+          "현재 대비 +10.5%"
         ],
         [
           "위쪽 참고선 1 (+1.5 변동폭)",
-          "$1,685.09",
-          "현재 대비 +7.8%"
+          "$1,668.12",
+          "현재 대비 +7.9%"
         ],
         [
           "아래쪽 참고선 1 (-1.5 변동폭)",
-          "$1,442.57",
-          "현재 대비 -7.8%"
+          "$1,423.78",
+          "현재 대비 -7.9%"
         ],
         [
           "아래쪽 참고선 2 (-2.5 변동폭)",
-          "$1,361.72",
-          "현재 대비 -12.9%"
+          "$1,342.33",
+          "현재 대비 -13.2%"
         ]
       ],
       "buys": [
         [
           "볼린저 %B ≤ 2",
-          "현재 65.5"
+          "현재 59.7"
         ],
         [
           "스토캐스틱 ≤ 15",
-          "현재 55.9"
+          "현재 47.3"
         ],
         [
           "CCI ≤ -130",
-          "현재 74.1"
+          "현재 28.9"
         ],
         [
           "RSI ≤ 28",
-          "현재 50.3"
+          "현재 48.5"
         ]
       ],
       "sells": [
         [
           "볼린저 %B ≥ 96",
-          "현재 65.5"
+          "현재 59.7"
         ],
         [
           "스토캐스틱 ≥ 88",
-          "현재 55.9"
+          "현재 47.3"
         ],
         [
           "CCI ≥ +140",
-          "현재 74.1"
+          "현재 28.9"
         ],
         [
           "RSI ≥ 75",
-          "현재 50.3"
+          "현재 48.5"
         ]
       ],
       "stale": false,
@@ -1069,28 +1069,34 @@
   },
   "news": [
     {
-      "title": "“삼성전자도 SK하이닉스도 아니었다”…‘킹산직’ 만족도 1위는 기아",
-      "source": "한국증시 · 더퍼블릭",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAzdHZWU1hvWno5OGJBTDBkZkZ1SGVXR1g1Vm9kUnRQTEZoQ21fSzJPYmZMRmUybHB5bUo1YXVUSTRPYTlwRUpteWRBUF9wdnZOcG9aUVVHR1diS0VYY2s1MFNjZ1dKUUQtWGxv0gFvQVVfeXFMT0NfLW53SDdzZFNoQ05YWkVkYzJfMjZCbC1wWk9nbWFxM2dUZGlkcm1ycHJjc1VmN05aTHVOQkJQRnd0OWdMN1JfTzdNcmZIcHQyZkpwWUo0WUNYR2ZRbVYyU0o0RVh1eWd4bWZPTHlV?oc=5",
-      "published": "01/01 11:39"
+      "title": "[마감시황] 코스피, 반도체 대형주 약세로 올해 마감...코스닥은 2.27% 상승",
+      "source": "한국증시 · 한양경제",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE0tSU1mNmQxZGJHVkEtZkM5TXdvOG1HM0pYQ0JlT3FvUXBtQ2tPdklWa3pobHllYy1sQW1oYzl0OFE1Vmw1X3FOQVF6TXN0OXNZVjNBbHB1LUVvV053bXpUZ1NOTV8wSkNfbkczUlp1ckRJZw?oc=5",
+      "published": "12/30 16:45"
     },
     {
-      "title": "연말 휴장 코스피 5177.80…새해 반등 변수는",
-      "source": "한국증시 · 재경일보",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsRExEV0NHVzZGVlFTVjN4OUlwQVh1SmgyWFVETFFrd1J3WFR6OTJ1UlplTzVEdTVxTzhuS2NGUWdmYVNiSU9FempFdw?oc=5",
-      "published": "12/31 10:12"
+      "title": "코스피, 장중 1%대 약세 지속 5,100대…코스닥 1% 안팎 강세",
+      "source": "한국증시 · 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE10dUI3ZHk4bnp3U2pmWkdnLVo2MkNKVG10c0ZxYzNrN2p0NTVHa2Ytc1Yza3RCa1AzOFVNOHhlcUp1T1ZGTlIxaXRSR2U1bFd2emZVOXJMdHJBMXfSAWBBVV95cUxPTjltS2NGam5jeGtpeWRPcXJHOC04V0Z4emd6emlENDRPVnMwTjEwdVZjMXVKYXBSNEhxVVdYcWIxWXpfZktqeDdrRnp6clJkQllOdGQxYzlSelZHZl9nTWo?oc=5",
+      "published": "12/30 11:11"
     },
     {
-      "title": "[모닝 리포트] \"로봇·조선株 실적 눈높이 쑥…STX엔진 내년 영업익 전망 8%↑\"",
-      "source": "한국증시 · 뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82X3o5RkxyZ2hDTGNDZWt0Z3JobXRvVnZqSVFVOE9uc2pfWWt2YlRGemJoVnpRQ2pMNl91b0lBZzBhNEVlMHJyWG16cWNfSzZhSWp0aV9mVkM3T004?oc=5",
-      "published": "12/31 09:18"
+      "title": "코스피, 美 기술주 약세·국채금리 상승에 1%대 하락...5100선",
+      "source": "한국증시 · 녹색경제신문",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TOWNyRDNLRE9rS1BXSGRPZUR3SmNpWThzakRhc0Z1QmN4RHhfSmFrX3paY2swRHhmOG9XTHY5cHdqMm1jSXVyckJMZ3BISmhneVRTa1NLN1E5a2xYWnU0cGRwZXpMLWZT?oc=5",
+      "published": "12/30 09:32"
     },
     {
-      "title": "[저녁판] 미장 휴장 뒤 고용 예상 7만 건…FOMC 인상 갈림길",
+      "title": "코스피 1.93% 반등해 5,238선 회복…원·달러 환율 5.5원 내린 1,330.3원 마감",
+      "source": "한국증시 · AI경기방송",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5hbUo5cHVGaTdCVEt2N3ZJVzk2RU9nZm5rTlhLZ0pZcjRLQjlyTHJtNUtrTXFIYmVNaFZXSHFwWnNkTEc4X21mR0E2TXFib0hzZ3c?oc=5",
+      "published": "12/29 18:21"
+    },
+    {
+      "title": "[서학개미 레이더] 나스닥 2.76% 털린 채 새해로…첫 장은 4일",
       "source": "글로벌매크로 · 코인리더스",
-      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE43Rk5ZTUllelpHdm80OHhwcklTdnVOUzlFeG1UcmdQLW4xeWsxRlJfemlmMXQtcG1xSHhZRDJ0Vk9rS1pKZXlnVjNR?oc=5",
-      "published": "01/01 21:47"
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5fMkhmVHlNMUlOTlRRN0x1eEdKcXhjYUNUbkhDY2dWS0VzQkV4QkdLQlBjOW5VZC01TExzU1VwWXZ1ZW83bUdsemxB?oc=5",
+      "published": "01/02 09:48"
     },
     {
       "title": "고오맙습니다(n) 새해 선물이 인플레이션이라니 [1/1 G프터눈]｜Global Money Club",
@@ -1105,10 +1111,10 @@
       "published": "01/01 09:12"
     },
     {
-      "title": "트럼프, 정제 구리 15% 관세·이란 공습 검토…비트코인 5만달러대로 후퇴",
-      "source": "글로벌매크로 · 블록체인투데이",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE00WFJLd2pfY09abUtmYVNhcjZ0aG9hcHpHdUVXeEduMFhaSjFVeEFWeWZvUWtkQTFIUks2OW5yN21kdThHcWZUS19WQVBzRlcwZjMyZFBESE5BZVRTaTNpU2Rra2kySTczWkxWdkkwT1E?oc=5",
-      "published": "01/01 07:30"
+      "title": "WSJ “비트코인, 모든 시험에서 낙제…남은 건 투기뿐”",
+      "source": "글로벌매크로 · 블록미디어",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Wa0NzNlhuMmgtVFFSMzJGZVFHZlh0c2U5MmtRTVl6Z2RMbnl4c3dScDREd0hFMktTY1RLWS1iR2xkbFVNLUlURnlleVg0cTVhTy1kSHBNa0w?oc=5",
+      "published": "01/01 04:12"
     }
   ],
   "notes": [
@@ -1118,11 +1124,11 @@
       "day": "토",
       "month": "2027-01",
       "tag": "AI",
-      "title": "원금과 현금을 지키는 방어적 투자 구간",
-      "body": "■ 결론\n지금은 새로 주식을 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다.\n■ 이유\n미국 주가와 기술주가 주요 평균선 아래로 내려갔고, 달러지수 107.4와 미국 10년 금리 5.20% 등 환율과 금리 부담이 큽니다. 다만 시중에 도는 미국 달러 순유동성은 늘어나고 있어 위험자산에 일부 우호적인 면도 있습니다.\n■ 내 종목\n· 현대자동차: 0.2% 내림. 환율이 0.5% 내려 수출에 불리한 방향입니다.\n· 삼성전자: 2.8% 내림. 미국 반도체지수가 1.6% 내려 부담 요인입니다.\n· SK하이닉스: 2.9% 내림. 미국 반도체지수가 1.6% 내려 부담 요인입니다.\n· 삼성SDI: 0.6% 오름. 미국 10년 금리가 5.20%로 높아 부담입니다.\n■ 오늘 볼 것\nS&P500이 최근 50일 평균을 되찾는지, 달러지수가 106 아래로 내려오는지 살펴봐야 합니다.\n\n■ 한국장 출발 힌트\n· 미국에 상장된 한국 주식 ETF(EWY)는 0.3% 내림 (12/31 기준). 움직임이 작아 뚜렷한 방향 힌트는 아닙니다. 환율 영향과 직전 한국장 움직임이 섞여 있어 참고만 하세요.\n\n■ 유동성\n· 달러: 미국 달러 순유동성은 약 5.85조 달러로 4주 전보다 +760억 달러, 1주 전보다 -60억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 요인입니다. (연준 자료 12/30 기준)\n· 코인: 코인 전체 시총은 $1.797T로 01/01보다 -1.05%입니다. 대기 자금 성격인 스테이블코인 비중은 13.27%(01/01 대비 +0.20%p)로 높아져 관망하거나 위험을 줄이는 신호입니다. 비트코인 비중은 53.90%(-0.54%p)로 줄어 알트코인 쪽으로 자금이 옮겨 가고 있습니다.",
+      "title": "새로 사기보다 원금과 현금을 지키는 구간",
+      "body": "■ 결론\n새로 주식을 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다. 미국 주가 하락과 높은 금리가 이어지고 있습니다.\n\n■ 이유\n미국 주가가 하락 추세이고, 달러지수 107.4와 미국 10년 금리 5.20%로 달러가 강하고 금리가 높습니다. 미국 기술주 역시 약세를 보이고 있습니다. 다만 시장에 도는 달러가 늘어나는 유동성 환경은 위험자산에 우호적인 요인입니다.\n\n■ 내 종목\n· 현대자동차: 0.2% 내림. 환율이 0.2% 올랐으나 수출 영향은 작음.\n· 삼성전자: 2.8% 내림. 미국 반도체지수가 1.6% 내려 부담 요인으로 작용함.\n· SK하이닉스: 2.9% 내림. 미국 반도체지수가 1.6% 내려 부담 요인으로 작용함.\n· 삼성SDI: 0.6% 오름. 미국 10년 금리가 5.20%로 높아 여전히 부담이 됨.\n\n■ 오늘 볼 것\n· S&P500이 최근 50일 평균을 되찾는지 확인하기\n· 달러지수가 106 아래로 내려오는지 보기\n· 미국 10년 금리가 4.5% 쪽으로 내려오는지 살피기\n\n■ 한국장 출발 힌트\n· 미국에 상장된 한국 주식 ETF(EWY)는 0.3% 내림 (12/31 기준). 움직임이 작아 뚜렷한 방향 힌트는 아닙니다. 환율 영향과 직전 한국장 움직임이 섞여 있어 참고만 하세요.\n\n■ 유동성\n· 달러: 미국 달러 순유동성은 약 5.85조 달러로 4주 전보다 +760억 달러, 1주 전보다 -60억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 요인입니다. (연준 자료 12/30 기준)\n· 코인: 코인 전체 시총은 $1.763T로 01/01보다 -2.93%입니다. 대기 자금 성격인 스테이블코인 비중은 13.47%(01/01 대비 +0.40%p)로 높아져 관망하거나 위험을 줄이는 신호입니다. 비트코인 비중은 53.74%(-0.70%p)로 줄어 알트코인 쪽으로 자금이 옮겨 가고 있습니다.",
       "mode": "AI 요약 (gemini-3.5-flash-lite)",
-      "madeAt": "06:43",
-      "aiBody": "■ 결론\n지금은 새로 주식을 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다.\n■ 이유\n미국 주가와 기술주가 주요 평균선 아래로 내려갔고, 달러지수 107.4와 미국 10년 금리 5.20% 등 환율과 금리 부담이 큽니다. 다만 시중에 도는 미국 달러 순유동성은 늘어나고 있어 위험자산에 일부 우호적인 면도 있습니다.\n■ 내 종목\n· 현대자동차: 0.2% 내림. 환율이 0.5% 내려 수출에 불리한 방향입니다.\n· 삼성전자: 2.8% 내림. 미국 반도체지수가 1.6% 내려 부담 요인입니다.\n· SK하이닉스: 2.9% 내림. 미국 반도체지수가 1.6% 내려 부담 요인입니다.\n· 삼성SDI: 0.6% 오름. 미국 10년 금리가 5.20%로 높아 부담입니다.\n■ 오늘 볼 것\nS&P500이 최근 50일 평균을 되찾는지, 달러지수가 106 아래로 내려오는지 살펴봐야 합니다.",
+      "madeAt": "10:58",
+      "aiBody": "■ 결론\n새로 주식을 사기보다 원금과 현금을 지키는 쪽이 우선인 구간입니다. 미국 주가 하락과 높은 금리가 이어지고 있습니다.\n\n■ 이유\n미국 주가가 하락 추세이고, 달러지수 107.4와 미국 10년 금리 5.20%로 달러가 강하고 금리가 높습니다. 미국 기술주 역시 약세를 보이고 있습니다. 다만 시장에 도는 달러가 늘어나는 유동성 환경은 위험자산에 우호적인 요인입니다.\n\n■ 내 종목\n· 현대자동차: 0.2% 내림. 환율이 0.2% 올랐으나 수출 영향은 작음.\n· 삼성전자: 2.8% 내림. 미국 반도체지수가 1.6% 내려 부담 요인으로 작용함.\n· SK하이닉스: 2.9% 내림. 미국 반도체지수가 1.6% 내려 부담 요인으로 작용함.\n· 삼성SDI: 0.6% 오름. 미국 10년 금리가 5.20%로 높아 여전히 부담이 됨.\n\n■ 오늘 볼 것\n· S&P500이 최근 50일 평균을 되찾는지 확인하기\n· 달러지수가 106 아래로 내려오는지 보기\n· 미국 10년 금리가 4.5% 쪽으로 내려오는지 살피기",
       "verdict": "방어 (부담 신호 3/4 + 급락 신호 1개)"
     },
     {
@@ -1230,7 +1236,7 @@
       "month": 76
     },
     "usdText": "미국 달러 순유동성은 약 5.85조 달러로 4주 전보다 +760억 달러, 1주 전보다 -60억 달러입니다. 시장에 도는 달러가 늘어나는 쪽이라 위험자산에 우호적인 요인입니다. (연준 자료 12/30 기준)",
-    "cryptoText": "코인 전체 시총은 $1.797T로 01/01보다 -1.05%입니다. 대기 자금 성격인 스테이블코인 비중은 13.27%(01/01 대비 +0.20%p)로 높아져 관망하거나 위험을 줄이는 신호입니다. 비트코인 비중은 53.90%(-0.54%p)로 줄어 알트코인 쪽으로 자금이 옮겨 가고 있습니다."
+    "cryptoText": "코인 전체 시총은 $1.763T로 01/01보다 -2.93%입니다. 대기 자금 성격인 스테이블코인 비중은 13.47%(01/01 대비 +0.40%p)로 높아져 관망하거나 위험을 줄이는 신호입니다. 비트코인 비중은 53.74%(-0.70%p)로 줄어 알트코인 쪽으로 자금이 옮겨 가고 있습니다."
   },
   "spread": {
     "date": "2026-12-30",
